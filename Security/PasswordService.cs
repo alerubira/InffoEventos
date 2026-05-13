@@ -8,7 +8,7 @@ namespace InffoEventos.Security
         // Hashear contraseña
         public string HashPassword(string password)
         {
-            return BCrypt.Net.BCrypt.HashPassword(password);
+            return BCrypt.Net.BCrypt.HashPassword(password, WorkFactor);
         }
 
         // Verificar contraseña
