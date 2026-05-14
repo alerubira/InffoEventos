@@ -143,5 +143,14 @@ namespace InffoEventos.Controllers
 
             return RedirectToAction("Index", "Evento");
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await HttpContext.SignOutAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
+            return RedirectToAction("Login", "Auth");
+        }
     }
 }

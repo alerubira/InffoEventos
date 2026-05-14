@@ -1,0 +1,25 @@
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+
+@{
+    bool autenticado = User.Identity != null &&
+                       User.Identity.IsAuthenticated;
+}
+     <head>
+      <div class="w-100 text-white py-3"
+           style="background: linear-gradient(135deg, #0d6efd, #6610f2);">
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p class="lead mb-0">
+                            ¡Bienvenido a la plataforma de eventos!
+                            @User.Identity?.Name
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+     </head>   
+       
