@@ -4,59 +4,105 @@
     ViewData["Title"] = "Registro";
 }
 
-<h2 class="mb-4">Crear cuenta</h2>
+<div class="container py-5">
 
-<form asp-controller="Auth" asp-action="Register" method="post">
+    <div class="row justify-content-center">
 
-    <div class="mb-3">
-        <label asp-for="Nombre" class="form-label"></label>
-        <input asp-for="Nombre" class="form-control" />
-        <span asp-validation-for="Nombre" class="text-danger"></span>
+        <div class="col-12 col-md-10 col-lg-8">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <h2 class="mb-4 text-center">
+                        Crear cuenta
+                    </h2>
+
+                            <form asp-controller="Auth" asp-action="Register" method="post">
+
+                                <div class="mb-3">
+                                    <label asp-for="Apellido" class="form-label"></label>
+                                    <input asp-for="Apellido" class="form-control" />
+                                    <span asp-validation-for="Apellido" class="text-danger"></span>
+                                </div>
+
+                                 <div class="mb-3">
+                                    <label asp-for="Nombre" class="form-label"></label>
+                                    <input asp-for="Nombre" class="form-control" />
+                                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Email" class="form-label"></label>
+                                    <input asp-for="Email" class="form-control" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Telefono" class="form-label"></label>
+                                    <input asp-for="Telefono" class="form-control" placeholder="Opcional" />
+                                    <span asp-validation-for="Telefono" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="NombreOrganizacion" class="form-label"></label>
+                                    <input asp-for="NombreOrganizacion" class="form-control" placeholder="Opcional" />
+                                    <span asp-validation-for="NombreOrganizacion" class="text-danger"></span>
+                                </div>
+
+                            <div class="mb-3">
+                                    <label asp-for="Password" class="form-label"></label>
+
+                                    <div class="input-group">
+                                        <input asp-for="Password"
+                                            class="form-control"
+                                            id="passwordInput" />
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary"
+                                                onclick="togglePassword('passwordInput', this)">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+
+                                    <span asp-validation-for="Password" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="ConfirmPassword" class="form-label"></label>
+
+                                    <div class="input-group">
+                                        <input asp-for="ConfirmPassword"
+                                            class="form-control"
+                                            id="confirmPasswordInput" />
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary"
+                                                onclick="togglePassword('confirmPasswordInput', this)">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    Registrarse
+                                </button>
+
+                            </form>
+                       </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="mb-3">
-        <label asp-for="Apellido" class="form-label"></label>
-        <input asp-for="Apellido" class="form-control" />
-        <span asp-validation-for="Apellido" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Telefono" class="form-label"></label>
-        <input asp-for="Telefono" class="form-control" />
-        <span asp-validation-for="Telefono" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="NombreOrganizacion" class="form-label"></label>
-        <input asp-for="NombreOrganizacion" class="form-control" />
-        <span asp-validation-for="NombreOrganizacion" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Password" class="form-label"></label>
-        <input asp-for="Password" class="form-control" />
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="ConfirmPassword" class="form-label"></label>
-        <input asp-for="ConfirmPassword" class="form-control" />
-        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Registrarse
-    </button>
-
-</form>
+</div>
 
 @section Scripts {
+     <script src="~/js/password-toggle.js"></script>
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }

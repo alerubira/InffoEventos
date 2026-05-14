@@ -7,6 +7,8 @@ namespace InffoEventos.Models
     public class Usuario
     {
         [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Column("id_usuario")]
         public int idUsuario { get; set; }
 
         [Required]
@@ -24,13 +26,15 @@ namespace InffoEventos.Models
 
         [Required]
         [StringLength(255)]
+        [Column("clave_hash")]
         public string claveHash  { get; set; } = string.Empty;
 
         [StringLength(30)]
         public string? telefono { get; set; }
 
         [StringLength(150)]
-        public string? nombre_organizacion { get; set; }
+        [Column("nombre_organizacion")]
+        public string? nombreOrganizacion { get; set; }
 
         [StringLength(255)]
         public string? logo { get; set; }
@@ -39,9 +43,12 @@ namespace InffoEventos.Models
         public string? banner { get; set; }
 
         [Required]
-        public DateTime fecha_registro { get; set; }
+        [Column("fecha_registro")]
+        public DateTime fechaRegistro { get; set; }
 
+        [Required]
         [ForeignKey("Rol")]
+        [Column("id_rol")]
         public int idRol { get; set; }
 
         public Rol? Rol { get; set; }
