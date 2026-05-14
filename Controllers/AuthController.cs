@@ -5,6 +5,9 @@ using InffoEventos.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using InffoEventos.Constants;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace InffoEventos.Controllers
 {
@@ -70,7 +73,75 @@ namespace InffoEventos.Controllers
             TempData["Success"] =
                 "Usuario registrado correctamente.";
 
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Login");
+        }
+         [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginVM model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var usuario = await _context.Usuario
+                .Include(u => u.Rol)
+                .FirstOrDefaultAsync(u => u.email == model.Email);
+
+            if (usuario == null)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Email o contraseña incorrectos.");
+
+                return View(model);
+            }
+
+            bool passwordValida = _passwordService.VerifyPassword(
+                model.Password,
+                usuario.claveHash);
+
+            if (!passwordValida)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Email o contraseña incorrectos.");
+
+                return View(model);
+            }
+
+            List<Claim> claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier,
+                    usuario.idUsuario.ToString()),
+
+                new Claim(ClaimTypes.Name,
+                    $"{usuario.nombre} {usuario.apellido}"),
+
+                new Claim(ClaimTypes.Email,
+                    usuario.email),
+
+                new Claim(ClaimTypes.Role,
+                    usuario.idRol.ToString())
+            };
+
+            ClaimsIdentity claimsIdentity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
+            ClaimsPrincipal claimsPrincipal =
+                new ClaimsPrincipal(claimsIdentity);
+
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                claimsPrincipal);
+
+            return RedirectToAction("Index", "Evento");
         }
     }
 }

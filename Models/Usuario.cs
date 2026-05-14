@@ -47,10 +47,10 @@ namespace InffoEventos.Models
         public DateTime fechaRegistro { get; set; }
 
         [Required]
-        [ForeignKey("Rol")]
         [Column("id_rol")]
         public int idRol { get; set; }
 
+        [ForeignKey(nameof(idRol))]
         public Rol? Rol { get; set; }
     }
 }

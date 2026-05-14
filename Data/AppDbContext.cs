@@ -12,6 +12,6 @@ namespace InffoEventos.Data
         }
             public DbSet<Usuario> Usuario { get; set; }
 
-            public DbSet<Rol> Role { get; set; }
+            public DbSet<Rol> Rol { get; set; }
     }
 }

@@ -1,0 +1,70 @@
+@model InffoEventos.ViewModels.LoginVM
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+         <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <h2 class="mb-4 text-center">
+                        Ingresar a tu cuenta
+                    </h2>
+
+                            <form asp-controller="Auth" asp-action="Login" method="post">
+
+
+                                <div class="mb-3">
+                                    <label asp-for="Email" class="form-label"></label>
+                                    <input asp-for="Email" class="form-control" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                        <label asp-for="Password" class="form-label"></label>
+
+                                        <div class="input-group">
+                                            <input asp-for="Password"
+                                                class="form-control"
+                                                id="passwordInput" />
+
+                                            <button type="button"
+                                                    class="btn btn-outline-secondary"
+                                                    onclick="togglePassword('passwordInput', this)">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+
+                                        <span asp-validation-for="Password" class="text-danger"></span>
+                                </div>
+
+                                
+
+                                <button type="submit" class="btn btn-primary">
+                                    Ingresar
+                                </button>
+
+                            </form>
+                       </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+     <script src="~/js/password-toggle.js"></script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
