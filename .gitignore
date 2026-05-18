@@ -486,3 +486,5 @@ wwwroot/lib/
 bin/
 obj/
 .vs/
+appsettings.*.json
+!appsettings.json

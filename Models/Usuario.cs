@@ -52,5 +52,7 @@ namespace InffoEventos.Models
 
         [ForeignKey(nameof(idRol))]
         public Rol? Rol { get; set; }
+        public ICollection<PasswordResetToken> PasswordResetTokens { get; set; }
+       = new List<PasswordResetToken>();
     }
 }

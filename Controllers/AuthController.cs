@@ -8,6 +8,7 @@ using InffoEventos.Constants;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using InffoEventos.Services.Interfaces;
 
 namespace InffoEventos.Controllers
 {
@@ -15,13 +16,16 @@ namespace InffoEventos.Controllers
     {
         private readonly AppDbContext _context;
         private readonly PasswordService _passwordService;
+        private readonly IEmailService _emailService;
 
         public AuthController(
             AppDbContext context,
-            PasswordService passwordService)
+            PasswordService passwordService,
+            IEmailService emailService)
         {
             _context = context;
             _passwordService = passwordService;
+             _emailService = emailService;
         }
 
         [HttpGet]
@@ -151,6 +155,11 @@ namespace InffoEventos.Controllers
                 CookieAuthenticationDefaults.AuthenticationScheme);
 
             return RedirectToAction("Login", "Auth");
+        }
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
         }
     }
 }

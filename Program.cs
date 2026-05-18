@@ -2,6 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using InffoEventos.Data;
 using InffoEventos.Security;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using InffoEventos.Models;
+using InffoEventos.Services;    
+using InffoEventos.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +36,11 @@ builder.Services
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
         options.Cookie.SameSite = SameSiteMode.Strict;
     });
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings")
+    );
+
+builder.Services.AddScoped<IEmailService, EmailService>();    
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddAuthorization();
 
