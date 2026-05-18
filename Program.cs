@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using InffoEventos.Models;
 using InffoEventos.Services;    
 using InffoEventos.Services.Interfaces;
+using InffoEventos.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,9 +41,12 @@ builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings")
     );
 
-builder.Services.AddScoped<IEmailService, EmailService>();    
+builder.Services.AddScoped<IEmailService, EmailService>(); 
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IRepositorioAuth, RepositorioAuth>();   
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddAuthorization();
+builder.Services.AddHttpContextAccessor();
 
 var app = builder.Build();
 

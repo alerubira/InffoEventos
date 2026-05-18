@@ -1,32 +1,24 @@
-using InffoEventos.Data;
-using InffoEventos.Models;
-using InffoEventos.Security;
-using InffoEventos.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using InffoEventos.Constants;
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using InffoEventos.Services.Interfaces;
+using InffoEventos.ViewModels;
+using System.Security.Claims;
 
 namespace InffoEventos.Controllers
 {
     public class AuthController : Controller
     {
-        private readonly AppDbContext _context;
-        private readonly PasswordService _passwordService;
-        private readonly IEmailService _emailService;
+        private readonly IAuthService _authService;
 
-        public AuthController(
-            AppDbContext context,
-            PasswordService passwordService,
-            IEmailService emailService)
+        public AuthController(IAuthService authService)
         {
-            _context = context;
-            _passwordService = passwordService;
-             _emailService = emailService;
+            _authService = authService;
         }
+
+        // -----------------------
+        // REGISTER
+        // -----------------------
 
         [HttpGet]
         public IActionResult Register()
@@ -39,107 +31,54 @@ namespace InffoEventos.Controllers
         public async Task<IActionResult> Register(RegisterVM model)
         {
             if (!ModelState.IsValid)
+                return View(model);
+
+            try
             {
+                await _authService.Registrar(model);
+
+                TempData["Success"] = "Usuario registrado correctamente.";
+                return RedirectToAction("Login");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", ex.Message);
                 return View(model);
             }
-
-            bool emailExiste = await _context.Usuario
-                .AnyAsync(u => u.email == model.Email);
-
-            if (emailExiste)
-            {
-                ModelState.AddModelError(
-                    "Email",
-                    "El email ya se encuentra registrado.");
-
-                return View(model);
-            }
-
-            string passwordHash =
-                _passwordService.HashPassword(model.Password);
-
-            Usuario usuario = new Usuario
-            {
-                nombre = model.Nombre,
-                apellido = model.Apellido,
-                email = model.Email,
-                claveHash = passwordHash,
-                telefono = model.Telefono,
-                nombreOrganizacion = model.NombreOrganizacion,
-                idRol= RolesSistema.Organizador,
-                 fechaRegistro = DateTime.UtcNow
-            };
-
-            _context.Usuario.Add(usuario);
-
-            await _context.SaveChangesAsync();
-
-            TempData["Success"] =
-                "Usuario registrado correctamente.";
-
-            return RedirectToAction("Login");
         }
-         [HttpGet]
+
+        // -----------------------
+        // LOGIN
+        // -----------------------
+
+        [HttpGet]
         public IActionResult Login()
         {
             return View();
         }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginVM model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
-            }
 
-            var usuario = await _context.Usuario
-                .Include(u => u.Rol)
-                .FirstOrDefaultAsync(u => u.email == model.Email);
+            var usuario = await _authService.IniciarSesion(model);
 
             if (usuario == null)
             {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "Email o contraseña incorrectos.");
-
+                ModelState.AddModelError("", "Email o contraseña incorrectos.");
                 return View(model);
             }
 
-            bool passwordValida = _passwordService.VerifyPassword(
-                model.Password,
-                usuario.claveHash);
+            var claims = await _authService.GenerarClaims(usuario);
 
-            if (!passwordValida)
-            {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "Email o contraseña incorrectos.");
-
-                return View(model);
-            }
-
-            List<Claim> claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.NameIdentifier,
-                    usuario.idUsuario.ToString()),
-
-                new Claim(ClaimTypes.Name,
-                    $"{usuario.nombre} {usuario.apellido}"),
-
-                new Claim(ClaimTypes.Email,
-                    usuario.email),
-
-                new Claim(ClaimTypes.Role,
-                    usuario.idRol.ToString())
-            };
-
-            ClaimsIdentity claimsIdentity = new ClaimsIdentity(
+            var claimsIdentity = new ClaimsIdentity(
                 claims,
                 CookieAuthenticationDefaults.AuthenticationScheme);
 
-            ClaimsPrincipal claimsPrincipal =
-                new ClaimsPrincipal(claimsIdentity);
+            var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
 
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
@@ -147,19 +86,99 @@ namespace InffoEventos.Controllers
 
             return RedirectToAction("Index", "Evento");
         }
+
+        // -----------------------
+        // LOGOUT
+        // -----------------------
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme);
+            await _authService.CerrarSesion(HttpContext);
 
-            return RedirectToAction("Login", "Auth");
+            return RedirectToAction("Login");
         }
+
+        // -----------------------
+        // FORGOT PASSWORD
+        // -----------------------
+
         [HttpGet]
         public IActionResult ForgotPassword()
         {
             return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordVM model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            await _authService.SolicitarRecuperacionContrasena(
+                model.Email,
+                Request.Scheme
+            );
+
+            TempData["Success"] =
+                "Si el correo existe, enviaremos instrucciones para recuperar la contraseña.";
+
+            return RedirectToAction(nameof(ForgotPassword));
+        }
+
+        // -----------------------
+        // RESET PASSWORD
+        // -----------------------
+
+        [HttpGet]
+        public IActionResult ResetPassword(string token)
+        {
+            if (string.IsNullOrEmpty(token))
+            {
+                TempData["Error"] = "El enlace es inválido o expiró.";
+                return RedirectToAction("Login");
+            }
+
+            return View(new ResetPasswordVM
+            {
+                Token = token
+            });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(ResetPasswordVM model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            bool valido = await _authService.ValidarToken(model.Token);
+
+            if (!valido)
+            {
+                TempData["Error"] = "El enlace es inválido o expiró.";
+                return RedirectToAction("Login");
+            }
+
+            try
+            {
+                await _authService.CambiarContrasena(
+                    model.Token,
+                    model.Password
+                );
+
+                TempData["Success"] =
+                    "La contraseña fue actualizada correctamente.";
+
+                return RedirectToAction("Login");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+                return View(model);
+            }
         }
     }
 }
