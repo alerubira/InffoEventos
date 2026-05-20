@@ -9,7 +9,6 @@ using InffoEventos.Repositories;
 using InffoEventos.Services.Interfaces;
 using InffoEventos.Constants;
 
-
 namespace InffoEventos.Services
 {
     public class AuthService : IAuthService
@@ -35,12 +34,14 @@ namespace InffoEventos.Services
         // REGISTER
         // -----------------------
 
-        public async Task Registrar(RegisterVM model)
+        public async Task<ResultadoOperacion> Registrar(RegisterVM model)
         {
             bool existe = await _repo.ExisteEmail(model.Email);
 
             if (existe)
-                throw new Exception("El email ya está registrado.");
+                return ResultadoOperacion.Fail(
+                    MensajesSistema.EmailYaRegistrado
+                );
 
             string hash = _passwordService.HashPassword(model.Password);
 
@@ -58,18 +59,24 @@ namespace InffoEventos.Services
 
             await _repo.AgregarUsuario(usuario);
             await _repo.GuardarCambios();
+
+            return ResultadoOperacion.Ok(
+                MensajesSistema.EXITO
+            );
         }
 
         // -----------------------
         // LOGIN
         // -----------------------
 
-        public async Task<Usuario?> IniciarSesion(LoginVM model)
+        public async Task<ResultadoOperacion<Usuario>> IniciarSesion(LoginVM model)
         {
             var usuario = await _repo.ObtenerUsuarioPorEmail(model.Email);
 
             if (usuario == null)
-                return null;
+                return ResultadoOperacion<Usuario>.Fail(
+                    MensajesSistema.UsuarioClaveIncorrecta
+                );
 
             bool valido = _passwordService.VerifyPassword(
                 model.Password,
@@ -77,16 +84,18 @@ namespace InffoEventos.Services
             );
 
             if (!valido)
-                return null;
+                return ResultadoOperacion<Usuario>.Fail(
+                    MensajesSistema.UsuarioClaveIncorrecta
+                );
 
-            return usuario;
+            return ResultadoOperacion<Usuario>.Ok(usuario);
         }
 
         // -----------------------
         // CLAIMS
         // -----------------------
 
-        public Task<List<Claim>> GenerarClaims(Usuario usuario)
+        public Task<ResultadoOperacion<List<Claim>>> GenerarClaims(Usuario usuario)
         {
             var claims = new List<Claim>
             {
@@ -96,30 +105,33 @@ namespace InffoEventos.Services
                 new Claim(ClaimTypes.Role, usuario.idRol.ToString())
             };
 
-            return Task.FromResult(claims);
+            return Task.FromResult(
+                ResultadoOperacion<List<Claim>>.Ok(claims)
+            );
         }
 
         // -----------------------
         // LOGOUT
         // -----------------------
 
-        public async Task CerrarSesion(HttpContext httpContext)
+        public async Task<ResultadoOperacion> CerrarSesion(HttpContext httpContext)
         {
             await httpContext.SignOutAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme);
+
+            return ResultadoOperacion.Ok();
         }
 
         // -----------------------
         // FORGOT PASSWORD
         // -----------------------
 
-        public async Task SolicitarRecuperacionContrasena(string email, string scheme)
+        public async Task<ResultadoOperacion> SolicitarRecuperacionContrasena(string email, string scheme)
         {
             var usuario = await _repo.ObtenerUsuarioPorEmail(email);
 
-            // respuesta genérica por seguridad
             if (usuario == null)
-                return;
+                return ResultadoOperacion.Ok(); // respuesta genérica por seguridad
 
             string token = Guid.NewGuid().ToString();
 
@@ -150,28 +162,33 @@ namespace InffoEventos.Services
                 "Recuperación de contraseña",
                 cuerpo
             );
+
+            return ResultadoOperacion.Ok();
         }
 
         // -----------------------
         // VALIDAR TOKEN
         // -----------------------
 
-        public async Task<bool> ValidarToken(string token)
+        public async Task<ResultadoOperacion<bool>> ValidarToken(string token)
         {
             var reset = await _repo.ObtenerTokenValido(token);
-            return reset != null;
+
+            return ResultadoOperacion<bool>.Ok(reset != null);
         }
 
         // -----------------------
         // RESET PASSWORD
         // -----------------------
 
-        public async Task CambiarContrasena(string token, string nuevaContrasena)
+        public async Task<ResultadoOperacion> CambiarContrasena(string token, string nuevaContrasena)
         {
             var reset = await _repo.ObtenerTokenValido(token);
 
             if (reset == null)
-                throw new Exception("Token inválido o expirado.");
+                return ResultadoOperacion.Fail(
+                    Constants.MensajesSistema.TokenInvalido
+                );
 
             string hash = _passwordService.HashPassword(nuevaContrasena);
 
@@ -179,6 +196,10 @@ namespace InffoEventos.Services
 
             await _repo.MarcarTokenComoUsado(reset);
             await _repo.GuardarCambios();
+
+            return ResultadoOperacion.Ok(
+                Constants.MensajesSistema.EXITO
+            );
         }
     }
 }

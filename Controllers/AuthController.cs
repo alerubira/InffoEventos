@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using InffoEventos.Services.Interfaces;
 using InffoEventos.ViewModels;
 using System.Security.Claims;
+using InffoEventos.Constants;
+using InffoEventos.Models;
 
 namespace InffoEventos.Controllers
 {
@@ -33,18 +35,22 @@ namespace InffoEventos.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            try
-            {
-                await _authService.Registrar(model);
+            var resultado = await _authService.Registrar(model);
 
-                TempData["Success"] = "Usuario registrado correctamente.";
-                return RedirectToAction("Login");
-            }
-            catch (Exception ex)
+            if (!resultado.Exito)
             {
-                ModelState.AddModelError("", ex.Message);
+                ModelState.AddModelError(
+                    "",
+                    resultado.Mensaje!
+                );
+
                 return View(model);
             }
+
+            TempData["Success"] = resultado.Mensaje
+                ?? MensajesSistema.EXITO;
+
+            return RedirectToAction("Login");
         }
 
         // -----------------------
@@ -64,18 +70,34 @@ namespace InffoEventos.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var usuario = await _authService.IniciarSesion(model);
+            var resultado = await _authService.IniciarSesion(model);
 
-            if (usuario == null)
+            if (!resultado.Exito)
             {
-                ModelState.AddModelError("", "Email o contraseña incorrectos.");
+                ModelState.AddModelError(
+                    "",
+                    resultado.Mensaje!
+                );
+
                 return View(model);
             }
 
-            var claims = await _authService.GenerarClaims(usuario);
+            var usuario = resultado.Datos!;
+
+            var claimsResult = await _authService.GenerarClaims(usuario);
+
+            if (!claimsResult.Exito)
+            {
+                ModelState.AddModelError(
+                    "",
+                    claimsResult.Mensaje!
+                );
+
+                return View(model);
+            }
 
             var claimsIdentity = new ClaimsIdentity(
-                claims,
+                claimsResult.Datos!,
                 CookieAuthenticationDefaults.AuthenticationScheme);
 
             var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
@@ -123,7 +145,7 @@ namespace InffoEventos.Controllers
             );
 
             TempData["Success"] =
-                "Si el correo existe, enviaremos instrucciones para recuperar la contraseña.";
+                Constants.MensajesSistema.ExisteEmaiInstrucciones;
 
             return RedirectToAction(nameof(ForgotPassword));
         }
@@ -137,7 +159,7 @@ namespace InffoEventos.Controllers
         {
             if (string.IsNullOrEmpty(token))
             {
-                TempData["Error"] = "El enlace es inválido o expiró.";
+                TempData["Error"] = Constants.MensajesSistema.TokenInvalido;
                 return RedirectToAction("Login");
             }
 
@@ -154,31 +176,36 @@ namespace InffoEventos.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            bool valido = await _authService.ValidarToken(model.Token);
+            var validacion = await _authService.ValidarToken(model.Token);
 
-            if (!valido)
+            if (!validacion.Exito || validacion.Datos == false)
             {
-                TempData["Error"] = "El enlace es inválido o expiró.";
+                TempData["Error"] = validacion.Mensaje
+                    ?? Constants.MensajesSistema.TokenInvalido;
+
                 return RedirectToAction("Login");
             }
 
-            try
+            var resultado = await _authService.CambiarContrasena(
+                model.Token,
+                model.Password
+            );
+
+            if (!resultado.Exito)
             {
-                await _authService.CambiarContrasena(
-                    model.Token,
-                    model.Password
+                ModelState.AddModelError(
+                    "",
+                    resultado.Mensaje!
                 );
 
-                TempData["Success"] =
-                    "La contraseña fue actualizada correctamente.";
-
-                return RedirectToAction("Login");
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", ex.Message);
                 return View(model);
             }
+
+            TempData["Success"] =
+                resultado.Mensaje
+                ?? Constants.MensajesSistema.EXITO;
+
+            return RedirectToAction("Login");
         }
     }
 }
