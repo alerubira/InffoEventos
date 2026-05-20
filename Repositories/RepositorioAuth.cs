@@ -21,19 +21,19 @@ namespace InffoEventos.Repositories
         {
             return await _context.Usuario
                 .Include(u => u.Rol)
-                .FirstOrDefaultAsync(u => u.email == email);
+                .FirstOrDefaultAsync(u => u.email == email&&u.activo);
         }
 
         public async Task<Usuario?> ObtenerUsuarioPorId(int id)
         {
             return await _context.Usuario
-                .FirstOrDefaultAsync(u => u.idUsuario == id);
+                .FirstOrDefaultAsync(u => u.idUsuario == id && u.activo);
         }
 
         public async Task<bool> ExisteEmail(string email)
         {
             return await _context.Usuario
-                .AnyAsync(u => u.email == email);
+                .AnyAsync(u => u.email == email && u.activo);
         }
 
         public async Task AgregarUsuario(Usuario usuario)

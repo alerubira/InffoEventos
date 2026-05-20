@@ -6,6 +6,7 @@ using InffoEventos.Models;
 using InffoEventos.Services;    
 using InffoEventos.Services.Interfaces;
 using InffoEventos.Repositories;
+using InffoEventos.Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,7 +44,9 @@ builder.Services.Configure<EmailSettings>(
 
 builder.Services.AddScoped<IEmailService, EmailService>(); 
 builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IRepositorioAuth, RepositorioAuth>();   
+builder.Services.AddScoped<IRepositorioAuth, RepositorioAuth>(); 
+builder.Services.AddScoped<IEmailVerificationRepository, EmailVerificationRepository>();
+builder.Services.AddScoped<IEmailVerificationService, EmailVerificationService>();  
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();
@@ -53,11 +56,9 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-
+app.UseMiddleware<ExceptionMiddleware>();
 app.UseHttpsRedirection();
 app.UseRouting();
 
