@@ -21,6 +21,7 @@ namespace InffoEventos.Repositories
         public async Task GuardarCodigo(EmailVerificationCode entity)
         {
             await _context.EmailVerificationCodes.AddAsync(entity);
+             await _context.SaveChangesAsync();
         }
 
         // -----------------------

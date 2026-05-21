@@ -1,6 +1,7 @@
 using InffoEventos.Models;
 using InffoEventos.Repositories.Interfaces;
 using InffoEventos.Services.Interfaces;
+using InffoEventos.Constants;
 
 namespace InffoEventos.Services
 {
@@ -61,13 +62,13 @@ namespace InffoEventos.Services
             var registro = await _repo.ObtenerCodigo(email, codigo);
 
             if (registro == null)
-                return ResultadoOperacion.Fail("Código inválido");
+                return ResultadoOperacion.Fail(MensajesSistema.CodigoInvalido);
 
             if (registro.Usado)
-                return ResultadoOperacion.Fail("El código ya fue utilizado");
+                return ResultadoOperacion.Fail(MensajesSistema.CodigoInvalido);
 
             if (registro.Expiracion < DateTime.UtcNow)
-                return ResultadoOperacion.Fail("El código ha expirado");
+                return ResultadoOperacion.Fail(MensajesSistema.CodigoInvalido);
 
             registro.Usado = true;
 

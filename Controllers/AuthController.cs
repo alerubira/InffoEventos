@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using InffoEventos.Services.Interfaces;
 using InffoEventos.ViewModels;
 using System.Security.Claims;
+using InffoEventos.Extensions;
 using InffoEventos.Constants;
 using InffoEventos.Models;
 
@@ -12,10 +13,12 @@ namespace InffoEventos.Controllers
     public class AuthController : Controller
     {
         private readonly IAuthService _authService;
+        private readonly IEmailVerificationService _emailVerificationService;
 
-        public AuthController(IAuthService authService)
+        public AuthController(IAuthService authService,IEmailVerificationService emailVerificationService)
         {
             _authService = authService;
+            _emailVerificationService = emailVerificationService;
         }
 
         // -----------------------
@@ -32,7 +35,7 @@ namespace InffoEventos.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterVM model)
         {
-            if (!ModelState.IsValid)
+            /*if (!ModelState.IsValid)
                 return View(model);
 
             var resultado = await _authService.Registrar(model);
@@ -49,6 +52,115 @@ namespace InffoEventos.Controllers
 
             TempData["Success"] = resultado.Mensaje
                 ?? MensajesSistema.EXITO;
+
+            return RedirectToAction("Login");
+        }*/
+            if (!ModelState.IsValid)
+            return View(model);
+
+            var existe =
+                await _authService.ValidarEmailDisponible(
+                    model.Email);
+
+            if (!existe.Exito)
+            {
+                ModelState.AddModelError(
+                    "",
+                    existe.Mensaje!
+                );
+
+                return View(model);
+            }
+
+            HttpContext.Session.SetObjectAsJson(
+                "RegistroPendiente",
+                model
+            );
+
+            var resultado =
+                await _emailVerificationService
+                    .GenerarCodigo(model.Email);
+
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(
+                    "",
+                    resultado.Mensaje!
+                );
+
+                return View(model);
+            }
+
+            return RedirectToAction(
+                nameof(ConfirmarCodigo),
+                new { email = model.Email });
+        }
+        [HttpGet]
+        public IActionResult ConfirmarCodigo(string email)
+        {
+             var model = new ConfirmarCodigoVM
+            {
+                Email = email
+            };
+            return View(model);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarCodigo(ConfirmarCodigoVM model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            // -----------------------
+            // 1. VALIDAR CÓDIGO
+            // -----------------------
+            var validacion =
+                await _emailVerificationService
+                    .ValidarCodigo(model.Email, model.Codigo);
+
+            if (!validacion.Exito)
+            {
+                ModelState.AddModelError("", validacion.Mensaje!);
+                return View(model);
+            }
+
+            // -----------------------
+            // 2. RECUPERAR REGISTERVM DESDE SESSION
+            // -----------------------
+            var registro =
+                HttpContext.Session
+                    .GetObjectFromJson<RegisterVM>("RegistroPendiente");
+
+            if (registro == null)
+            {
+                TempData["Error"] =
+                    Constants.MensajesSistema.SesionExpirada;
+
+                return RedirectToAction("Register");
+            }
+
+            // -----------------------
+            // 3. CREAR USUARIO
+            // -----------------------
+            var resultado =
+                await _authService.Registrar(registro);
+
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError("", resultado.Mensaje!);
+                return View(model);
+            }
+
+            // -----------------------
+            // 4. LIMPIAR SESSION
+            // -----------------------
+            HttpContext.Session.Remove("RegistroPendiente");
+
+            // -----------------------
+            // 5. REDIRECCIÓN FINAL
+            // -----------------------
+            TempData["Success"] =
+                resultado.Mensaje ?? Constants.MensajesSistema.EXITO;
 
             return RedirectToAction("Login");
         }

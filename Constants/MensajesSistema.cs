@@ -7,6 +7,8 @@ namespace InffoEventos.Constants
         public const string EmailYaRegistrado = "El email ya está registrado.";
         public const string EXITO= "Operación realizada con éxito.";
         public const string TokenInvalido = "Token inválido o expirado.";
-        public const string ExisteEmaiInstrucciones = "Si el email existe, se enviarán instrucciones para realizar la accion";  
+        public const string ExisteEmaiInstrucciones = "Si el email existe, se enviarán instrucciones para realizar la accion";
+        public const string CodigoInvalido = "Código inválido.";
+        public const string SesionExpirada= "Tu sesión ha expirado. Por favor, inicia sesión nuevamente.";  
     }
 }

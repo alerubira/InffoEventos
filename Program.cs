@@ -38,6 +38,16 @@ builder.Services
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
         options.Cookie.SameSite = SameSiteMode.Strict;
     });
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+    {
+        options.IdleTimeout = TimeSpan.FromMinutes(15);
+
+        options.Cookie.HttpOnly = true;
+
+        options.Cookie.IsEssential = true;
+    });    
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings")
     );
@@ -58,10 +68,12 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseHsts();
 }
+
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseHttpsRedirection();
 app.UseRouting();
-
+app.UseSession();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

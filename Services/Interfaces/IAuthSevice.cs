@@ -19,5 +19,6 @@ namespace InffoEventos.Services.Interfaces
         Task<ResultadoOperacion> CambiarContrasena(string token, string nuevaContrasena);
 
         Task<ResultadoOperacion<bool>> ValidarToken(string token);
+        Task<ResultadoOperacion> ValidarEmailDisponible(string email);
     }
 }

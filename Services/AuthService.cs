@@ -54,7 +54,8 @@ namespace InffoEventos.Services
                 telefono = model.Telefono,
                 nombreOrganizacion = model.NombreOrganizacion,
                 idRol = RolesSistema.Organizador,
-                fechaRegistro = DateTime.UtcNow
+                fechaRegistro = DateTime.UtcNow,
+                activo=true
             };
 
             await _repo.AgregarUsuario(usuario);
@@ -201,6 +202,16 @@ namespace InffoEventos.Services
                 Constants.MensajesSistema.EXITO
             );
         }
-       
+       public async Task<ResultadoOperacion> ValidarEmailDisponible(string email)
+        {
+            bool existe = await _repo.ExisteEmail(email);
+
+            if (existe)
+                return ResultadoOperacion.Fail(
+                    MensajesSistema.EmailYaRegistrado
+                );
+
+            return ResultadoOperacion.Ok("Email disponible");
+        }
     }
 }
