@@ -5,6 +5,9 @@
     bool autenticado = User.Identity != null &&
                        User.Identity.IsAuthenticated;
 }
+@{
+    bool admin = User.IsInRole("1");
+}
 
 <nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top border-bottom box-shadow navbar-blur">
     <div class="container-fluid">
@@ -36,6 +39,16 @@
                
                 @if (autenticado)
                 {
+                     @if (admin)
+                    {
+                         <li class="nav-item">
+                            <a class="nav-link btn btn-link text-white border-1 p-1"
+                            asp-controller="Rol"
+                            asp-action="Index">
+                                Roles
+                            </a>
+                        </li>
+                    }
                     <li class="nav-item">
                         <form asp-controller="Auth"
                             asp-action="Logout"

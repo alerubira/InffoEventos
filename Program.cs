@@ -7,6 +7,8 @@ using InffoEventos.Services;
 using InffoEventos.Services.Interfaces;
 using InffoEventos.Repositories;
 using InffoEventos.Repositories.Interfaces;
+using System.Security.Claims;
+using InffoEventos.Constants;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +49,12 @@ builder.Services.AddSession(options =>
         options.Cookie.HttpOnly = true;
 
         options.Cookie.IsEssential = true;
-    });    
+    });
+builder.Services.AddAuthorization(options =>
+    {
+        options.AddPolicy("Administrador", policy =>
+            policy.RequireClaim(ClaimTypes.Role, RolesSistema.Administrador.ToString()));
+    });        
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings")
     );
@@ -56,7 +63,9 @@ builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IRepositorioAuth, RepositorioAuth>(); 
 builder.Services.AddScoped<IEmailVerificationRepository, EmailVerificationRepository>();
-builder.Services.AddScoped<IEmailVerificationService, EmailVerificationService>();  
+builder.Services.AddScoped<IEmailVerificationService, EmailVerificationService>();
+builder.Services.AddScoped<IRolRepository, RolRepository>();
+builder.Services.AddScoped<IRolService, RolService>();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();

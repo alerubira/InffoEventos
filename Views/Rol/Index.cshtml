@@ -1,0 +1,56 @@
+@model IEnumerable<InffoEventos.Models.Rol>
+
+@{
+    ViewData["Title"] = "Roles del sistema";
+}
+
+<div class="d-flex justify-content-center">
+     <h2>Rol del sistema</h2>
+
+    <a asp-controller="Rol" asp-action="Create"  class="btn btn-primary">
+        Nuevo Rol
+    </a>
+</div>
+
+
+<div class="d-flex justify-content-center">
+    <table class="table mt-3 w-auto table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.idRol)</th>
+                <th>@Html.DisplayNameFor(model => model.nombre)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rol in Model)
+            {
+                <tr>
+                    <td>
+                        @rol.idRol
+                    </td>
+                    <td>
+                        @rol.nombre
+                    </td>
+                   
+                    <td>
+                        <div class="btn-group" role="group">
+                        
+                            <a class="btn btn-primary" asp-controller="Rol" asp-action="Edit"
+                            asp-route-id="@rol.idRol" title="Editar">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <a class="btn btn-danger" asp-controller="Rol" asp-action="Delete" 
+                            asp-route-id="@rol.idRol" 
+                            title="Eliminar">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </a>
+                            
+                            
+                        </div>
+                    </td>
+                </tr>    
+            }
+        </tbody>
+    </table>
+</div>

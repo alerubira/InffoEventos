@@ -9,6 +9,9 @@ namespace InffoEventos.Constants
         public const string TokenInvalido = "Token inválido o expirado.";
         public const string ExisteEmaiInstrucciones = "Si el email existe, se enviarán instrucciones para realizar la accion";
         public const string CodigoInvalido = "Código inválido.";
-        public const string SesionExpirada= "Tu sesión ha expirado. Por favor, inicia sesión nuevamente.";  
+        public const string SesionExpirada= "Tu sesión ha expirado. Por favor, inicia sesión nuevamente."; 
+        public const string NombreExistente = "El nombre ya existe."; 
+        public const string ObjetoNoEncontrado = "El objeto no fue encontrado.";
+        public const string ErrorAlEliminar = "Error al eliminar el objeto.";
     }
 }
