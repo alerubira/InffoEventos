@@ -4,6 +4,7 @@ using InffoEventos.Constants;
 using InffoEventos.ViewModels;
 using InffoEventos.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using InffoEventos.Security;
 
 namespace InffoEventos.Services
 {
@@ -11,11 +12,13 @@ namespace InffoEventos.Services
     {
         private readonly IUsuarioRepository _usuarioRepository;
         private readonly IAuthRepository _authRepository;
+         private readonly PasswordService _passwordService;
 
-        public UsuarioService(IUsuarioRepository usuarioRepository, IAuthRepository authRepository)
+        public UsuarioService(IUsuarioRepository usuarioRepository, IAuthRepository authRepository, PasswordService passwordService)
         {
             _usuarioRepository = usuarioRepository;
             _authRepository = authRepository;
+            _passwordService = passwordService;
         }
         public async Task<ResultadoOperacion<UsuarioDetalleVM?>> ObtenerUsuarioPorId(int id)
         {
@@ -60,6 +63,7 @@ namespace InffoEventos.Services
            
             return ResultadoOperacion<UsuarioEditarVM?>.Ok(vm);
         }
+
         public async Task<ResultadoOperacion> EditarUsuario(UsuarioEditarVM model,int id)
         {
             if(model.IdUsuario != id)
@@ -90,6 +94,36 @@ namespace InffoEventos.Services
             usuario.email = model.Email;
             usuario.telefono = model.Telefono;
             usuario.nombreOrganizacion = model.NombreOrganizacion;
+            await _usuarioRepository.GuardarCambios();
+            
+           
+            return ResultadoOperacion.Ok(MensajesSistema.EXITO);
+        }
+         public async Task<ResultadoOperacion> EditarPassword(UsuarioEditarPasswordVM model,int id)
+        {
+            if(model.IdUsuario != id)
+            {
+                return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
+            }
+            Usuario? usuario = await _usuarioRepository
+                .ObtenerUsuarioPorId(model.IdUsuario);
+
+            if (usuario == null)
+            {
+                return ResultadoOperacion.Fail(
+                    MensajesSistema.ObjetoNoEncontrado);
+            }
+            if(model.IdUsuario!= id)
+            {
+                return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
+            }
+            var okPaswword= _passwordService.VerifyPassword(model.PasswordActual, usuario.claveHash);
+            if (!okPaswword)            {
+                return ResultadoOperacion.Fail(MensajesSistema.UsuarioClaveIncorrecta);
+            }
+            var nuevoHash = _passwordService.HashPassword(model.NuevaPassword);
+
+            usuario.claveHash = nuevoHash;
             await _usuarioRepository.GuardarCambios();
             
            

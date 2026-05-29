@@ -87,5 +87,48 @@ namespace InffoEventos.Controllers
 
             return RedirectToAction(nameof(Detalle));
         }
+        [HttpGet]
+        public async Task<IActionResult> EditPassword()
+        { 
+              string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(idClaim))
+            {
+                return RedirectToAction("Login", "Auth");
+            }
+
+            int id = int.Parse(idClaim);
+             UsuarioEditarPasswordVM vm =
+        new UsuarioEditarPasswordVM
+        {
+            IdUsuario = int.Parse(idClaim)
+        };
+           
+            return View(vm);
+        }
+        [HttpPost]
+        public async Task<IActionResult> EditPassword(UsuarioEditarPasswordVM model)
+        { 
+              string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(idClaim))
+            {
+                return RedirectToAction("Login", "Auth");
+            }
+            int id = int.Parse(idClaim);
+            var resultado=await _usuarioService.EditarPassword(model,id);
+            if (!resultado.Exito)            {
+                ModelState.AddModelError("", resultado.Mensaje ?? "Error al editar la contraseña.");
+                return View(model);
+            }
+           
+
+                TempData["Success"] =
+                resultado.Mensaje ?? "Contraseña editada exitosamente.";
+
+         
+           
+            return RedirectToAction(nameof(Detalle));
+        }
     }
 }

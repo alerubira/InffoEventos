@@ -13,4 +13,5 @@ public interface IUsuarioService
   Task<ResultadoOperacion<UsuarioDetalleVM?>> ObtenerUsuarioPorId(int id);
    Task<ResultadoOperacion<UsuarioEditarVM?>> ObtenerUsuarioPorIdEdit(int id);
    Task<ResultadoOperacion> EditarUsuario(UsuarioEditarVM model,int id);
+    Task<ResultadoOperacion> EditarPassword(UsuarioEditarPasswordVM model,int id);
 }
