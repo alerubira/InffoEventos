@@ -135,3 +135,150 @@ Formulario de edición de perfil.
 * Uso correcto del tracking de Entity Framework Core
 * Implementación del patrón PRG (Post/Redirect/Get)
 * Validaciones centralizadas en Services
+# Cambio de Contraseña de Usuario
+
+## Descripción
+
+Se implementó la funcionalidad para que un usuario autenticado pueda actualizar su contraseña desde su perfil.
+
+La funcionalidad sigue la arquitectura de capas utilizada en el proyecto:
+
+* Controller
+* Service
+* Repository
+* ViewModel
+
+---
+
+# Flujo de funcionamiento
+
+## Acceso a la pantalla
+
+El usuario accede desde la vista de perfil mediante la opción:
+
+```text
+Cambiar Contraseña
+```
+
+La acción `EditPassword` obtiene el identificador del usuario desde las claims de autenticación y genera el ViewModel necesario para la vista.
+
+---
+
+## Formulario de cambio
+
+El formulario solicita:
+
+* Contraseña actual
+* Nueva contraseña
+* Confirmación de nueva contraseña
+
+---
+
+# ViewModel utilizado
+
+## UsuarioEditarPasswordVM
+
+Campos:
+
+| Campo             | Descripción                         |
+| ----------------- | ----------------------------------- |
+| IdUsuario         | Identificador del usuario           |
+| PasswordActual    | Contraseña actual                   |
+| NuevaPassword     | Nueva contraseña                    |
+| ConfirmarPassword | Confirmación de la nueva contraseña |
+
+Validaciones implementadas:
+
+* Todos los campos son obligatorios.
+* La nueva contraseña debe tener al menos 8 caracteres.
+* La confirmación debe coincidir con la nueva contraseña.
+
+---
+
+# Validaciones de seguridad
+
+Antes de actualizar la contraseña se realizan las siguientes verificaciones:
+
+## Usuario autenticado
+
+Se obtiene el identificador desde:
+
+```csharp
+ClaimTypes.NameIdentifier
+```
+
+---
+
+## Integridad de la solicitud
+
+Se verifica que:
+
+```text
+IdUsuario del formulario
+=
+IdUsuario de la claim
+```
+
+Esto evita modificaciones maliciosas del formulario.
+
+---
+
+## Existencia del usuario
+
+Se valida que el usuario exista y se encuentre activo.
+
+---
+
+## Contraseña actual
+
+Se verifica que la contraseña ingresada coincida con la contraseña almacenada.
+
+La comparación se realiza utilizando el servicio de hashing de contraseñas utilizado por el sistema.
+
+---
+
+## Nueva contraseña
+
+La nueva contraseña es validada antes de almacenarse.
+
+Posteriormente se genera un nuevo hash y se reemplaza el valor almacenado.
+
+---
+
+# Persistencia
+
+La actualización se realiza mediante Entity Framework Core utilizando el mecanismo de tracking de entidades.
+
+Una vez modificada la propiedad correspondiente se ejecuta:
+
+```csharp
+await _usuarioRepository.GuardarCambios();
+```
+
+---
+
+# Experiencia de usuario
+
+Se implementa el patrón:
+
+```text
+POST → Redirect → GET
+```
+
+Beneficios:
+
+* Evita reenvío de formularios.
+* Recarga información actualizada desde la base de datos.
+* Mejora la experiencia del usuario.
+
+---
+
+# Beneficios de la implementación
+
+* Validación de identidad mediante claims.
+* Protección frente a manipulación de formularios.
+* Reutilización del sistema de hashing existente.
+* Separación de responsabilidades por capas.
+* Uso de ViewModels específicos.
+* Compatibilidad con futuras políticas de seguridad.
+
