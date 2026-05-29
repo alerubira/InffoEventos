@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using InffoEventos.Constants;
 
 namespace InffoEventos.ViewModels
 {
@@ -12,9 +13,9 @@ namespace InffoEventos.ViewModels
         [Required(ErrorMessage = "La contraseña es obligatoria.")]
         [DataType(DataType.Password)]
         [StringLength(
-            100,
-            MinimumLength = 8,
-            ErrorMessage = "La contraseña debe tener al menos 8 caracteres.")]
+            RequerimientosClaves.LongitudMaximaPassword,
+            MinimumLength = RequerimientosClaves.LongitudMinimaPassword,
+            ErrorMessage = RequerimientosClaves.RequerimientosPasword)]
         public string Password { get; set; } = string.Empty;
     }
 }        

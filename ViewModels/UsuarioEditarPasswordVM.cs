@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-
+using InffoEventos.Constants;
 namespace InffoEventos.ViewModels
 {
     public class UsuarioEditarPasswordVM
@@ -7,23 +7,23 @@ namespace InffoEventos.ViewModels
         [Required]
         public int IdUsuario { get; set; }
 
-        [Required(ErrorMessage = "La contraseña actual es obligatoria.")]
+        [Required(ErrorMessage = RequerimientosClaves.PasswordObligatorio)]
         [DataType(DataType.Password)]
         public string PasswordActual { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La nueva contraseña es obligatoria.")]
+        [Required(ErrorMessage = RequerimientosClaves.PasswordObligatorio)]
         [DataType(DataType.Password)]
         [StringLength(
-            100,
-            MinimumLength = 8,
-            ErrorMessage = "La contraseña debe tener al menos 8 caracteres.")]
+            RequerimientosClaves.LongitudMaximaPassword,
+            MinimumLength = RequerimientosClaves.LongitudMinimaPassword,
+            ErrorMessage = RequerimientosClaves.RequerimientosPasword)]
         public string NuevaPassword { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Debe confirmar la nueva contraseña.")]
+        [Required(ErrorMessage = RequerimientosClaves.PasswordObligatorio)]
         [DataType(DataType.Password)]
         [Compare(
             "NuevaPassword",
-            ErrorMessage = "Las contraseñas no coinciden.")]
+            ErrorMessage = RequerimientosClaves.PasswordNoCoinciden)]
         public string ConfirmarPassword { get; set; } = string.Empty;
     }
 }

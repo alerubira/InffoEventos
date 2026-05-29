@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using InffoEventos.Constants;
 
 namespace InffoEventos.ViewModels
 {
@@ -17,19 +18,19 @@ namespace InffoEventos.ViewModels
         [StringLength(150)]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La contraseña es obligatoria.")]
+        [Required(ErrorMessage = RequerimientosClaves.PasswordObligatorio)]
         [DataType(DataType.Password)]
         [StringLength(
-            100,
-            MinimumLength = 8,
-            ErrorMessage = "La contraseña debe tener al menos 8 caracteres.")]
+            RequerimientosClaves.LongitudMaximaPassword,
+            MinimumLength = RequerimientosClaves.LongitudMinimaPassword,
+            ErrorMessage = RequerimientosClaves.RequerimientosPasword)]
         public string Password { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Debe confirmar la contraseña.")]
+        [Required(ErrorMessage = RequerimientosClaves.PasswordObligatorio)]
         [DataType(DataType.Password)]
         [Compare(
             "Password",
-            ErrorMessage = "Las contraseñas no coinciden.")]
+            ErrorMessage = RequerimientosClaves.PasswordNoCoinciden)]
         public string ConfirmPassword { get; set; } = string.Empty;
 
         [StringLength(30)]
