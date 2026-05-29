@@ -1,5 +1,5 @@
 using InffoEventos.Models;
-public interface IRepositorioAuth
+public interface IAuthRepository
 {
     // USUARIO
     Task<Usuario?> ObtenerUsuarioPorEmail(string email);

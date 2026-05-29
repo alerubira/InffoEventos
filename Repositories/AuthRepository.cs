@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InffoEventos.Repositories
 {
-    public class RepositorioAuth : IRepositorioAuth
+    public class AuthRepository : IAuthRepository
     {
         private readonly AppDbContext _context;
 
-        public RepositorioAuth(AppDbContext context)
+        public AuthRepository(AppDbContext context)
         {
             _context = context;
         }

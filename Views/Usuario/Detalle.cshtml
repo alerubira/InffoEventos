@@ -1,0 +1,132 @@
+@model InffoEventos.ViewModels.UsuarioDetalleVM
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div>
+                    @if (!string.IsNullOrEmpty(Model.Logo))
+                    {
+                        <img src="@Model.Logo"
+                             alt="Logo"
+                             class="rounded-circle"
+                             style="width:120px;height:120px;object-fit:cover;">
+                    }
+                    else
+                    {
+                        <div class="bg-secondary rounded-circle d-flex justify-content-center align-items-center text-white"
+                             style="width:120px;height:120px;font-size:40px;">
+                            @Model.Nombre.Substring(0,1)
+                        </div>
+                    }
+                </div>
+
+                <div class="ms-4">
+                    <h2 class="mb-1">
+                        @Model.Nombre @Model.Apellido
+                    </h2>
+
+                    <p class="text-muted mb-1">
+                        @Model.Email
+                    </p>
+
+                    <span class="badge bg-primary">
+                        @Model.Rol
+                    </span>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Nombre</label>
+                    <p>@Model.Nombre</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Apellido</label>
+                    <p>@Model.Apellido</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Email</label>
+                    <p>@Model.Email</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Teléfono</label>
+                    <p>
+                        @(string.IsNullOrEmpty(Model.Telefono)
+                            ? "No especificado"
+                            : Model.Telefono)
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Organización</label>
+                    <p>
+                        @(string.IsNullOrEmpty(Model.NombreOrganizacion)
+                            ? "No especificada"
+                            : Model.NombreOrganizacion)
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Fecha de registro</label>
+                    <p>@Model.FechaRegistro.ToString("dd/MM/yyyy")</p>
+                </div>
+
+            </div>
+             @if (!string.IsNullOrEmpty(Model.Banner))
+                {
+                    <hr />
+
+                    <div class="mt-3">
+                        <label class="fw-bold mb-2 d-block">
+                            Logo de la organización
+                        </label>
+
+                        <img src="@Model.Banner"
+                            alt="Logo organización"
+                            class="img-fluid rounded shadow-sm border"
+                            style="max-height:200px;object-fit:contain;">
+                    </div>
+                }
+
+
+            <div class="mt-4 d-flex gap-2">
+
+                <a asp-controller="Usuario"
+                   asp-action="EditPerfil"
+                   class="btn btn-primary">
+                    Editar Perfil
+                </a>
+
+                <a asp-controller="Usuario"
+                   asp-action="CambiarPassword"
+                   class="btn btn-outline-secondary">
+                    Cambiar Contraseña
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

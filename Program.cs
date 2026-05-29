@@ -61,11 +61,13 @@ builder.Services.Configure<EmailSettings>(
 
 builder.Services.AddScoped<IEmailService, EmailService>(); 
 builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IRepositorioAuth, RepositorioAuth>(); 
+builder.Services.AddScoped<IAuthRepository, AuthRepository>(); 
 builder.Services.AddScoped<IEmailVerificationRepository, EmailVerificationRepository>();
 builder.Services.AddScoped<IEmailVerificationService, EmailVerificationService>();
 builder.Services.AddScoped<IRolRepository, RolRepository>();
 builder.Services.AddScoped<IRolService, RolService>();
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();

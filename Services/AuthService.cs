@@ -13,13 +13,13 @@ namespace InffoEventos.Services
 {
     public class AuthService : IAuthService
     {
-        private readonly IRepositorioAuth _repo;
+        private readonly IAuthRepository _repo;
         private readonly PasswordService _passwordService;
         private readonly IEmailService _emailService;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         public AuthService(
-            IRepositorioAuth repo,
+            IAuthRepository repo,
             PasswordService passwordService,
             IEmailService emailService,
             IHttpContextAccessor httpContextAccessor)
