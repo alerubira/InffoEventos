@@ -92,23 +92,21 @@
                     <p>@Model.FechaRegistro.ToString("dd/MM/yyyy")</p>
                 </div>
 
-            </div>
-             @if (!string.IsNullOrEmpty(Model.Banner))
-                {
-                    <hr />
+            </div> 
 
-                    <div class="mt-3">
-                        <label class="fw-bold mb-2 d-block">
-                            Logo de la organización
-                        </label>
+                <hr />
 
-                        <img src="@Model.Banner"
-                            alt="Logo organización"
-                            class="img-fluid rounded shadow-sm border"
-                            style="max-height:200px;object-fit:contain;">
-                    </div>
-                }
+                <div class="mt-3">
+                    <label class="fw-bold mb-2 d-block">
+                        Banner de la organización
+                    </label>
 
+                   <img src="@Model.BannerMostrar"
+                    alt="Banner organización"
+                    class="img-fluid rounded shadow-sm border w-100">
+                </div>
+             
+         
 
             <div class="mt-4 d-flex gap-2">
 

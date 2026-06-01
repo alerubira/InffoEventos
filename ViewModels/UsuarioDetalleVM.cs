@@ -21,5 +21,9 @@ namespace InffoEventos.ViewModels
         public string Rol { get; set; } = string.Empty;
 
         public DateTime FechaRegistro { get; set; }
-    }
+        public string BannerMostrar =>
+        string.IsNullOrEmpty(Banner)
+            ? Rutas.IMG_BANNER_DEFAULT
+            : Banner;
+        }
 }

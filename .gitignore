@@ -488,3 +488,9 @@ obj/
 .vs/
 appsettings.*.json
 !appsettings.json
+# Uploads de usuarios
+wwwroot/uploads/**
+
+# Mantener estructura de carpetas
+!wwwroot/uploads/
+!wwwroot/uploads/.gitkeep
