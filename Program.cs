@@ -58,7 +58,11 @@ builder.Services.AddAuthorization(options =>
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings")
     );
+builder.Services.AddHttpContextAccessor();
 
+builder.Services.AddScoped<
+    IUsuarioActualService,
+    UsuarioActualService>();
 builder.Services.AddScoped<IEmailService, EmailService>(); 
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>(); 

@@ -14,16 +14,25 @@ namespace InffoEventos.Services
         private readonly IUsuarioRepository _usuarioRepository;
         private readonly IAuthRepository _authRepository;
          private readonly PasswordService _passwordService;
+         private readonly IUsuarioActualService _usuarioActual;
 
-        public UsuarioService(IUsuarioRepository usuarioRepository, IAuthRepository authRepository, PasswordService passwordService)
+        public UsuarioService(IUsuarioRepository usuarioRepository,
+         IAuthRepository authRepository, PasswordService passwordService, 
+         IUsuarioActualService usuarioActual)
         {
             _usuarioRepository = usuarioRepository;
             _authRepository = authRepository;
             _passwordService = passwordService;
+            _usuarioActual = usuarioActual;
         }
-        public async Task<ResultadoOperacion<UsuarioDetalleVM?>> ObtenerUsuarioPorId(int id)
+        public async Task<ResultadoOperacion<UsuarioDetalleVM?>> ObtenerUsuarioDetalleVM()
         {
-            var resultado =await _usuarioRepository.ObtenerUsuarioPorId(id);
+            int? idUsuario = _usuarioActual.IdUsuario;
+            if (idUsuario == null)
+            {
+                return ResultadoOperacion<UsuarioDetalleVM?>.Fail(MensajesSistema.ObjetoNoEncontrado);
+             }
+            var resultado =await _usuarioRepository.ObtenerUsuarioPorId(idUsuario.Value);
             if(resultado == null)
             {
                 return ResultadoOperacion<UsuarioDetalleVM?>.Fail(MensajesSistema.ObjetoNoEncontrado);
@@ -44,9 +53,14 @@ namespace InffoEventos.Services
            
             return ResultadoOperacion<UsuarioDetalleVM?>.Ok(vm);
         }
-        public async Task<ResultadoOperacion<UsuarioEditarVM?>> ObtenerUsuarioPorIdEdit(int id)
+        public async Task<ResultadoOperacion<UsuarioEditarVM?>> ObtenerUsuarioEditVM()
         {
-            var resultado =await _usuarioRepository.ObtenerUsuarioPorId(id);
+            int? idUsuario = _usuarioActual.IdUsuario;
+            if (idUsuario == null)
+            {
+                return ResultadoOperacion<UsuarioEditarVM?>.Fail(MensajesSistema.ObjetoNoEncontrado);
+             }
+            var resultado =await _usuarioRepository.ObtenerUsuarioPorId(idUsuario.Value);
             if(resultado == null)
             {
                 return ResultadoOperacion<UsuarioEditarVM?>.Fail(MensajesSistema.ObjetoNoEncontrado);
@@ -65,9 +79,10 @@ namespace InffoEventos.Services
             return ResultadoOperacion<UsuarioEditarVM?>.Ok(vm);
         }
 
-        public async Task<ResultadoOperacion> EditarUsuario(UsuarioEditarVM model,int id)
+        public async Task<ResultadoOperacion> EditarUsuario(UsuarioEditarVM model)
         {
-            if(model.IdUsuario != id)
+
+            if(model.IdUsuario != _usuarioActual.IdUsuario)
             {
                 return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
             }
@@ -100,9 +115,9 @@ namespace InffoEventos.Services
            
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
-         public async Task<ResultadoOperacion> EditarPassword(UsuarioEditarPasswordVM model,int id)
+         public async Task<ResultadoOperacion> EditarPassword(UsuarioEditarPasswordVM model)
         {
-            if(model.IdUsuario != id)
+            if(model.IdUsuario != _usuarioActual.IdUsuario)
             {
                 return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
             }
@@ -114,7 +129,7 @@ namespace InffoEventos.Services
                 return ResultadoOperacion.Fail(
                     MensajesSistema.ObjetoNoEncontrado);
             }
-            if(model.IdUsuario!= id)
+            if(model.IdUsuario!= _usuarioActual.IdUsuario)
             {
                 return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
             }
@@ -130,7 +145,7 @@ namespace InffoEventos.Services
            
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
-        public async Task<ResultadoOperacion> ActualizarLogo(IFormFile logo, int idUsuario,int idClaim)
+        public async Task<ResultadoOperacion> ActualizarLogo(IFormFile logo, int idUsuario)
         {
             Usuario? usuario = await _usuarioRepository.ObtenerUsuarioPorId(idUsuario);
             if (usuario == null)
@@ -138,7 +153,7 @@ namespace InffoEventos.Services
                 return ResultadoOperacion.Fail(MensajesSistema.ObjetoNoEncontrado);
             }
 
-            if (idUsuario != idClaim)
+            if (idUsuario != _usuarioActual.IdUsuario)
             {
                 return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
             }

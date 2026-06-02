@@ -9,13 +9,14 @@ namespace InffoEventos.Controllers
     [Authorize]
     public class UsuarioController : Controller
     {
-        
         private readonly IUsuarioService _usuarioService;
-
-        public UsuarioController( IUsuarioService usuarioService)
+        
+        private readonly IUsuarioActualService _usuarioActual;
+        public UsuarioController( IUsuarioService usuarioService, IUsuarioActualService usuarioActual)
         {
             
             _usuarioService = usuarioService;
+            _usuarioActual = usuarioActual;
         }
         [HttpGet]
         public IActionResult Index()
@@ -26,16 +27,9 @@ namespace InffoEventos.Controllers
         [HttpGet]
         public async Task<IActionResult> Detalle()
         {
-             string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+           
 
-            if (string.IsNullOrEmpty(idClaim))
-            {
-                return RedirectToAction("Login", "Auth");
-            }
-
-            int id = int.Parse(idClaim);
-
-            var usuario = await _usuarioService.ObtenerUsuarioPorId(id);
+            var usuario = await _usuarioService.ObtenerUsuarioDetalleVM();
                 if (!usuario.Exito)
                 {
                     ModelState.AddModelError("", usuario.Mensaje ?? "Usuario no encontrado.");
@@ -46,16 +40,9 @@ namespace InffoEventos.Controllers
         [HttpGet]
         public async Task<IActionResult> EditPerfil()
         {
-             string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+           
 
-            if (string.IsNullOrEmpty(idClaim))
-            {
-                return RedirectToAction("Login", "Auth");
-            }
-
-            int id = int.Parse(idClaim);
-
-            var usuario = await _usuarioService.ObtenerUsuarioPorIdEdit(id);
+            var usuario = await _usuarioService.ObtenerUsuarioEditVM();
                 if (!usuario.Exito)
                 {
                     ModelState.AddModelError("", usuario.Mensaje ?? "Usuario no encontrado.");
@@ -66,15 +53,8 @@ namespace InffoEventos.Controllers
          [HttpPost]
         public async Task<IActionResult> EditPerfil(UsuarioEditarVM model)
         {
-             string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (string.IsNullOrEmpty(idClaim))
-            {
-                return RedirectToAction("Login", "Auth");
-            }
-
-            int id = int.Parse(idClaim);
-            var resultado=await _usuarioService.EditarUsuario(model,id);
+            var resultado=await _usuarioService.EditarUsuario(model);
             if (!resultado.Exito)
             {
                 ModelState.AddModelError("", resultado.Mensaje ?? "Error al editar el perfil.");
@@ -90,33 +70,25 @@ namespace InffoEventos.Controllers
         [HttpGet]
         public async Task<IActionResult> EditPassword()
         { 
-              string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(idClaim))
+             int? idUsuario = _usuarioActual.IdUsuario;
+            if (idUsuario == null)
             {
+                TempData["Error"] = "Usuario no encontrado.";
                 return RedirectToAction("Login", "Auth");
-            }
-
-            int id = int.Parse(idClaim);
+             }
              UsuarioEditarPasswordVM vm =
-        new UsuarioEditarPasswordVM
-        {
-            IdUsuario = int.Parse(idClaim)
-        };
-           
+            new UsuarioEditarPasswordVM
+            {
+                IdUsuario = idUsuario.Value
+            };
+            
             return View(vm);
         }
         [HttpPost]
         public async Task<IActionResult> EditPassword(UsuarioEditarPasswordVM model)
         { 
-              string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(idClaim))
-            {
-                return RedirectToAction("Login", "Auth");
-            }
-            int id = int.Parse(idClaim);
-            var resultado=await _usuarioService.EditarPassword(model,id);
+            
+            var resultado=await _usuarioService.EditarPassword(model);
             if (!resultado.Exito)            {
                 ModelState.AddModelError("", resultado.Mensaje ?? "Error al editar la contraseña.");
                 return View(model);
@@ -138,15 +110,9 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = "Debe seleccionar una imagen.";
                 return RedirectToAction(nameof(Detalle));
             }
-              string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(idClaim))
-            {
-                return RedirectToAction("Login", "Auth");
-            }
-            int id = int.Parse(idClaim);
+           
             
-            var resultado = await _usuarioService.ActualizarLogo(logo, idUsuario, id);
+            var resultado = await _usuarioService.ActualizarLogo(logo, idUsuario);
             if (!resultado.Exito)            {
                 TempData["Error"] = resultado.Mensaje ?? "Error al actualizar el logo.";
                 return RedirectToAction(nameof(Detalle));

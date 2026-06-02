@@ -3,11 +3,11 @@ using InffoEventos.ViewModels;
 public interface IUsuarioService
 {
  
-  Task<ResultadoOperacion<UsuarioDetalleVM?>> ObtenerUsuarioPorId(int id);
-   Task<ResultadoOperacion<UsuarioEditarVM?>> ObtenerUsuarioPorIdEdit(int id);
-   Task<ResultadoOperacion> EditarUsuario(UsuarioEditarVM model,int id);
-    Task<ResultadoOperacion> EditarPassword(UsuarioEditarPasswordVM model,int id);
+  Task<ResultadoOperacion<UsuarioDetalleVM?>> ObtenerUsuarioDetalleVM();
+   Task<ResultadoOperacion<UsuarioEditarVM?>> ObtenerUsuarioEditVM();
+   Task<ResultadoOperacion> EditarUsuario(UsuarioEditarVM model);
+    Task<ResultadoOperacion> EditarPassword(UsuarioEditarPasswordVM model);
     Task<ResultadoOperacion> ActualizarLogo(
     IFormFile logo,
-    int idUsuario,int idClaim);
+    int idUsuario);
 }
