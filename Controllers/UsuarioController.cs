@@ -130,5 +130,30 @@ namespace InffoEventos.Controllers
            
             return RedirectToAction(nameof(Detalle));
         }
+        [HttpPost]
+        public async Task<IActionResult> ActualizarLogo( int idUsuario,IFormFile logo)
+        {
+            if (logo == null || logo.Length == 0)
+            {
+                TempData["Error"] = "Debe seleccionar una imagen.";
+                return RedirectToAction(nameof(Detalle));
+            }
+              string? idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(idClaim))
+            {
+                return RedirectToAction("Login", "Auth");
+            }
+            int id = int.Parse(idClaim);
+            
+            var resultado = await _usuarioService.ActualizarLogo(logo, idUsuario, id);
+            if (!resultado.Exito)            {
+                TempData["Error"] = resultado.Mensaje ?? "Error al actualizar el logo.";
+                return RedirectToAction(nameof(Detalle));
+            }
+            TempData["Success"] = "Logo actualizado correctamente.";
+
+            return RedirectToAction(nameof(Detalle));
+        }
     }
 }

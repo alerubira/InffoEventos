@@ -9,32 +9,87 @@
         @TempData["Success"]
     </div>
 }
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
 
 <div class="container mt-4">
 
     <div class="card shadow-sm border-0">
         <div class="card-body">
 
-            <div class="d-flex align-items-center mb-4">
+            <div class="d-flex flex-column flex-md-row align-items-center mb-4">
 
-                <div>
-                    @if (!string.IsNullOrEmpty(Model.Logo))
-                    {
-                        <img src="@Model.Logo"
-                             alt="Logo"
-                             class="rounded-circle"
-                             style="width:120px;height:120px;object-fit:cover;">
-                    }
-                    else
-                    {
-                        <div class="bg-secondary rounded-circle d-flex justify-content-center align-items-center text-white"
-                             style="width:120px;height:120px;font-size:40px;">
-                            @Model.Nombre.Substring(0,1)
-                        </div>
-                    }
+                <div class="text-center me-md-4 mb-3 mb-md-0">
+
+                    <div class="position-relative d-inline-block">
+
+                        @if (!string.IsNullOrEmpty(Model.Logo))
+                        {
+                            <img src="@Model.Logo"
+                                alt="Logo"
+                                class="rounded-circle border"
+                                style="width:120px;height:120px;object-fit:cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-secondary rounded-circle d-flex justify-content-center align-items-center text-white"
+                                style="width:120px;height:120px;font-size:40px;">
+                                @Model.Nombre[0]
+                            </div>
+                        }
+
+                        <button type="button"
+                                class="btn btn-primary btn-sm rounded-circle position-absolute"
+                                style="bottom:0;right:0;width:36px;height:36px;"
+                                onclick="mostrarFormulario('formLogo')">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="mt-2" style="min-height:110px;">
+
+                        <form asp-controller="Usuario"
+                            asp-action="ActualizarLogo"
+                            method="post"
+                            enctype="multipart/form-data"
+                            id="formLogo"
+                            class="invisible">
+
+                            <input type="hidden"
+                                name="idUsuario"
+                                value="@Model.IdUsuario" />
+
+                            <input type="file"
+                                name="Logo"
+                                class="form-control form-control-sm mb-2"
+                                accept=".jpg,.jpeg,.png,.webp">
+
+                            <div class="d-flex gap-2 justify-content-center">
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+                                    Guardar
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-secondary btn-sm"
+                                        onclick="ocultarFormulario('formLogo')">
+                                    Cancelar
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
                 </div>
 
-                <div class="ms-4">
+                <div class="text-center text-md-start">
+
                     <h2 class="mb-1">
                         @Model.Nombre @Model.Apellido
                     </h2>
@@ -46,10 +101,10 @@
                     <span class="badge bg-primary">
                         @Model.Rol
                     </span>
+
                 </div>
 
             </div>
-
             <hr />
 
             <div class="row">

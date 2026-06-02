@@ -152,11 +152,12 @@ public static class ImagenHelper
         if (!resultadoGuardar.Exito)
             return resultadoGuardar;
 
-        if (!string.IsNullOrWhiteSpace(imagenActual) &&
-            imagenActual != rutaDefault)
-        {
-            EliminarImagen(imagenActual);
-        }
+       if (!string.IsNullOrWhiteSpace(imagenActual) &&
+                imagenActual != rutaDefault &&
+                imagenActual != resultadoGuardar.Datos)
+            {
+                EliminarImagen(imagenActual);
+            }
 
         return resultadoGuardar;
     }
