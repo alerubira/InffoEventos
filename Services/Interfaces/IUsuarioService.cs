@@ -10,4 +10,7 @@ public interface IUsuarioService
     Task<ResultadoOperacion> ActualizarLogo(
     IFormFile logo,
     int idUsuario);
+     Task<ResultadoOperacion> ActualizarBanner(
+    IFormFile banner,
+    int idUsuario);
 }

@@ -183,5 +183,43 @@ namespace InffoEventos.Services
             await _usuarioRepository.GuardarCambios();
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
+         public async Task<ResultadoOperacion> ActualizarBanner(IFormFile banner, int idUsuario)
+        {
+            Usuario? usuario = await _usuarioRepository.ObtenerUsuarioPorId(idUsuario);
+            if (usuario == null)
+            {
+                return ResultadoOperacion.Fail(MensajesSistema.ObjetoNoEncontrado);
+            }
+
+            if (idUsuario != _usuarioActual.IdUsuario)
+            {
+                return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
+            }
+              var validacion = ImagenHelper.ValidarImagen(banner);
+
+            if (!validacion.Exito)
+            {
+                return ResultadoOperacion.Fail(
+                    validacion.Mensaje ?? "Archivo no válido. Asegúrese de que el archivo sea una imagen y no exceda el tamaño permitido.");
+            }
+            string nombreArchivo = $"banner-{usuario.idUsuario}";
+
+            var resultadoImagen = await ImagenHelper.ActualizarImagenAsync(
+                                                    usuario.banner,
+                                                    banner,
+                                                    Rutas.PERFILES,
+                                                    nombreArchivo,
+                                                    TipoImagen.Perfil);
+            if (!resultadoImagen.Exito)
+                {
+                    return ResultadoOperacion.Fail(
+                        resultadoImagen.Mensaje ?? MensajesSistema.ErrorAlGuardar);
+                }
+
+            usuario.banner = resultadoImagen.Datos;                                        
+
+            await _usuarioRepository.GuardarCambios();
+            return ResultadoOperacion.Ok(MensajesSistema.EXITO);
+        }
     }
 }

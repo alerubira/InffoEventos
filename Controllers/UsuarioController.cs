@@ -121,5 +121,24 @@ namespace InffoEventos.Controllers
 
             return RedirectToAction(nameof(Detalle));
         }
+         [HttpPost]
+        public async Task<IActionResult> ActualizarBanner( int idUsuario,IFormFile banner)
+        {
+            if (banner == null || banner.Length == 0)
+            {
+                TempData["Error"] = "Debe seleccionar una imagen.";
+                return RedirectToAction(nameof(Detalle));
+            }
+           
+            
+            var resultado = await _usuarioService.ActualizarBanner(banner, idUsuario);
+            if (!resultado.Exito)            {
+                TempData["Error"] = resultado.Mensaje ?? "Error al actualizar el banner.";
+                return RedirectToAction(nameof(Detalle));
+            }
+            TempData["Success"] = "Banner actualizado correctamente.";
+
+            return RedirectToAction(nameof(Detalle));
+        }
     }
 }
