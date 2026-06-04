@@ -1,0 +1,88 @@
+@model IEnumerable<InffoEventos.Models.Promocion>
+
+@{
+    ViewData["Title"] = "Promociones";
+}
+
+<div class="d-flex justify-content-center">
+     <h2>Promociones</h2>
+
+    <a asp-controller="Promocion" asp-action="Create"  class="btn btn-primary">
+        Nueva Promocion
+    </a>
+</div>
+
+
+<div class="d-flex justify-content-center">
+    <table class="table mt-3 w-auto table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.IdPromocion)</th>
+                <th>@Html.DisplayNameFor(model => model.Codigo)</th>
+                <th>@Html.DisplayNameFor(model => model.Descripcion)</th>
+                <th>@Html.DisplayNameFor(model => model.PorcentajeDescuento)</th>
+                <th>@Html.DisplayNameFor(model => model.FechaInicio)</th>
+                <th>@Html.DisplayNameFor(model => model.FechaFin)</th>
+                <th>@Html.DisplayNameFor(model => model.CantidadMaximaUsos)</th>
+                <th>@Html.DisplayNameFor(model => model.CantidadUsos)</th>
+                <th>@Html.DisplayNameFor(model => model.Activa)</th>
+                 <th>@Html.DisplayNameFor(model => model.FechaCreacion)</th>
+
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var promocion in Model)
+            {
+                <tr>
+                    <td>
+                        @promocion.IdPromocion
+                    </td>
+                    <td>
+                        @promocion.Codigo
+                    </td>
+                    <td>
+                        @promocion.Descripcion
+                    </td>
+                    <td>
+                        @promocion.PorcentajeDescuento
+                    </td>
+                    <td>
+                        @promocion.FechaInicio
+                    </td>
+                    <td>
+                        @promocion.FechaFin
+                    </td>
+                    <td>
+                        @promocion.CantidadMaximaUsos
+                    </td>
+                    <td>
+                        @promocion.CantidadUsos
+                    </td>
+                    <td>
+                        @promocion.Activa
+                    </td>
+                    <td>
+                        @promocion.FechaCreacion
+                    </td>
+                    <td>
+                        <div class="btn-group" role="group">
+                        
+                            <a class="btn btn-primary" asp-controller="Promocion" asp-action="Edit"
+                            asp-route-id="@promocion.IdPromocion" title="Editar">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <a class="btn btn-danger" asp-controller="Promocion" asp-action="Delete" 
+                            asp-route-id="@promocion.IdPromocion" 
+                            title="Eliminar">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </a>
+                            
+                            
+                        </div>
+                    </td>
+                </tr>    
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,17 @@
+using InffoEventos.Models;
+public interface IPromocionService
+{
+    // Promocion
+      Task<ResultadoOperacion> CrearPromocion(Promocion model);
+      Task<ResultadoOperacion<Promocion?>> ObtenerPromocionPorId(int id);
+       Task<ResultadoOperacion> EditarPromocion(Promocion model);
+       Task<ResultadoOperacion> EliminarPromocion(int id);
+   // Task<List<Promocion>?> ObtenerPromociones();
+    /*
+  
+   
+    */
+   // Task<Boolean> existeNombre(string nombre);
+
+
+}

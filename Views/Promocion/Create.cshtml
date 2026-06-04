@@ -1,0 +1,101 @@
+@model Promocion
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+@{
+    var esEdicion = ViewBag.EsEdicion == true;
+}
+@{
+    @(esEdicion ? "Editar Promoción" : "Nueva Promoción")
+}
+ 
+    <div class="d-flex justify-content-center">
+
+          <h2>@(esEdicion ? "Editar Promoción" : "Nueva Promoción")</h2>
+    </div>      
+    <div class="d-flex justify-content-center">
+        <form asp-action="@(esEdicion ? "Edit" : "Create")" method="post">
+                @if (esEdicion)
+                {
+                    <input type="hidden" asp-for="IdPromocion" />
+                }
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Codigo" class="form-label">Código</label>
+                <input asp-for="Codigo" class="form-control" />
+                <span asp-validation-for="Codigo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Descripcion" class="form-label">Descripción</label>
+                <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PorcentajeDescuento" class="form-label">
+                    Porcentaje de Descuento
+                </label>
+                <input asp-for="PorcentajeDescuento"
+                    type="number"
+                    min="0"
+                    max="101"
+                    class="form-control" />
+                <span asp-validation-for="PorcentajeDescuento" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaInicio" class="form-label">
+                    Fecha de Inicio
+                </label>
+                <input asp-for="FechaInicio"
+                    type="datetime-local"
+                    class="form-control" />
+                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaFin" class="form-label">
+                    Fecha de Fin
+                </label>
+                <input asp-for="FechaFin"
+                    type="datetime-local"
+                    class="form-control" />
+                <span asp-validation-for="FechaFin" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CantidadMaximaUsos" class="form-label">
+                    Cantidad Máxima de Usos
+                </label>
+                <input asp-for="CantidadMaximaUsos"
+                    type="number"
+                    min="1"
+                    class="form-control" />
+
+                <div class="form-text">
+                    Dejar vacío para usos ilimitados.
+                </div>
+
+                <span asp-validation-for="CantidadMaximaUsos" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Activa" class="form-check-input" />
+                <label asp-for="Activa" class="form-check-label">
+                    Promoción Activa
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>    
+

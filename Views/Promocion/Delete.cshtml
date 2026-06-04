@@ -1,0 +1,44 @@
+@model Promocion
+
+<div class="container d-flex flex-column align-items-center mt-5">
+
+    <div class="text-center mb-3">
+        <h2 class="text-danger">⚠️ Eliminar Promoción</h2>
+    </div>
+
+    <div class="alert alert-warning text-center w-50 mb-4">
+        <strong>Atención:</strong> Esta acción no se puede deshacer.
+    </div>
+
+    <div class="card w-50 mb-4">
+        <div class="card-body text-center">
+            <h4 class="card-title mb-3">Promoción a eliminar</h4>
+            <hr />
+            <p>
+                <strong>Nombre:</strong> @Model.Codigo
+            </p>
+        </div>
+    </div>
+
+    <form asp-action="Delete"
+          method="post"
+          class="d-flex gap-2">
+     <div asp-validation-summary="All" class="text-danger"></div>      
+         <input type="hidden" asp-for="IdPromocion" />
+         <input type="hidden" asp-for="Codigo" />
+        <input type="hidden" asp-for="Descripcion" />
+        <input type="hidden" asp-for="FechaInicio" />
+        <input type="hidden" asp-for="FechaFin" />
+        <input type="hidden" asp-for="PorcentajeDescuento" />
+        <button type="submit" class="btn btn-danger">
+            Sí, eliminar
+        </button>
+
+        <a asp-controller="Promocion"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+    </form>
+
+</div>
