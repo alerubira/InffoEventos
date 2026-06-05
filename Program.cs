@@ -57,7 +57,7 @@ builder.Services.AddAuthorization(options =>
     });        
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings")
-    );
+    );    
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddScoped<
