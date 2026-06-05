@@ -74,6 +74,8 @@ builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<IPromocionRepository, PromocionRepository>();
 builder.Services.AddScoped<IPromocionService, PromocionService>();
+builder.Services.AddScoped<ITipoPagoEventoRepository, TipoPagoEventoRepository>();
+builder.Services.AddScoped<ITipoPagoEventoService, TipoPagoEventoService>();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();

@@ -13,5 +13,6 @@ namespace InffoEventos.Constants
         public const string NombreExistente = "El nombre ya existe."; 
         public const string ObjetoNoEncontrado = "El objeto no fue encontrado.";
         public const string ErrorAlEliminar = "Error al eliminar el objeto.";
+        public const string CantidadExistente="Ya existe esa Cantidad";
     }
 }
