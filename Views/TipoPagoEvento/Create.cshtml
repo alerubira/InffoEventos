@@ -33,6 +33,12 @@
                         class="form-control" />
                     <span asp-validation-for="Precio" class="text-danger"></span>
                 </div>
+                 <div class="form-check mb-3">
+                    <input asp-for="Activo" class="form-check-input" />
+                    <label asp-for="Activo" class="form-check-label">
+                        Tipo Pago activo
+                    </label>
+                </div>
                 <div asp-validation-summary="All" class="text-danger"></div>
                <br />
                 <button type="submit" class="btn btn-primary">

@@ -46,6 +46,7 @@ namespace InffoEventos.Services
 
             tipoPagoEventoExistente.CantidadMeses = model.CantidadMeses;
             tipoPagoEventoExistente.Precio = model.Precio;
+            tipoPagoEventoExistente.Activo = model.Activo;
 
             var resultado = await _tipoPagoEventoRepository.EditarTipoPagoEvento(tipoPagoEventoExistente);
             if (resultado == null)
