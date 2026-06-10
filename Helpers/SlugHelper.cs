@@ -1,18 +1,18 @@
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
-using Microsoft.EntityFrameworkCore;
-using InffoEventos.Data;    
-
 
 namespace InffoEventos.Helpers
 {
     public static class SlugHelper
     {
-        
         public static string GenerarSlug(string texto)
         {
-            texto = texto.ToLower().Trim();
+            if (string.IsNullOrWhiteSpace(texto))
+                return string.Empty;
+
+            // minúsculas
+            texto = texto.ToLowerInvariant().Trim();
 
             // quitar acentos
             var normalized = texto.Normalize(NormalizationForm.FormD);
@@ -20,8 +20,7 @@ namespace InffoEventos.Helpers
 
             foreach (var c in normalized)
             {
-                var unicode = CharUnicodeInfo.GetUnicodeCategory(c);
-                if (unicode != UnicodeCategory.NonSpacingMark)
+                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
                 {
                     builder.Append(c);
                 }
@@ -29,44 +28,17 @@ namespace InffoEventos.Helpers
 
             texto = builder.ToString().Normalize(NormalizationForm.FormC);
 
-            // reemplazar espacios por -
+            // reemplazar caracteres especiales por espacios
+            texto = Regex.Replace(texto, @"[^a-z0-9]", " ");
+
+            // espacios múltiples → un solo guion
             texto = Regex.Replace(texto, @"\s+", "-");
 
-            // eliminar caracteres no válidos
-            texto = Regex.Replace(texto, @"[^a-z0-9\-]", "");
-
-            // eliminar guiones duplicados
+            // guiones múltiples → un solo guion
             texto = Regex.Replace(texto, @"-+", "-");
 
+            // eliminar guiones al inicio y fin
             return texto.Trim('-');
         }
-     
-
-     public static async Task<string> GenerarSlugUnico(
-                string nombre,
-                AppDbContext context)
-            {
-                var slugBase = GenerarSlug(nombre);
-
-                var slugs = await context.Evento
-                    .Where(e => e.slug.StartsWith(slugBase))
-                    .Select(e => e.slug)
-                    .ToListAsync();
-
-                if (!slugs.Contains(slugBase))
-                    return slugBase;
-
-                int contador = 1;
-                string nuevoSlug;
-
-                do
-                {
-                    nuevoSlug = $"{slugBase}-{contador}";
-                    contador++;
-                }
-                while (slugs.Contains(nuevoSlug));
-
-                return nuevoSlug;
-            }
     }
 }
