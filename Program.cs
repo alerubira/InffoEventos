@@ -54,7 +54,10 @@ builder.Services.AddAuthorization(options =>
     {
         options.AddPolicy("Administrador", policy =>
             policy.RequireClaim(ClaimTypes.Role, RolesSistema.Administrador.ToString()));
-    });        
+         options.AddPolicy("Organizador", policy =>
+            policy.RequireClaim(ClaimTypes.Role, RolesSistema.Organizador.ToString()));    
+    }); 
+           
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings")
     );    
@@ -78,9 +81,14 @@ builder.Services.AddScoped<IPromocionRepository, PromocionRepository>();
 builder.Services.AddScoped<IPromocionService, PromocionService>();
 builder.Services.AddScoped<ITipoPagoEventoRepository, TipoPagoEventoRepository>();
 builder.Services.AddScoped<ITipoPagoEventoService, TipoPagoEventoService>();
+builder.Services.AddScoped<IEventoRepository, EventoRepository>();
+builder.Services.AddScoped<IUbicacionRepository, UbicacionRepository>();
+builder.Services.AddScoped<IEventoService, EventoService>();
 builder.Services.AddScoped<PasswordService>();
+builder.Services.AddHttpClient<IGeorefService, GeorefService>();
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
