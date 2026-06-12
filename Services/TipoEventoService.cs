@@ -86,6 +86,15 @@ namespace InffoEventos.Services
             }
             return ResultadoOperacion<TipoEvento?>.Ok(tipoEvento);
         }
+        public async Task<ResultadoOperacion<List<TipoEvento>?>> ObtenerTiposEvento()
+        {
+            var tiposeventos = await _tipoEventoRepository.ObtenerTiposEvento();
+            if (tiposeventos == null || tiposeventos.Count == 0)
+            {
+                return ResultadoOperacion<List<TipoEvento>?>.Fail(MensajesSistema.ObjetoNoEncontrado);
+            }
+            return ResultadoOperacion<List<TipoEvento>?>.Ok(tiposeventos);
+        }
       
 
     }

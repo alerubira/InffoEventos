@@ -1,0 +1,84 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using InffoEventos.Enums;
+
+namespace InffoEventos.Models
+{
+    [Table("evento")]
+    public class Evento
+    {
+        [Key]
+        [Column("id_evento")]
+        public int idEvento { get; set; }
+
+        [Column("id_usuario")]
+        public int idUsuario { get; set; }
+
+        [Column("id_tipo_evento")]
+        public int idTipoEvento { get; set; }
+
+        [Column("id_ubicacion")]
+        public int idUbicacion { get; set; }
+
+        [Column("titulo")]
+        [StringLength(150)]
+        public string titulo { get; set; } = string.Empty;
+
+        [Column("slug")]
+        [StringLength(255)]
+        public string slug { get; set; } = string.Empty;
+
+        [Column("precio_entrada", TypeName = "decimal(10,2)")]
+        public decimal? precioEntrada { get; set; }
+
+        [Column("lugar_venta")]
+        [StringLength(255)]
+        public string? lugarVenta { get; set; }
+
+        [Column("descripcion")]
+        public string? descripcion { get; set; }
+
+        [Column("imagen_principal")]
+        [StringLength(255)]
+        public string? imagenPrincipal { get; set; }
+
+        [Column("reglas_ingreso")]
+        public string? reglasIngreso { get; set; }
+
+        [Column("accesibilidad")]
+        public string? accesibilidad { get; set; }
+
+        [Column("informacion_contacto")]
+        public string? informacionContacto { get; set; }
+
+        [Column("fecha_evento")]
+        public DateTime fechaEvento { get; set; }
+
+        [Column("hora_evento")]
+        public TimeSpan? horaEvento { get; set; }
+
+        [Column("fecha_inicio_publicacion")]
+        public DateTime? fechaInicioPublicacion { get; set; }
+
+        [Column("fecha_fin_publicacion")]
+        public DateTime? fechaFinPublicacion { get; set; }
+
+        [Column("estado_evento")]
+        public EstadoEvento estadoEvento { get; set; }
+
+        #region Relaciones
+
+        [ForeignKey(nameof(idUsuario))]
+        public Usuario? Usuario { get; set; }
+
+        [ForeignKey(nameof(idTipoEvento))]
+        public TipoEvento? TipoEvento { get; set; }
+
+        [ForeignKey(nameof(idUbicacion))]
+        public Ubicacion? Ubicacion { get; set; }
+
+        public ICollection<PagoEvento> PagosEvento { get; set; } = new List<PagoEvento>();
+
+        #endregion
+    }
+}
