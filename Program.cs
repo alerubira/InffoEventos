@@ -55,7 +55,16 @@ builder.Services.AddAuthorization(options =>
         options.AddPolicy("Administrador", policy =>
             policy.RequireClaim(ClaimTypes.Role, RolesSistema.Administrador.ToString()));
          options.AddPolicy("Organizador", policy =>
-            policy.RequireClaim(ClaimTypes.Role, RolesSistema.Organizador.ToString()));    
+            policy.RequireClaim(ClaimTypes.Role, RolesSistema.Organizador.ToString()));  
+        options.AddPolicy("OrganizadorOAdministrador", policy =>
+        policy.RequireAssertion(context =>
+            context.User.HasClaim(
+                ClaimTypes.Role,
+                RolesSistema.Administrador.ToString()) ||
+            context.User.HasClaim(
+                ClaimTypes.Role,
+                RolesSistema.Organizador.ToString())));    
+         
     }); 
            
 builder.Services.Configure<EmailSettings>(

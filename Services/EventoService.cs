@@ -119,5 +119,17 @@ namespace InffoEventos.Services
 
             return slug;
         }
+        public async Task<ResultadoOperacion<List<Evento>>> ObtenerEventosPorOrganizador()
+        {
+                var idUsuario = _usuarioActual.IdUsuario;
+                if (idUsuario == null)
+                {
+                    return ResultadoOperacion<List<Evento>>.Fail(
+                        MensajesSistema.NoAutorizado);
+                }
+                var eventos = await _eventoRepository.ObtenerPorOrganizador((int)idUsuario);
+                return ResultadoOperacion<List<Evento>>.Ok(eventos);
+          
+        }
     }
 }

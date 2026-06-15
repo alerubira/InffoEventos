@@ -23,5 +23,9 @@ namespace InffoEventos.Repositories
         {
             return await _context.Evento.AnyAsync(e => e.slug == slug);
         }
+        public async Task<List<Evento>> ObtenerPorOrganizador(int idOrganizador)
+        {
+            return await _context.Evento.Where(e => e.idUsuario == idOrganizador).ToListAsync();
+        }
     }
 }

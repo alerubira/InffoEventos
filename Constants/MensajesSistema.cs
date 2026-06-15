@@ -14,5 +14,6 @@ namespace InffoEventos.Constants
         public const string ObjetoNoEncontrado = "El objeto no fue encontrado.";
         public const string ErrorAlEliminar = "Error al eliminar el objeto.";
         public const string CantidadExistente="Ya existe esa Cantidad";
+        public const string NoAutorizado= "No estás autorizado para realizar esta acción.";
     }
 }

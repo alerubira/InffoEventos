@@ -11,7 +11,7 @@ using InffoEventos.Services.Interfaces;
 
 namespace InffoEventos.Controllers
 {
-     [Authorize(Policy = "Organizador")]
+     [Authorize(Policy = "OrganizadorOAdministrador")]
     public class EventoController : Controller
     {
         private readonly AppDbContext _context;
@@ -32,8 +32,21 @@ namespace InffoEventos.Controllers
 
         [HttpGet]
         public IActionResult Index()
-        {
+        { 
+           
             return View();
+        }
+        [HttpGet]
+        public async Task<IActionResult> IndexPersonal()
+        { 
+            var eventos= await _eventoService.ObtenerEventosPorOrganizador();
+            if (!eventos.Exito)
+            {
+                TempData["Error"] = eventos.Mensaje ?? "Ocurrió un error al cargar los eventos.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(eventos.Datos);
         }
         [HttpGet]
         public async Task<IActionResult> Create()

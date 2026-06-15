@@ -7,5 +7,6 @@ namespace InffoEventos.Services.Interfaces
     {
         Task<ResultadoOperacion<int>> CrearBorradorAsync(
             EventoCrearVM vm);
+        Task<ResultadoOperacion<List<Evento>>> ObtenerEventosPorOrganizador();
     }
 }

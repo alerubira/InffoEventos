@@ -9,8 +9,10 @@ namespace InffoEventos.Models
     {
         [Key]
         [Column("id_evento")]
+        [Display(Name = "Codigo Interno")]
         public int idEvento { get; set; }
 
+        
         [Column("id_usuario")]
         public int idUsuario { get; set; }
 
@@ -22,6 +24,7 @@ namespace InffoEventos.Models
 
         [Column("titulo")]
         [StringLength(150)]
+        [Display(Name = "Titulo")]
         public string titulo { get; set; } = string.Empty;
 
         [Column("slug")]
@@ -52,6 +55,7 @@ namespace InffoEventos.Models
         public string? informacionContacto { get; set; }
 
         [Column("fecha_evento")]
+        [Display(Name = "Fecha del Evento")]
         public DateTime fechaEvento { get; set; }
 
         [Column("hora_evento")]
@@ -64,6 +68,7 @@ namespace InffoEventos.Models
         public DateTime? fechaFinPublicacion { get; set; }
 
         [Column("estado_evento")]
+        [Display(Name = "Estado del Evento")]
         public EstadoEvento estadoEvento { get; set; }
 
         #region Relaciones
