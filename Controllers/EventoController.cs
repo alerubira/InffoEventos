@@ -84,16 +84,21 @@ namespace InffoEventos.Controllers
 
             TempData["Success"] = resultado.Mensaje;
 
-            return RedirectToAction(
-                nameof(Preview),
-                new { id = resultado.Datos });
+           return RedirectToAction(nameof(Preview),
+             new { id = resultado.Datos});
         }
           [HttpGet]
         public async Task<IActionResult> Preview(int id)
         {
-            ViewBag.Id = id;
+           var resultado = await _eventoService.ObtenerEventoCompleto(id);
 
-            return View();
+            if (!resultado.Exito)
+            {
+                TempData["Error"] = resultado.Mensaje;
+                return RedirectToAction(nameof(IndexPersonal));
+            }
+
+            return View(resultado.Datos);
         }     
          [HttpGet]
         public async Task<IActionResult> ObtenerLocalidades(

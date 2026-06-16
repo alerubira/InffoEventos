@@ -7,5 +7,6 @@ namespace InffoEventos.Repositories.Interfaces
         Task CrearAsync(Evento evento);
         Task<bool> ExisteSlugAsync(string slug);
         Task<List<Evento>> ObtenerPorOrganizador(int idOrganizador);
+        Task<Evento?> ObtenerEventoompleto(int idEvento);
     }
 }

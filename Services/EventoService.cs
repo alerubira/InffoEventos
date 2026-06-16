@@ -131,5 +131,15 @@ namespace InffoEventos.Services
                 return ResultadoOperacion<List<Evento>>.Ok(eventos);
           
         }
+        public async Task<ResultadoOperacion<Evento>> ObtenerEventoCompleto(int idEvento)
+        {
+            var evento = await _eventoRepository.ObtenerEventoompleto(idEvento);
+            if (evento == null)
+            {
+                return ResultadoOperacion<Evento>.Fail(
+                    MensajesSistema.ObjetoNoEncontrado);
+            }
+            return ResultadoOperacion<Evento>.Ok(evento);
+        }
     }
 }

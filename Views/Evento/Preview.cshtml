@@ -1,3 +1,289 @@
-<h2>Vista previa del evento</h2>
+@model InffoEventos.Models.Evento
+<div class="card shadow-sm mb-4">
+    <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="mb-0">Vista previa del evento</h4>
+            <small class="text-muted">
+                Así verán tu evento los asistentes.
+            </small>
+        </div>
 
-<p>Evento ID: @ViewBag.Id</p>
+        <div class="d-flex gap-2">
+
+            <button class="btn btn-success">
+                Publicar Evento
+            </button>
+
+            <button class="btn btn-outline-secondary"
+                    disabled>
+                Copiar enlace
+            </button>
+
+        </div>
+    </div>
+</div>
+@{
+    var bannerEvento = string.IsNullOrWhiteSpace(Model.imagenPrincipal)
+        ? Url.Content("~/img/defaults/banner-default.png")
+        : Url.Content(Model.imagenPrincipal);
+}
+<div class="mb-4">
+    <img src="@bannerEvento"
+         class="img-fluid rounded shadow-sm w-100"
+         style="height:400px; object-fit:cover;" />
+</div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <h1 class="mb-3">
+            @Model.titulo
+        </h1>
+
+        <div class="row g-3">
+
+            <div class="col-md-3">
+                <strong>Fecha</strong><br />
+                @Model.fechaEvento.ToString("dd/MM/yyyy")
+            </div>
+
+            <div class="col-md-3">
+                <strong>Hora</strong><br />
+                @(Model.horaEvento?.ToString(@"hh\:mm") ?? "-")
+            </div>
+
+            <div class="col-md-3">
+                <strong>Tipo</strong><br />
+                @Model.TipoEvento?.nombre
+            </div>
+
+            <div class="col-md-3">
+                <strong>Precio</strong><br />
+                @(Model.precioEntrada.HasValue
+                    ? "$ " + Model.precioEntrada.Value.ToString("N0")
+                    : "Gratuito")
+            </div>
+
+        </div>
+
+    </div>
+</div>
+@if (!string.IsNullOrWhiteSpace(Model.descripcion))
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            Sobre el evento
+        </div>
+
+        <div class="card-body">
+            @Html.Raw(Model.descripcion.Replace("\n", "<br/>"))
+        </div>
+    </div>
+}
+@if (Model.Ubicacion != null)
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            Ubicación
+        </div>
+
+        <div class="card-body">
+
+            <h5>@Model.Ubicacion.nombreLugar</h5>
+
+            <p class="mb-1">
+                @Model.Ubicacion.direccion
+            </p>
+
+            <p class="mb-1">
+                @Model.Ubicacion.ciudad,
+                @Model.Ubicacion.provincia
+            </p>
+
+            <p>
+                @Model.Ubicacion.pais
+            </p>
+
+        </div>
+
+    </div>
+}
+@if (Model.precioEntrada.HasValue ||
+    !string.IsNullOrWhiteSpace(Model.lugarVenta))
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            Información de entradas
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Precio:</strong>
+                @(Model.precioEntrada.HasValue
+                    ? "$ " + Model.precioEntrada.Value.ToString("N0")
+                    : "Gratuito")
+            </p>
+
+            <p>
+                <strong>Lugar de venta:</strong>
+                @Model.lugarVenta
+            </p>
+
+        </div>
+
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.reglasIngreso))
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            Reglas de ingreso
+        </div>
+
+        <div class="card-body">
+            @Model.reglasIngreso
+        </div>
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.accesibilidad))
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            Accesibilidad
+        </div>
+
+        <div class="card-body">
+            @Model.accesibilidad
+        </div>
+    </div>
+}
+@{
+    var bannerOrganizador = string.IsNullOrWhiteSpace(Model.Usuario?.banner)
+        ? Url.Content("~/img/defaults/banner-default.png")
+        : Url.Content(Model.Usuario.banner);
+
+    var logoOrganizador = string.IsNullOrWhiteSpace(Model.Usuario?.logo)
+        ? Url.Content("~/img/defaults/banner-default.png")
+        : Url.Content(Model.Usuario.logo);
+}
+<div class="card shadow-sm mb-4">
+
+    <img src="@bannerOrganizador"
+         class="card-img-top"
+         style="height:200px; object-fit:cover;" />
+
+    <div class="card-body text-center">
+
+        <img src="@logoOrganizador"
+             class="rounded-circle mb-3"
+             style="width:120px;height:120px;object-fit:cover;" />
+
+        <h4>
+            @(Model.Usuario?.nombreOrganizacion ??
+                $"{Model.Usuario?.nombre} {Model.Usuario?.apellido}")
+        </h4>
+
+        <p class="mb-1">
+            @Model.Usuario?.email
+        </p>
+
+        <p>
+            @Model.Usuario?.telefono
+        </p>
+
+    </div>
+
+</div>
+@if (Model.Auspiciantes.Any())
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            Auspician este evento
+        </div>
+
+        <div class="card-body">
+
+            <div id="carouselSponsors"
+                 class="carousel slide"
+                 data-bs-ride="carousel">
+
+                <div class="carousel-inner">
+
+                    @{
+                        bool primero = true;
+                    }
+
+                    @foreach (var sponsor in Model.Auspiciantes)
+                    {
+                        var imagen = string.IsNullOrWhiteSpace(sponsor.imagen)
+                            ? Url.Content("~/img/defaults/banner-default.png")
+                            : Url.Content(sponsor.imagen);
+
+                        <div class="carousel-item @(primero ? "active" : "")">
+
+                            <div class="position-relative">
+
+                                <img src="@imagen"
+                                     class="d-block w-100 rounded"
+                                     style="height:250px;object-fit:cover;" />
+
+                                <div class="carousel-caption bg-dark bg-opacity-75 rounded">
+
+                                    <h5>@sponsor.nombre</h5>
+
+                                    <p>
+                                        @sponsor.datosComplementarios
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        primero = false;
+                    }
+
+                </div>
+
+                <button class="carousel-control-prev"
+                        type="button"
+                        data-bs-target="#carouselSponsors"
+                        data-bs-slide="prev">
+
+                    <span class="carousel-control-prev-icon"></span>
+
+                </button>
+
+                <button class="carousel-control-next"
+                        type="button"
+                        data-bs-target="#carouselSponsors"
+                        data-bs-slide="next">
+
+                    <span class="carousel-control-next-icon"></span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.informacionContacto))
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            Contacto
+        </div>
+
+        <div class="card-body">
+            @Model.informacionContacto
+        </div>
+
+    </div>
+}

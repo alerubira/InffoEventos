@@ -25,7 +25,18 @@ namespace InffoEventos.Repositories
         }
         public async Task<List<Evento>> ObtenerPorOrganizador(int idOrganizador)
         {
-            return await _context.Evento.Where(e => e.idUsuario == idOrganizador).ToListAsync();
+            return await _context.Evento
+           .Where(e => e.idUsuario == idOrganizador).ToListAsync();
+        }
+
+        public async Task<Evento?> ObtenerEventoompleto(int idEvento)
+        {
+             return await _context.Evento
+                .Include(e => e.Usuario)
+                .Include(e => e.TipoEvento)
+                .Include(e => e.Ubicacion)
+                .Include(e => e.Auspiciantes)
+                .FirstOrDefaultAsync(e => e.idEvento == idEvento);
         }
     }
 }
