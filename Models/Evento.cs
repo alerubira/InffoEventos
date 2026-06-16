@@ -83,6 +83,8 @@ namespace InffoEventos.Models
         public Ubicacion? Ubicacion { get; set; }
 
         public ICollection<PagoEvento> PagosEvento { get; set; } = new List<PagoEvento>();
+        public ICollection<Auspiciante> Auspiciantes { get; set; }
+       = new List<Auspiciante>();
 
         #endregion
     }

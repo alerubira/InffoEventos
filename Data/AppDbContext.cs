@@ -18,6 +18,7 @@ namespace InffoEventos.Data
             public DbSet<TipoEvento> TipoEvento { get; set; }
             public DbSet<Evento> Evento { get; set; }
              public DbSet<Ubicacion> Ubicacion { get; set; }
+               public DbSet<Auspiciante> Auspiciante { get; set; }
             public DbSet<PasswordResetToken> PasswordResetTokens { get; set; }
             public DbSet<EmailVerificationCode> EmailVerificationCodes { get; set; }
     }
