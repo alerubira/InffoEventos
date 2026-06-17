@@ -1,0 +1,47 @@
+using InffoEventos.Repositories;
+using InffoEventos.Repositories.Interfaces;
+
+namespace InffoEventos.Extensions;
+
+public static class RepositoryExtensions
+{
+    public static IServiceCollection AddRepositories(
+        this IServiceCollection services)
+    {
+        services.AddScoped<IAuthRepository, AuthRepository>();
+
+        services.AddScoped<
+            IEmailVerificationRepository,
+            EmailVerificationRepository>();
+
+        services.AddScoped<
+            IRolRepository,
+            RolRepository>();
+
+        services.AddScoped<
+            ITipoEventoRepository,
+            TipoEventoRepository>();
+
+        services.AddScoped<
+            IUsuarioRepository,
+            UsuarioRepository>();
+
+        services.AddScoped<
+            IPromocionRepository,
+            PromocionRepository>();
+
+        services.AddScoped<
+            ITipoPagoEventoRepository,
+            TipoPagoEventoRepository>();
+
+        services.AddScoped<
+            IEventoRepository,
+            EventoRepository>();
+
+        services.AddScoped<
+            IUbicacionRepository,
+            UbicacionRepository>();
+
+        return services;
+    }
+}
