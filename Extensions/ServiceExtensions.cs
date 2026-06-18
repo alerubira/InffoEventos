@@ -49,6 +49,11 @@ public static class ServiceExtensions
             EventoService>();
 
         services.AddScoped<
+            IImagenPorDefectoService,
+            ImagenPorDefectoService>();
+    
+
+        services.AddScoped<
             Security.PasswordService>();
 
         services.AddHttpClient<

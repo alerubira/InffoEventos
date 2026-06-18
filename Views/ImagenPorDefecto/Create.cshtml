@@ -1,0 +1,54 @@
+@using InffoEventos.Enums
+@model InffoEventos.ViewModels.ImagenPorDefectoViewModel
+
+@{
+    ViewData["Title"] = "Cargar Imagen por Defecto";
+}
+
+<h2>Cargar Imagen por Defecto</h2>
+
+<form asp-action="Create"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label asp-for="TipoImagen" class="form-label"></label>
+
+        <select asp-for="TipoImagen"
+                asp-items="Html.GetEnumSelectList<TipoImagen>()"
+                class="form-select">
+            <option value="">Seleccione un tipo de imagen</option>
+        </select>
+
+        <span asp-validation-for="TipoImagen" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Imagen" class="form-label">
+            Imagen
+        </label>
+
+        <input asp-for="Imagen"
+               type="file"
+               class="form-control"
+               accept=".jpg,.jpeg,.png,.webp" />
+
+        <span asp-validation-for="Imagen" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Guardar
+    </button>
+
+    <a asp-controller="Evento"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

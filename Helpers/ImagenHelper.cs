@@ -3,14 +3,15 @@ using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.Processing;
 using InffoEventos.Constants;
 using InffoEventos.Models;
+using InffoEventos.Enums;
 
 namespace InffoEventos.Helpers;
 
-public enum TipoImagen
+/*public enum TipoImagen
 {
     Perfil,
     Banner
-}
+}*/
 
 public static class ImagenHelper
 {
@@ -86,7 +87,7 @@ public static class ImagenHelper
             if (string.IsNullOrWhiteSpace(ruta))
                 return ResultadoOperacion.Ok();
 
-            if (ruta == Rutas.IMG_BANNER_DEFAULT)
+            if (ruta == Rutas.IMG_BANNER_PRODUCTORA_DEFAULT|| ruta == Rutas.IMG_BANNER_AUSPICIANTE_DEFAULT || ruta == Rutas.IMG_BANNER_EVENTO_DEFAULT)
                 return ResultadoOperacion.Ok();
 
             var rutaArchivo = Path.Combine(
@@ -198,18 +199,32 @@ public static class ImagenHelper
     {
         switch (tipoImagen)
         {
-            case TipoImagen.Banner:
+            case TipoImagen.Perfil:
+                ancho = 300;
+                alto = 300;
+                calidad = 75;
+                break;
+            case TipoImagen.BannerProductora:
                 ancho = 1200;
                 alto = 400;
                 calidad = 80;
                 break;
 
-            case TipoImagen.Perfil:
-            default:
-                ancho = 300;
-                alto = 300;
-                calidad = 75;
+            case TipoImagen.BannerEvento:
+                ancho = 1600;
+                alto = 900;
+                calidad = 85;
                 break;
+            case TipoImagen.BannerAuspiciante:
+                ancho = 600;
+                alto = 200;
+                calidad = 80;
+                break; 
+            default:
+                ancho = 800;
+                alto = 600;
+                calidad = 75;
+                break;       
         }
     }
 }

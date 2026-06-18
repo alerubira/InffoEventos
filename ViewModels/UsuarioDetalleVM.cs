@@ -23,7 +23,7 @@ namespace InffoEventos.ViewModels
         public DateTime FechaRegistro { get; set; }
         public string BannerMostrar =>
         string.IsNullOrEmpty(Banner)
-            ? Rutas.IMG_BANNER_DEFAULT
+            ? $"/{Rutas.IMG_BANNER_PRODUCTORA_DEFAULT}"
             : Banner;
         }
 }

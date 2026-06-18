@@ -6,6 +6,7 @@ using InffoEventos.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using InffoEventos.Security;
 using InffoEventos.Helpers;
+using InffoEventos.Enums;
 
 namespace InffoEventos.Services
 {
@@ -207,9 +208,9 @@ namespace InffoEventos.Services
             var resultadoImagen = await ImagenHelper.ActualizarImagenAsync(
                                                     usuario.banner,
                                                     banner,
-                                                    Rutas.PERFILES,
+                                                    Rutas.BANNERS_PRODUCTORA,
                                                     nombreArchivo,
-                                                    TipoImagen.Perfil);
+                                                    TipoImagen.BannerProductora);
             if (!resultadoImagen.Exito)
                 {
                     return ResultadoOperacion.Fail(
