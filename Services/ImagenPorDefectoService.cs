@@ -13,8 +13,16 @@ namespace InffoEventos.Services
         {
           
         }
+        
         public async Task<ResultadoOperacion> CrearImagenPorDefecto(ImagenPorDefectoViewModel model)
         {
+            var validacion = ImagenHelper.ValidarImagen(model.Imagen);
+
+                if (!validacion.Exito)
+                {
+                    return ResultadoOperacion.Fail(
+                        validacion.Mensaje ?? "Archivo no válido. Asegúrese de que el archivo sea una imagen y no exceda el tamaño permitido.");
+                }
            var resultado = await ImagenHelper.ReemplazarImagenAsync(
                 model.Imagen,
                 ObtenerRutaActual(model.TipoImagen),
