@@ -1,18 +1,18 @@
- <li class="nav-item">
-    <a class="nav-link btn btn-link text-white border-1 p-1"
+ <li>
+    <a class="nav-link"
     asp-controller="Evento"
     asp-action="Create">
         Crear Evento
     </a>
 </li>
-    <li class="nav-item">
-    <a class="nav-link btn btn-link text-white border-1 p-1"
+    <li>
+    <a class="nav-link"
     asp-controller="Usuario"
     asp-action="Detalle">
         Perfil
     </a>
 </li>
-<li class="nav-item">
+<li>
     <form asp-controller="Auth"
         asp-action="Logout"
         method="post"
@@ -21,7 +21,7 @@
         @Html.AntiForgeryToken()
 
         <button type="submit"
-                class="nav-link btn btn-link text-white border-1 p-1">
+                class="nav-link">
             Cerrar sesión
         </button>
     </form>
