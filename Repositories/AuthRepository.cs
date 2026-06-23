@@ -60,10 +60,11 @@ namespace InffoEventos.Repositories
                     t.Expiration > DateTime.UtcNow);
         }
 
-        public async Task MarcarTokenComoUsado(PasswordResetToken token)
+        public Task MarcarTokenComoUsado(PasswordResetToken token)
         {
             token.Usado = true;
             _context.PasswordResetTokens.Update(token);
+             return Task.CompletedTask;
         }
 
         // -----------------------

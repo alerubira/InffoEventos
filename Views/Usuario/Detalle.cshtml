@@ -30,6 +30,7 @@
                         @if (!string.IsNullOrEmpty(Model.Logo))
                         {
                             <img src="@Model.Logo"
+                                 asp-append-version="true"
                                 alt="Logo"
                                 class="rounded-circle border"
                                 style="width:120px;height:120px;object-fit:cover;">
@@ -158,8 +159,9 @@
                                 </label>
 
                                 <img src="@Model.BannerMostrar"
+                                     asp-append-version="true"
                                     alt="Banner organización"
-                                    class="img-fluid rounded shadow-sm border w-100">
+                                    class="img-fluid rounded shadow-sm border">
                                     <button type="button"
                                             class="btn btn-primary btn-sm rounded-circle position-absolute"
                                             style="bottom:0;right:0;width:36px;height:36px;"

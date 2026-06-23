@@ -60,7 +60,8 @@ public static class ImagenHelper
                 x.Resize(new ResizeOptions
                 {
                     Size = new Size(ancho, alto),
-                    Mode = ResizeMode.Max
+                    Mode = ResizeMode.Pad,
+                    PadColor = Color.Black
                 }));
 
             await image.SaveAsync(

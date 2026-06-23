@@ -87,7 +87,7 @@ namespace InffoEventos.Controllers
            return RedirectToAction(nameof(Preview),
              new { id = resultado.Datos});
         }
-          [HttpGet]
+        [HttpGet]
         public async Task<IActionResult> Preview(int id)
         {
            var resultado = await _eventoService.ObtenerEventoCompleto(id);
@@ -97,6 +97,8 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = resultado.Mensaje;
                 return RedirectToAction(nameof(IndexPersonal));
             }
+                ViewBag.EnlaceEvento =
+               $"{Request.Scheme}://{Request.Host}/evento/{resultado.Datos.slug}";
 
             return View(resultado.Datos);
         }     
