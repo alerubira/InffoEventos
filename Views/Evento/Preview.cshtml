@@ -276,19 +276,28 @@
     </div>
 
 </div>
-@if (Model.Auspiciantes.Any())
-{
+@{
+    var auspiciantesMostrar = Model.Auspiciantes.Any()
+    ? Model.Auspiciantes
+    : AuspiciantesPreviewHelper.Obtener();
+   
+}
     <div class="card shadow-sm mb-4">
 
         <div class="card-header">
-            Auspician este evento
+            Así se verán sus auspiciantes en la página
+            <small class="d-block text-muted fw-normal">
+                Ejemplo de visualización para patrocinadores del evento.
+            </small>
         </div>
 
         <div class="card-body">
 
-            <div id="carouselSponsors"
-                 class="carousel slide"
-                 data-bs-ride="carousel">
+           <div id="carouselSponsors"
+                class="carousel slide px-5"
+                data-bs-ride="carousel"
+                data-bs-interval="4000"
+                data-bs-pause="false">
 
                 <div class="carousel-inner">
 
@@ -296,21 +305,21 @@
                         bool primero = true;
                     }
 
-                    @foreach (var sponsor in Model.Auspiciantes)
+                    @foreach (var sponsor in auspiciantesMostrar)
                     {
                         var imagen = string.IsNullOrWhiteSpace(sponsor.imagen)
-                            ? Url.Content("~/img/defaults/banner-default.png")
+                            ? Url.Content($"~/img_defaults/banner-default.png")
                             : Url.Content(sponsor.imagen);
 
                         <div class="carousel-item @(primero ? "active" : "")">
 
-                            <div class="position-relative">
-
-                                <img src="@imagen"
-                                     class="d-block w-100 rounded"
-                                     style="height:250px;object-fit:cover;" />
-
-                                <div class="carousel-caption bg-dark bg-opacity-75 rounded">
+                            <div class="card border-0">
+                                <div class="text-center">
+                                    <img src="@imagen"
+                                        class="img-fluid mx-auto d-block"
+                                        style="max-height:25vh;object-fit:contain;"/>
+                                </div>
+                                <div class="card-body text-center">
 
                                     <h5>@sponsor.nombre</h5>
 
@@ -334,7 +343,7 @@
                         data-bs-target="#carouselSponsors"
                         data-bs-slide="prev">
 
-                    <span class="carousel-control-prev-icon"></span>
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
 
                 </button>
 
@@ -343,7 +352,7 @@
                         data-bs-target="#carouselSponsors"
                         data-bs-slide="next">
 
-                    <span class="carousel-control-next-icon"></span>
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
 
                 </button>
 
@@ -352,7 +361,7 @@
         </div>
 
     </div>
-}
+
 @if (!string.IsNullOrWhiteSpace(Model.informacionContacto))
 {
     <div class="card shadow-sm mb-4">
