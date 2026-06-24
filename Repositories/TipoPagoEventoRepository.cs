@@ -13,7 +13,7 @@ namespace InffoEventos.Repositories
         {
             _context = context;
         }
-         public async Task<List<TipoPagoEvento>?> ObtenerTiposPagoEvento()
+         public async Task<List<TipoPagoEvento>> ObtenerTiposPagoEvento()
         {
             return await _context.TipoPagoEvento.ToListAsync();
         }

@@ -16,10 +16,15 @@ namespace InffoEventos.Controllers
             _promocionService = promocionService;
         }
     
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var promociones = _promocionRepository.ObtenerPromociones().Result;
-            return View(promociones);
+            var resultado =await _promocionService.ObtenerPromociones();
+            if (!resultado.Exito)
+            {
+                  ModelState.AddModelError("", resultado.Mensaje ?? "Error al crear el rol.");
+                  return View();
+            }
+            return View(resultado.Datos);
         }
         [HttpGet]
         public IActionResult Create()

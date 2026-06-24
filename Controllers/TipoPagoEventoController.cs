@@ -18,8 +18,13 @@ namespace InffoEventos.Controllers
     
         public IActionResult Index()
         {
-            var tipoPagoEventos = _tipoPagoEventoRepository.ObtenerTiposPagoEvento().Result;
-            return View(tipoPagoEventos);
+            var resultado =_tipoPagoEventoService.ObtenerTiposPagoEvento().Result;
+            if (!resultado.Exito)
+            {
+                  ModelState.AddModelError("", resultado.Mensaje ?? "Error al crear el rol.");
+                  return View();
+            }
+            return View(resultado.Datos);
         }
         
         [HttpGet]

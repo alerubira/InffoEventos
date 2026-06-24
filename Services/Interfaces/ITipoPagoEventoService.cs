@@ -2,7 +2,7 @@ using InffoEventos.Models;
 public interface ITipoPagoEventoService
 {
     // TipoPagoEvento
-   // Task<List<TipoPagoEvento>?> ObtenerTipoPagoEventos();
+    Task<ResultadoOperacion<List<TipoPagoEvento>>> ObtenerTiposPagoEvento();
     Task<ResultadoOperacion<TipoPagoEvento?>> ObtenerTipoPagoEventoPorId(int id);
     Task<ResultadoOperacion> CrearTipoPagoEvento(TipoPagoEvento model);
     Task<ResultadoOperacion> EditarTipoPagoEvento(TipoPagoEvento model);

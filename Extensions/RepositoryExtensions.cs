@@ -42,6 +42,10 @@ public static class RepositoryExtensions
             IUbicacionRepository,
             UbicacionRepository>();
 
+        services.AddScoped<
+            IPagoEventoRepository,
+            PagoEventoRepository>();    
+
         return services;
     }
 }

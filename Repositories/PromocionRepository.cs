@@ -13,7 +13,7 @@ namespace InffoEventos.Repositories
         {
             _context = context;
         }
-         public async Task<List<Promocion>?> ObtenerPromociones()
+         public async Task<List<Promocion>> ObtenerPromociones()
         {
             return await _context.Promocion.ToListAsync();
         }

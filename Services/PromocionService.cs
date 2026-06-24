@@ -87,6 +87,16 @@ namespace InffoEventos.Services
             }
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
+        public async Task<ResultadoOperacion<List<Promocion>>> ObtenerPromociones()
+        {
+            var promociones = await _promocionRepository.ObtenerPromociones();
+              if (promociones.Count == 0)
+                {
+                    return ResultadoOperacion<List<Promocion>>.Fail(MensajesSistema.ObjetoNoEncontrado);
+                }
+
+            return ResultadoOperacion<List<Promocion>>.Ok(promociones);
+        }
       
       
 
