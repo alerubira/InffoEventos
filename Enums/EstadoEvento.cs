@@ -4,8 +4,9 @@ namespace InffoEventos.Enums
     {
         Borrador = 1,
         PendientePago = 2,
-        Publicado = 3,
-        Vencido = 4,
-        Cancelado = 5
+         PendientePublicacion = 3,
+        Publicado = 4,
+        Vencido = 5,
+        Cancelado = 6
     }
 }
