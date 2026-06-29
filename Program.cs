@@ -44,6 +44,7 @@ app.UseSession();
 app.UseAuthentication();
 
 app.UseAuthorization();
+app.MapControllers();
 
 app.MapStaticAssets();
 

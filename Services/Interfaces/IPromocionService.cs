@@ -7,6 +7,7 @@ public interface IPromocionService
        Task<ResultadoOperacion> EditarPromocion(Promocion model);
        Task<ResultadoOperacion> EliminarPromocion(int id);
        Task<ResultadoOperacion<List<Promocion>>> ObtenerPromociones();
+       Task<ResultadoOperacion<ResultadoPromocionDTO>> ObtenerPromocionAplicada(BuscarPromocionDTO dto);
     /*
   
    

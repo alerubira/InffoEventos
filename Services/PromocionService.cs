@@ -97,7 +97,50 @@ namespace InffoEventos.Services
 
             return ResultadoOperacion<List<Promocion>>.Ok(promociones);
         }
-      
+        public async Task<ResultadoOperacion<ResultadoPromocionDTO>> ObtenerPromocionAplicada(BuscarPromocionDTO dto)
+        {
+                var promocion = await _promocionRepository.BuscarPorCodigoAsync(dto.Codigo);
+
+                if (promocion == null)
+                {
+                   return ResultadoOperacion<ResultadoPromocionDTO>.Fail("El código de promoción no existe.");
+                }
+                if (!promocion.Activa)
+                    return ResultadoOperacion<ResultadoPromocionDTO>.Fail("La promoción se encuentra inactiva.");
+
+                if (DateTime.Now < promocion.FechaInicio)
+                    return ResultadoOperacion<ResultadoPromocionDTO>.Fail("La promoción aún no se encuentra vigente.");
+
+                if (DateTime.Now > promocion.FechaFin)
+                    return ResultadoOperacion<ResultadoPromocionDTO>.Fail("La promoción ha expirado.");
+               if (promocion.CantidadMaximaUsos.HasValue &&
+                    promocion.CantidadUsos >= promocion.CantidadMaximaUsos.Value)
+                {
+                    return ResultadoOperacion<ResultadoPromocionDTO>.Fail(
+                        $"La promoción alcanzó el límite de {promocion.CantidadMaximaUsos} usos.");
+                }
+                
+                return ResultadoOperacion<ResultadoPromocionDTO>.Ok(RetornarDtoCalculado(dto.ImporteOriginal,promocion)) ;
+               }
+        private  static ResultadoPromocionDTO RetornarDtoCalculado(
+            decimal importeOriginal,
+            Promocion promocion)
+        {
+            var importeDescuento = Math.Round(
+                importeOriginal * promocion.PorcentajeDescuento / 100m, 2);
+
+            var importeFinal = importeOriginal - importeDescuento;
+
+            return new ResultadoPromocionDTO
+            {
+                Exito=true,
+                IdPromocion=promocion.IdPromocion,
+                ImporteOriginal = importeOriginal,
+                ImporteDescuento = importeDescuento,
+                ImporteFinal = importeFinal,
+                PorcentajeDescuento=promocion.PorcentajeDescuento
+            };
+        }
       
 
     }

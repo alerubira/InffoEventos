@@ -31,6 +31,11 @@ namespace InffoEventos.Repositories
         {
             return await _context.Promocion.FindAsync(id);
          }
+        public async Task<Promocion?> BuscarPorCodigoAsync(string codigo)
+        {
+            return await _context.Promocion
+                .FirstOrDefaultAsync(p => p.Codigo == codigo);
+        } 
         public async Task<Promocion?> EditarPromocion(Promocion model)
         {
             var promocionExistente = await _context.Promocion.FindAsync(model.IdPromocion);
