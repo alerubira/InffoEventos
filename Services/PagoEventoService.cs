@@ -46,7 +46,10 @@ namespace InffoEventos.Services
             if (!resultadoTipoPago.Exito)
                 return ResultadoOperacion.Fail(resultadoTipoPago.Mensaje !);
 
-            await AplicarPromocionAsync(model, resultadoTipoPago.Datos!);
+            var resultadoPromocion = await AplicarPromocionAsync(model, resultadoTipoPago.Datos!);
+
+            if (!resultadoPromocion.Exito)
+                return ResultadoOperacion.Fail(resultadoPromocion.Mensaje!);
 
             ConfigurarPago(model);
 
