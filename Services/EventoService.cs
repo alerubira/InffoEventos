@@ -31,7 +31,7 @@ namespace InffoEventos.Services
         }
 
         public async Task<ResultadoOperacion<int>> CrearBorradorAsync(
-    EventoCrearVM vm)
+         EventoCrearVM vm)
         {
             var idUsuario = _usuarioActual.IdUsuario;
             if (idUsuario == null)
@@ -133,7 +133,7 @@ namespace InffoEventos.Services
         }
         public async Task<ResultadoOperacion<Evento>> ObtenerEventoCompleto(int idEvento)
         {
-            var evento = await _eventoRepository.ObtenerEventoompleto(idEvento);
+            var evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);
             if (evento == null)
             {
                 return ResultadoOperacion<Evento>.Fail(

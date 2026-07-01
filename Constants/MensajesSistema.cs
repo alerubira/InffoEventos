@@ -15,5 +15,6 @@ namespace InffoEventos.Constants
         public const string ErrorAlEliminar = "Error al eliminar el objeto.";
         public const string CantidadExistente="Ya existe esa Cantidad";
         public const string NoAutorizado= "No estás autorizado para realizar esta acción.";
+        public const string InconvenientePago="Hubo un inconveniente con el pago , intentelo nuevamente , o comuniquese con la empresa";
     }
 }

@@ -4,6 +4,7 @@ public interface IPromocionService
     // Promocion
       Task<ResultadoOperacion> CrearPromocion(Promocion model);
       Task<ResultadoOperacion<Promocion?>> ObtenerPromocionPorId(int id);
+       Task<ResultadoOperacion<Promocion>> ObtenerPromocionValida(string codigo);
        Task<ResultadoOperacion> EditarPromocion(Promocion model);
        Task<ResultadoOperacion> EliminarPromocion(int id);
        Task<ResultadoOperacion<List<Promocion>>> ObtenerPromociones();

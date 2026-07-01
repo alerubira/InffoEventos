@@ -62,9 +62,11 @@ namespace InffoEventos.Models
         public TimeSpan? horaEvento { get; set; }
 
         [Column("fecha_inicio_publicacion")]
+         [Display(Name = "Fecha de inicio ")]
         public DateTime? fechaInicioPublicacion { get; set; }
 
         [Column("fecha_fin_publicacion")]
+         [Display(Name = "Fecha de finalizacion")]
         public DateTime? fechaFinPublicacion { get; set; }
 
         [Column("estado_evento")]

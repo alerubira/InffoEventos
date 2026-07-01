@@ -12,25 +12,154 @@ namespace InffoEventos.Services
     {
         private readonly IPagoEventoRepository _pagoEventoRepository;
         private readonly IPromocionRepository _promocionRepository;
+         private readonly IPromocionService _promocionService;
+        private readonly AppDbContext _context;
+         private readonly IUsuarioActualService _usuarioActual;
+        private readonly IEventoRepository _eventoRepository;
+        private readonly ITipoPagoEventoService _tipoPagoEventoService;
 
         public PagoEventoService(IPagoEventoRepository pagoEventoRepository,
-        IPromocionRepository promocionRepository)
+        IPromocionRepository promocionRepository,
+        IPromocionService promocionService,
+        AppDbContext context,
+        IUsuarioActualService usuarioActual,
+        IEventoRepository eventoRepository,
+        ITipoPagoEventoService tipoPagoEventoService)
         {
             _pagoEventoRepository = pagoEventoRepository;
             _promocionRepository = promocionRepository;
+             _promocionService = promocionService;
+            _context = context;
+            _usuarioActual = usuarioActual;
+            _eventoRepository = eventoRepository;
+            _tipoPagoEventoService = tipoPagoEventoService;
         }
-        public async Task <ResultadoOperacion> CrearPagoEvento(PagoEvento model)
+        public async Task<ResultadoOperacion> CrearPagoEvento(PagoEvento model)
         {
-            //hacer todas las verificaciones y la transaccion para modificar el estado del evento
-            var resultado = await _pagoEventoRepository.CrearPagoEvento(model);
-                if (resultado == null)
-                {
-                    return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
-                }
+            await using var transaction = await _context.Database.BeginTransactionAsync();
 
-             return ResultadoOperacion.Ok(
-                MensajesSistema.EXITO
-            );
+            var resultadoEvento = await ValidarEventoAsync(model.idEvento);
+            if (!resultadoEvento.Exito)
+                return ResultadoOperacion.Fail(resultadoEvento.Mensaje !);
+
+            var resultadoTipoPago = await ValidarTipoPagoAsync(model.idTipoPago);
+            if (!resultadoTipoPago.Exito)
+                return ResultadoOperacion.Fail(resultadoTipoPago.Mensaje !);
+
+            await AplicarPromocionAsync(model, resultadoTipoPago.Datos!);
+
+            ConfigurarPago(model);
+
+            ActualizarEvento(resultadoEvento.Datos!, resultadoTipoPago.Datos!);
+
+            _context.PagoEvento.Add(model);
+
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+
+            return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
+        private async Task<ResultadoOperacion<Evento>> ValidarEventoAsync(int idEvento)
+        {
+            var evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);
+
+            if (evento == null)
+                return ResultadoOperacion<Evento>.Fail(MensajesSistema.InconvenientePago);
+
+            if (evento.idUsuario != _usuarioActual.IdUsuario)
+                return ResultadoOperacion<Evento>.Fail(MensajesSistema.NoAutorizado);
+
+            if (evento.estadoEvento == EstadoEvento.Cancelado)
+                return ResultadoOperacion<Evento>.Fail(MensajesSistema.InconvenientePago);
+
+            if (evento.estadoEvento == EstadoEvento.PendientePublicacion)
+                return ResultadoOperacion<Evento>.Fail(MensajesSistema.InconvenientePago);
+
+            return ResultadoOperacion<Evento>.Ok(evento);
+        }
+        private async Task<ResultadoOperacion<TipoPagoEvento>> ValidarTipoPagoAsync(int idTipoPago)
+        {
+            var resultado = await _tipoPagoEventoService.ObtenerTipoPagoEventoPorId(idTipoPago);
+
+            if (!resultado.Exito || resultado.Datos == null)
+                return ResultadoOperacion<TipoPagoEvento>.Fail(MensajesSistema.InconvenientePago);
+
+            if (!resultado.Datos.Activo)
+                return ResultadoOperacion<TipoPagoEvento>.Fail(MensajesSistema.InconvenientePago);
+
+            return ResultadoOperacion<TipoPagoEvento>.Ok(resultado.Datos);
+        }
+        private async Task <ResultadoOperacion> AplicarPromocionAsync(
+            PagoEvento model,
+            TipoPagoEvento tipoPago)
+        {
+            if(model.importeOriginal != tipoPago.Precio)
+                    return ResultadoOperacion.Fail(MensajesSistema.InconvenientePago);
+            model.importeOriginal = tipoPago.Precio;
+
+            if (string.IsNullOrWhiteSpace(model.CodigoPromocion))
+            {
+                model.idPromocion = null;
+                model.importeDescuento = 0;
+                model.importeFinal = model.importeOriginal;
+
+                return ResultadoOperacion.Ok();
+            }
+
+            var resultado =
+                await _promocionService.ObtenerPromocionValida(model.CodigoPromocion);
+
+            if (!resultado.Exito || resultado.Datos == null)
+                return ResultadoOperacion.Fail(MensajesSistema.InconvenientePago);
+
+            var promocion = resultado.Datos;
+            if(model.idPromocion != promocion.IdPromocion)
+                 return ResultadoOperacion.Fail(MensajesSistema.InconvenientePago);
+            model.idPromocion = promocion.IdPromocion;
+
+            model.importeDescuento = Math.Round(
+                model.importeOriginal *
+                promocion.PorcentajeDescuento / 100m, 2);
+
+            model.importeFinal =
+                model.importeOriginal - model.importeDescuento;
+
+            promocion.CantidadUsos++;
+            return ResultadoOperacion.Ok();
+        }
+        private static void ConfigurarPago(PagoEvento model)
+        {
+            model.fechaPago = DateTime.Now;
+
+            model.estadoPago =
+                model.importeFinal == 0
+                    ? EstadoPago.Aprobado
+                    : EstadoPago.Pendiente;
+        }
+        private static void ActualizarEvento(
+            Evento evento,
+            TipoPagoEvento tipoPago)
+        {
+            var ahora = DateTime.Now;
+
+            if (evento.estadoEvento == EstadoEvento.Borrador)
+            {
+                evento.fechaInicioPublicacion = ahora;
+                evento.fechaFinPublicacion = ahora.AddMonths(
+                    tipoPago.CantidadMeses);
+                evento.estadoEvento =
+                EstadoEvento.PendientePublicacion;    
+            }
+            else if (evento.estadoEvento == EstadoEvento.Publicado)
+            {
+                evento.fechaFinPublicacion =
+                    (evento.fechaFinPublicacion ?? ahora)
+                        .AddMonths(tipoPago.CantidadMeses);
+            }
+
+            
+        }
+
     }
 }

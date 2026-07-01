@@ -76,3 +76,16 @@ body {
 .navbar-blur .navbar-nav {
     gap: .4rem;
 }
+.card-tipo-pago{
+    cursor:pointer;
+    transition:all .25s ease;
+}
+
+.card-tipo-pago:hover{
+    transform:scale(1.05);
+    box-shadow:0 .5rem 1rem rgba(0,0,0,.15);
+}
+
+.card-tipo-pago.seleccionada{
+    border:2px solid #198754;
+}

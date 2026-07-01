@@ -37,6 +37,11 @@ namespace InffoEventos.Models
         [Required]
         [Column("importe_final", TypeName = "decimal(10,2)")]
         public decimal importeFinal { get; set; }
+        
+        [Column("factura")]
+        public bool factura{get;set;} = false;
+        [Column("factura_entregada")]
+        public bool facturaEntregada{get;set;}=false;
 
         [Required]
         [Column("estado_pago")]
@@ -60,6 +65,8 @@ namespace InffoEventos.Models
 
         [ForeignKey(nameof(idPromocion))]
         public Promocion? Promocion { get; set; }
+        [NotMapped]
+        public string? CodigoPromocion { get; set; }
 
         #endregion
     }

@@ -97,6 +97,11 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = resultado.Mensaje;
                 return RedirectToAction(nameof(IndexPersonal));
             }
+            if (resultado.Datos == null)
+            {
+                TempData["Error"] = resultado.Mensaje;
+                return RedirectToAction(nameof(IndexPersonal));
+            }
                 ViewBag.EnlaceEvento =
                $"{Request.Scheme}://{Request.Host}/evento/{resultado.Datos.slug}";
 

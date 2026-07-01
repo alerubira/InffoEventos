@@ -49,6 +49,30 @@ namespace InffoEventos.Services
             }
             return ResultadoOperacion<Promocion?>.Ok(promocion);
         }
+        public async Task<ResultadoOperacion<Promocion>> ObtenerPromocionValida(string codigo)
+        {
+            var promocion = await _promocionRepository.BuscarPorCodigoAsync(codigo);
+            if (promocion == null)
+            {
+                return ResultadoOperacion<Promocion>.Fail(MensajesSistema.ObjetoNoEncontrado);
+            }
+             if (!promocion.Activa)
+                    return ResultadoOperacion<Promocion>.Fail("La promoción se encuentra inactiva.");
+
+                if (DateTime.Now < promocion.FechaInicio)
+                    return ResultadoOperacion<Promocion>.Fail("La promoción aún no se encuentra vigente.");
+
+                if (DateTime.Now > promocion.FechaFin)
+                    return ResultadoOperacion<Promocion>.Fail("La promoción ha expirado.");
+               if (promocion.CantidadMaximaUsos.HasValue &&
+                    promocion.CantidadUsos >= promocion.CantidadMaximaUsos.Value)
+                {
+                    return ResultadoOperacion<Promocion>.Fail(
+                        $"La promoción alcanzó el límite de {promocion.CantidadMaximaUsos} usos.");
+                }
+
+            return ResultadoOperacion<Promocion>.Ok(promocion);
+        }
         public async Task<ResultadoOperacion> EditarPromocion(Promocion model)
         { 
                 if (model.FechaFin <= model.FechaInicio)

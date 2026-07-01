@@ -17,6 +17,8 @@
                 <th>@Html.DisplayNameFor(model => model.idEvento)</th>
                 <th>@Html.DisplayNameFor(model => model.titulo)</th>
                 <th>@Html.DisplayNameFor(model => model.fechaEvento)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaInicioPublicacion)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaFinPublicacion)</th>
                 <th>@Html.DisplayNameFor(model => model.estadoEvento)</th>
                 <th>Acciones</th>
             </tr>
@@ -33,6 +35,13 @@
                     </td>
                     <td>
                         @evento.fechaEvento.ToString("dd/MM/yyyy")
+                    </td>
+                    <td>
+                        @(evento.fechaInicioPublicacion?.ToString("dd/MM/yyyy") ?? "No Publicado")
+                    </td>
+
+                    <td>
+                        @(evento.fechaFinPublicacion?.ToString("dd/MM/yyyy") ?? "No Publicado")
                     </td>
                     <td>
                         @evento.estadoEvento

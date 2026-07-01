@@ -29,7 +29,7 @@ namespace InffoEventos.Repositories
            .Where(e => e.idUsuario == idOrganizador).ToListAsync();
         }
 
-        public async Task<Evento?> ObtenerEventoompleto(int idEvento)
+        public async Task<Evento?> ObtenerEventoCompleto(int idEvento)
         {
              return await _context.Evento
                 .Include(e => e.Usuario)
