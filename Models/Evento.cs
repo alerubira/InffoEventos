@@ -53,6 +53,10 @@ namespace InffoEventos.Models
 
         [Column("informacion_contacto")]
         public string? informacionContacto { get; set; }
+        [Column("redes_sociales")]
+        public string? redesSociales { get; set; }
+        [Column("sitio_web")]
+        public string? sitioWeb { get; set; }
 
         [Column("fecha_evento")]
         [Display(Name = "Fecha del Evento")]

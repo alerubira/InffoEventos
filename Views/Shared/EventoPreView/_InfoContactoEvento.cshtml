@@ -1,0 +1,89 @@
+@model InffoEventos.Models.Evento
+@using InffoEventos.Enums;
+<div class="card shadow-sm mb-4">
+    <div class="position-relative d-inline-block">
+
+                    <div class="card-header">
+                        Contacto
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.informacionContacto))
+                {
+                            <div class="card-body">
+                                @Model.informacionContacto
+                            </div>
+                }else
+                {
+                            <div class="card-body">
+                                <p>No se ha proporcionado información de contacto para este evento.</p>
+                                <p>Coloque Aqui como se contactan con usted</p>
+                            </div>
+                }
+                    @if (!string.IsNullOrWhiteSpace(Model.redesSociales))
+                {
+                            <div class="card-body">
+                                @Model.redesSociales
+                            </div>
+                }else
+                {
+                            <div class="card-body">
+                                <p>No se ha proporcionado información de contacto para este evento.</p>
+                                <p>Coloque Aqui sus redes sociales</p>
+                            </div>
+                }
+                    @if (!string.IsNullOrWhiteSpace(Model.sitioWeb))
+                {
+                            <div class="card-body">
+                                @Model.sitioWeb
+                            </div>
+                }else
+                {
+                            <div class="card-body">
+                                <p>No se ha proporcionado información de contacto para este evento.</p>
+                                <p>Coloque Aqui si tiene un sitio wep personal</p>
+                            </div>
+                }
+                @if(Model.estadoEvento!=EstadoEvento.Borrador)
+            {
+                <button type="button"
+                        class="btn btn-primary btn-sm rounded-circle position-absolute"
+                        style="bottom:0;right:0;width:46px;height:46px;"
+                        onclick="toggleFormulario('formContactoEvento')">
+                        <i class="bi bi-pencil"></i>
+                </button>  
+            }   
+    </div>            
+</div>
+<div class="position-relative">
+
+    <form asp-controller="Evento"
+        asp-action="ActualizarContactoEvento"
+        method="post"
+        enctype="multipart/form-data"
+        id="formContactoEvento"
+        class="form-banner">
+
+            <input type="hidden"
+                name="idEvento"
+                value="@Model.idEvento" />
+
+            <input type="file"
+                name="BannerEvento"
+                class="form-control form-control-sm mb-2"
+                accept=".jpg,.jpeg,.png,.webp">
+
+            <div class="d-flex gap-2 justify-content-center">
+                <button type="submit"
+                        class="btn btn-success btn-sm">
+                    Guardar
+                </button>
+
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        onclick="toggleFormulario('formContactoEvento')">
+                    Cancelar
+                </button>
+            </div>
+
+    </form>
+
+</div>

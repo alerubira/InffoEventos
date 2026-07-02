@@ -89,3 +89,21 @@ body {
 .card-tipo-pago.seleccionada{
     border:2px solid #198754;
 }
+.form-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1050;
+
+    background: #291212;
+    padding: 10px;
+    border-radius: .5rem;
+    box-shadow: 0 4px 15px rgba(154, 230, 14, 0.15);
+
+    display: none;
+}
+
+.form-banner.mostrar {
+    display: block;
+}

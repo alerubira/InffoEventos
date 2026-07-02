@@ -1,0 +1,82 @@
+@using InffoEventos.Enums
+@model InffoEventos.Models.Evento
+<div class="card shadow-sm mb-4">
+    <div class="position-relative d-inline-block">
+        <div class="card-body">
+
+            <h1 class="mb-3">
+                @Model.titulo
+            </h1>
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <strong>Fecha</strong><br />
+                    @Model.fechaEvento.ToString("dd/MM/yyyy")
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Hora</strong><br />
+                    @(Model.horaEvento?.ToString(@"hh\:mm") ?? "No Publicado")
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Tipo</strong><br />
+                    @Model.TipoEvento?.nombre
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Precio</strong><br />
+                    @(Model.precioEntrada.HasValue
+                        ? "$ " + Model.precioEntrada.Value.ToString("N0")
+                        : "No Publicado")
+                </div>
+
+            </div>
+
+        </div>
+        @if(Model.estadoEvento!=EstadoEvento.Borrador)
+            {
+                <button type="button"
+                        class="btn btn-primary btn-sm rounded-circle position-absolute"
+                        style="bottom:0;right:0;width:46px;height:46px;"
+                        onclick="toggleFormulario('formDatosGeneralesEvento')">
+                        <i class="bi bi-pencil"></i>
+                </button>  
+            }    
+    </div>    
+</div>
+<div class="position-relative">
+
+    <form asp-controller="Evento"
+        asp-action="ActualizarDatosGeneralesEvento"
+        method="post"
+        enctype="multipart/form-data"
+        id="formDatosGeneralesEvento"
+        class="form-banner">
+
+            <input type="hidden"
+                name="idEvento"
+                value="@Model.idEvento" />
+
+            <input type="file"
+                name="BannerEvento"
+                class="form-control form-control-sm mb-2"
+                accept=".jpg,.jpeg,.png,.webp">
+
+            <div class="d-flex gap-2 justify-content-center">
+                <button type="submit"
+                        class="btn btn-success btn-sm">
+                    Guardar
+                </button>
+
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        onclick="toggleFormulario('formDatosGeneralesEvento')">
+                    Cancelar
+                </button>
+            </div>
+
+    </form>
+
+</div>

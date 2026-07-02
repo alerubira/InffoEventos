@@ -1,0 +1,70 @@
+ @model InffoEventos.Models.Evento
+ @using InffoEventos.Enums;
+ <div class="card shadow-sm mb-4">
+    <div class="position-relative d-inline-block">
+        <div class="card-header">
+            Información de entradas
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Precio:</strong>
+                @(Model.precioEntrada.HasValue
+                    ? "$ " + Model.precioEntrada.Value.ToString("N0")
+                    : "No Publicado")
+            </p>
+
+            <p>
+                <strong>Lugar de venta:</strong>
+                @(string.IsNullOrWhiteSpace(Model.lugarVenta)  ? "No Especificado" : Model.lugarVenta  )
+                
+            </p>
+
+        </div>
+        @if(Model.estadoEvento!=EstadoEvento.Borrador)
+            {
+                <button type="button"
+                        class="btn btn-primary btn-sm rounded-circle position-absolute"
+                        style="bottom:0;right:0;width:46px;height:46px;"
+                        onclick="toggleFormulario('formInfoEntradasEvento')">
+                        <i class="bi bi-pencil"></i>
+                </button>  
+            }
+    </div>    
+
+</div>
+<div class="position-relative">
+
+    <form asp-controller="Evento"
+        asp-action="ActualizarInfoEntradasEvento"
+        method="post"
+        enctype="multipart/form-data"
+        id="formInfoEntradasEvento"
+        class="form-banner">
+
+            <input type="hidden"
+                name="idEvento"
+                value="@Model.idEvento" />
+
+            <input type="file"
+                name="BannerEvento"
+                class="form-control form-control-sm mb-2"
+                accept=".jpg,.jpeg,.png,.webp">
+
+            <div class="d-flex gap-2 justify-content-center">
+                <button type="submit"
+                        class="btn btn-success btn-sm">
+                    Guardar
+                </button>
+
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        onclick="toggleFormulario('formInfoEntradasEvento')">
+                    Cancelar
+                </button>
+            </div>
+
+    </form>
+
+</div>

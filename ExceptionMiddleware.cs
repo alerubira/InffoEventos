@@ -38,6 +38,6 @@ public class ExceptionMiddleware
         if (ex.Message.Contains("UNIQUE"))
             return "El email ya está registrado.";
 
-        return "Ocurrió un error inesperado.";
+        return $"Ocurrió un error inesperado.//{ex.Message}//{ex.StackTrace}";
     }
 }

@@ -1,0 +1,66 @@
+@model InffoEventos.Models.Evento
+@using InffoEventos.Enums;
+<div class="card shadow-sm mb-4">
+    <div class="position-relative d-inline-block">
+        <div class="card-header">
+            Sobre el evento
+        </div>
+
+        <div class="card-body">
+            @if (!string.IsNullOrWhiteSpace(Model.descripcion))
+             {
+              @Html.Raw(Model.descripcion.Replace("\n", "<br/>"))
+              }else{
+                 <div class="text-muted">
+                    Aquí aparecerá la descripción completa del evento.
+                    <br />
+                    Agrega información relevante para los asistentes, como:
+                    tematicas del evento, grilla de artistas,informacion que considere mostrar.
+                </div>
+              }
+        </div>
+        @if(Model.estadoEvento!=EstadoEvento.Borrador)
+            {
+                <button type="button"
+                        class="btn btn-primary btn-sm rounded-circle position-absolute"
+                        style="bottom:0;right:0;width:46px;height:46px;"
+                        onclick="toggleFormulario('formDescripcionEvento')">
+                        <i class="bi bi-pencil"></i>
+                </button>  
+            }
+    </div>    
+</div>
+<div class="position-relative">
+
+    <form asp-controller="Evento"
+        asp-action="ActualizarDescripcionEvento"
+        method="post"
+        enctype="multipart/form-data"
+        id="formDescripcionEvento"
+        class="form-banner">
+
+            <input type="hidden"
+                name="idEvento"
+                value="@Model.idEvento" />
+
+            <input type="file"
+                name="BannerEvento"
+                class="form-control form-control-sm mb-2"
+                accept=".jpg,.jpeg,.png,.webp">
+
+            <div class="d-flex gap-2 justify-content-center">
+                <button type="submit"
+                        class="btn btn-success btn-sm">
+                    Guardar
+                </button>
+
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        onclick="toggleFormulario('formDescripcionEvento')">
+                    Cancelar
+                </button>
+            </div>
+
+    </form>
+
+</div>

@@ -1,0 +1,91 @@
+@using InffoEventos.Enums
+@model InffoEventos.Models.Evento
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3">
+
+            <div>
+                <h4 class="mb-0">Vista previa del evento</h4>
+                <small class="text-muted">
+                    Así verán tu evento los asistentes.
+                </small>
+            </div>
+
+            <div class="d-flex flex-column gap-2 w-100 w-lg-auto">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-light border mb-3">
+                        @if(Model.estadoEvento==EstadoEvento.Borrador)
+                        {
+                                <i class="bi bi-credit-card text-success"></i>
+                                    <span class="small">
+                                        Completa el pago para continuar con la publicación.
+                                    </span>
+                                
+                        }
+                        
+                        @if(Model.estadoEvento==EstadoEvento.PendientePublicacion)
+                        {
+                            <i class="bi bi-pencil-square text-success"></i>
+                            <span class="small">
+                                Puede Modificar y Agregar Informacion antes de publicar.
+                            </span>
+                                
+                           
+                        }
+                         @if(Model.estadoEvento==EstadoEvento.Publicado)
+                         {
+                                    <i class="bi bi-pencil-square text-success"></i>
+                                    <span class="small">
+                                        Puede Modificar y Agregar Informacion.
+                                    </span>
+                                    <i class="bi bi-credit-card text-success"></i>
+                                    <span class="small">
+                                        Puede Agregar Pagos para extender la Publicación.
+                                    </span>
+                        }
+                </div>
+                 @if(Model.estadoEvento==EstadoEvento.Borrador)
+                        {
+                            <a asp-controller="PagoEvento"
+                            asp-action="Create"
+                            asp-route-idEvento="@Model.idEvento"
+                            class="btn btn-success">
+                                <i class="bi bi-arrow-right-circle me-1"></i>
+                                Continuar con la publicación
+                            </a>
+                        }
+                  @if(Model.estadoEvento==EstadoEvento.PendientePublicacion)
+                        {
+                                
+                            <button class="btn btn-success">
+                                <i class="bi bi-rocket-takeoff me-1"></i>
+                                Publicar Evento
+                            </button>
+                        }
+                    @if(Model.estadoEvento==EstadoEvento.Publicado)
+                         {
+                                    <a asp-controller="PagoEvento"
+                                        asp-action="Create"
+                                        asp-route-idEvento="@Model.idEvento"
+                                        class="btn btn-success">
+                                            <i class="bi bi-arrow-right-circle me-1"></i>
+                                            Extender Publicación
+                                    </a>
+                        }           
+
+                <div class="border rounded p-3 bg-light">
+                    <i class="bi bi-link-45deg"></i>
+                    El enlace público será:
+                    <strong class="d-block text-break">
+                        @ViewBag.EnlaceEvento
+                    </strong>
+
+                    <small>
+                        Este enlace estará disponible una vez que publiques el evento.
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
