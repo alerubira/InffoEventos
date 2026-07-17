@@ -1,4 +1,4 @@
-# Vista Previa de Eventos
+# Vista Previa y Edicion de Eventos
 
 ## Descripción
 
@@ -196,3 +196,181 @@ Pendiente:
 * Copiar enlace.
 * Compartir en redes sociales.
 * Mapa interactivo.
+---
+
+# Edición Dinámica del Preview
+
+Además de visualizar el evento, la vista previa permite editar diferentes secciones sin abandonar la página.
+
+Cada formulario funciona de manera independiente y actualiza únicamente la información correspondiente mediante peticiones AJAX utilizando **Fetch API**.
+
+---
+
+## Formularios disponibles
+
+Actualmente es posible editar las siguientes secciones:
+
+- Datos generales
+- Descripción
+- Reglas de ingreso
+- Accesibilidad
+- Información de entradas
+- Información de contacto
+
+Cada formulario posee su propio ViewModel y validaciones independientes.
+
+---
+
+## Arquitectura
+
+La actualización de la información mantiene la arquitectura por capas utilizada por el proyecto.
+
+```text
+Vista (Razor)
+
+↓
+
+JavaScript (Fetch API)
+
+↓
+
+EventoController
+
+↓
+
+EventoService
+
+↓
+
+EventoRepository
+
+↓
+
+Entity Framework Core
+
+↓
+
+Base de Datos
+```
+
+---
+
+## Flujo de actualización
+
+Cuando el usuario guarda un formulario se ejecuta el siguiente flujo:
+
+```text
+Usuario
+
+↓
+
+Completa un formulario
+
+↓
+
+Submit
+
+↓
+
+preventDefault()
+
+↓
+
+Fetch API
+
+↓
+
+EventoController
+
+↓
+
+EventoService
+
+↓
+
+EventoRepository
+
+↓
+
+SaveChanges()
+
+↓
+
+Respuesta JSON
+
+↓
+
+Actualización del Preview
+```
+
+La página no se recarga durante el proceso.
+
+---
+
+## ViewModels
+
+Para desacoplar la información del modelo principal se incorporaron ViewModels específicos para cada sección.
+
+- DatosGeneralesEventoVM
+- DescripcionEventoVM
+- ReglasIngresoVM
+- AccesibilidadVM
+- InformacionEntradasVM
+- ContactoEventoVM
+
+Esto permite validar únicamente los campos correspondientes a cada formulario.
+
+---
+
+## DTOs
+
+Luego de cada actualización el servidor devuelve únicamente la información necesaria mediante DTOs específicos.
+
+Ejemplos:
+
+- DatosGeneralesActualizadosDTO
+- DescripcionActualizadaDTO
+- ReglasIngresoActualizadaDTO
+- AccesibilidadActualizadaDTO
+- InformacionEntradasActualizadaDTO
+- ContactoEventoActualizadoDTO
+
+De esta manera no es necesario devolver el objeto `Evento` completo.
+
+---
+
+## Validaciones
+
+Antes de guardar una modificación se verifican, entre otras condiciones:
+
+- Existencia del evento.
+- Propiedad del evento por parte del usuario autenticado.
+- Estado del evento.
+- Fecha válida.
+- Precio válido.
+- Existencia del tipo de evento.
+- Generación automática de un nuevo Slug cuando cambia el título.
+
+Las validaciones se realizan en la capa de servicios antes de persistir los cambios.
+
+---
+
+## Scripts incorporados
+
+| Archivo | Responsabilidad |
+|----------|-----------------|
+| toggleFormulario.js | Mostrar y ocultar formularios |
+| fechFormularios.js | Envío de formularios mediante Fetch API |
+| preViewActualizar.js | Actualizar dinámicamente el contenido del Preview |
+| ActualizarContadoresTxA.js | Actualizar contadores de caracteres |
+
+---
+
+## Beneficios
+
+- No es necesario recargar la página.
+- Mejor experiencia de usuario.
+- Menor tráfico entre cliente y servidor.
+- Código modular.
+- Fácil incorporación de nuevos formularios editables.
+- Separación entre lógica de negocio y presentación.
