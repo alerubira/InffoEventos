@@ -1,3 +1,4 @@
+
 function toggleFormulario(id) 
     {
         const formulario = document.getElementById(id);
