@@ -35,10 +35,11 @@ namespace InffoEventos.Models
         public decimal? precioEntrada { get; set; }
 
         [Column("lugar_venta")]
-        [StringLength(255)]
+        [StringLength(1000)]
         public string? lugarVenta { get; set; }
 
         [Column("descripcion")]
+        [StringLength(5000)]
         public string? descripcion { get; set; }
 
         [Column("imagen_principal")]
@@ -46,16 +47,21 @@ namespace InffoEventos.Models
         public string? imagenPrincipal { get; set; }
 
         [Column("reglas_ingreso")]
+        [StringLength(1000)]
         public string? reglasIngreso { get; set; }
 
         [Column("accesibilidad")]
+         [StringLength(1000)]
         public string? accesibilidad { get; set; }
 
         [Column("informacion_contacto")]
+        [StringLength(255)]
         public string? informacionContacto { get; set; }
         [Column("redes_sociales")]
+        [StringLength(255)]
         public string? redesSociales { get; set; }
         [Column("sitio_web")]
+        [StringLength(255)]
         public string? sitioWeb { get; set; }
 
         [Column("fecha_evento")]
