@@ -7,4 +7,5 @@ using InffoEventos.Models;
         Task<bool> ExisteSlugAsync(string slug);
         Task<List<Evento>> ObtenerPorOrganizador(int idOrganizador);
         Task<Evento?> ObtenerEventoCompleto(int idEvento);
+        Task<bool> ActualizarEventoAsync(Evento evento);
     }

@@ -1,6 +1,7 @@
 using InffoEventos.ViewModels;
 using InffoEventos.Models;
 
+
 namespace InffoEventos.Services.Interfaces
 {
     public interface IEventoService
@@ -9,5 +10,15 @@ namespace InffoEventos.Services.Interfaces
             EventoCrearVM vm);
         Task<ResultadoOperacion<List<Evento>>> ObtenerEventosPorOrganizador();
         Task<ResultadoOperacion<Evento>> ObtenerEventoCompleto(int idEvento);
-    }
+        Task<ResultadoOperacion> ActualizarBanner(
+            int idUsuario,
+            IFormFile banner
+            );
+        Task<ResultadoOperacion<DatosGeneralesActualizadosDTO>> ActualizarDatosGeneralesEvento(DatosGeneralesEventoVM vm);
+        Task<ResultadoOperacion<DescripcionActualizadaDTO>> ActualizarDescripcionEvento(DescripcionEventoVM vm);
+        Task<ResultadoOperacion<ReglasIngresoActualizadaDTO>> ActualizarReglasIngresoEvento(ReglasIngresoVM vm);
+        Task<ResultadoOperacion<AccesibilidadActualizadaDTO>> ActualizarAccesibilidadEvento(AccesibilidadVM vm);
+        Task<ResultadoOperacion<InformacionEntradasActualizadaDTO>> ActualizarInformacionEntradasEvento(InformacionEntradasVM vm);
+        Task<ResultadoOperacion<ContactoEventoActualizdoDTO>> ActualizarContactoEvento(ContactoEventoVM vm);
+        }
 }

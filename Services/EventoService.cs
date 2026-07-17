@@ -16,18 +16,21 @@ namespace InffoEventos.Services
         private readonly IEventoRepository _eventoRepository;
         private readonly IUbicacionRepository _ubicacionRepository;
         private readonly IUsuarioActualService _usuarioActual;
+         private readonly ITipoEventoService _tipoEventoService;
 
 
         public EventoService(
             AppDbContext context,
             IEventoRepository eventoRepository,
             IUbicacionRepository ubicacionRepository,
-            IUsuarioActualService usuarioActual)
+            IUsuarioActualService usuarioActual,
+            ITipoEventoService tipoEventoService)
         {
             _context = context;
             _eventoRepository = eventoRepository;
             _ubicacionRepository = ubicacionRepository;
             _usuarioActual = usuarioActual;
+            _tipoEventoService = tipoEventoService;
         }
 
         public async Task<ResultadoOperacion<int>> CrearBorradorAsync(
@@ -44,6 +47,12 @@ namespace InffoEventos.Services
                     return ResultadoOperacion<int>.Fail(
                         "La fecha del evento no puede ser anterior a la fecha actual.");
                 }
+            var tipoEvento = await _tipoEventoService.ObtenerTipoEventoPorId(vm.idTipoEvento);
+            if (!tipoEvento.Exito || tipoEvento.Datos == null)
+            {
+                return ResultadoOperacion<int>.Fail(
+                    "El tipo de evento seleccionado no es válido.");
+            }
             await using var transaccion =
                 await _context.Database.BeginTransactionAsync();
 
@@ -141,5 +150,186 @@ namespace InffoEventos.Services
             }
             return ResultadoOperacion<Evento>.Ok(evento);
         }
+        public async Task<ResultadoOperacion> ActualizarBanner( int idEvento,IFormFile banner)
+        {
+           var valid = await ValidarActualizacion(idEvento);
+           if (!valid.Exito)
+            {
+                return ResultadoOperacion.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            var validacion = ImagenHelper.ValidarImagen(banner);
+
+            if (!validacion.Exito)
+            {
+                return ResultadoOperacion.Fail(
+                    validacion.Mensaje ?? "Archivo no válido. Asegúrese de que el archivo sea una imagen y no exceda el tamaño permitido.");
+            }
+            string nombreArchivo = $"banner-{evento.idEvento}";
+
+            var resultadoImagen = await ImagenHelper.ActualizarImagenAsync(
+                                                    evento.imagenPrincipal,
+                                                    banner,
+                                                    Rutas.EVENTOS,
+                                                    nombreArchivo,
+                                                    TipoImagen.BannerEvento);
+            if (!resultadoImagen.Exito)
+                {
+                    return ResultadoOperacion.Fail(
+                        resultadoImagen.Mensaje ?? MensajesSistema.ErrorAlGuardar);
+                }
+
+            evento.imagenPrincipal = resultadoImagen.Datos;                                        
+
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion.Ok(MensajesSistema.EXITO);
+        }
+        public async Task<ResultadoOperacion<DatosGeneralesActualizadosDTO>> ActualizarDatosGeneralesEvento(DatosGeneralesEventoVM vm)
+        {
+            var valid = await ValidarActualizacion(vm.idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            if (vm.fechaEvento.Date < DateTime.Today)
+                {
+                    return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Fail(
+                        "La fecha del evento no puede ser anterior a la fecha actual.");
+                }
+            if(vm.precioEntrada < 0)
+                {
+                    return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Fail(
+                        "El precio de entrada no puede ser negativo.");
+                }
+            if(vm.idTipoEvento!=evento.idTipoEvento)
+                {
+                    var tipoEvento = await _tipoEventoService.ObtenerTipoEventoPorId(vm.idTipoEvento);
+                    if (!tipoEvento.Exito || tipoEvento.Datos == null)
+                    {
+                        return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Fail(
+                            "El tipo de evento seleccionado no es válido.");
+                    }
+                }
+            if(vm.titulo != evento.titulo)
+                {
+                    var slug = await GenerarSlugUnicoAsync(vm.titulo);
+                    evento.slug = slug;
+                }
+            evento.titulo = vm.titulo;
+            evento.idTipoEvento = vm.idTipoEvento;
+            evento.fechaEvento = vm.fechaEvento;
+            evento.horaEvento = vm.horaEvento;
+            evento.precioEntrada = vm.precioEntrada;
+
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Ok(new DatosGeneralesActualizadosDTO
+            {
+                Titulo = evento.titulo,
+                Slug = evento.slug,
+                FechaEvento = evento.fechaEvento,
+                HoraEvento = evento.horaEvento,
+                PrecioEntrada = evento.precioEntrada,
+                IdTipoEvento = evento.idTipoEvento,
+                TipoEvento = evento.TipoEvento?.nombre ?? string.Empty
+            });
+        }
+        public async Task<ResultadoOperacion<DescripcionActualizadaDTO>> ActualizarDescripcionEvento(DescripcionEventoVM vm)
+        {
+            var valid = await ValidarActualizacion(vm.idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion<DescripcionActualizadaDTO>.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            evento.descripcion = vm.descripcion;
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion<DescripcionActualizadaDTO>.Ok(new DescripcionActualizadaDTO
+            {
+                Descripcion = evento.descripcion
+            });
+        }
+        public async Task<ResultadoOperacion<ReglasIngresoActualizadaDTO>> ActualizarReglasIngresoEvento(ReglasIngresoVM vm)
+        {
+            var valid = await ValidarActualizacion(vm.idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion<ReglasIngresoActualizadaDTO>.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            evento.reglasIngreso = vm.reglasIngreso;
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion<ReglasIngresoActualizadaDTO>.Ok(new ReglasIngresoActualizadaDTO
+            {
+                ReglasIngreso = evento.reglasIngreso
+            });
+        }
+        public async Task<ResultadoOperacion<AccesibilidadActualizadaDTO>> ActualizarAccesibilidadEvento(AccesibilidadVM vm)
+        {
+            var valid = await ValidarActualizacion(vm.idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion<AccesibilidadActualizadaDTO>.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            evento.accesibilidad = vm.accesibilidad;
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion<AccesibilidadActualizadaDTO>.Ok(new AccesibilidadActualizadaDTO
+            {
+                Accesibilidad = evento.accesibilidad
+            });
+        }
+        public async Task<ResultadoOperacion<InformacionEntradasActualizadaDTO>> ActualizarInformacionEntradasEvento(InformacionEntradasVM vm)
+        {
+            var valid = await ValidarActualizacion(vm.idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion<InformacionEntradasActualizadaDTO>.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            evento.lugarVenta = vm.lugarVenta;
+            evento.precioEntrada = vm.precioEntrada;
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion<InformacionEntradasActualizadaDTO>.Ok(new InformacionEntradasActualizadaDTO
+            {
+                LugarVenta = evento.lugarVenta,
+                PrecioEntrada = evento.precioEntrada
+            });
+        }
+        public async Task<ResultadoOperacion<ContactoEventoActualizdoDTO>> ActualizarContactoEvento(ContactoEventoVM vm)
+        {
+            var valid = await ValidarActualizacion(vm.idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion<ContactoEventoActualizdoDTO>.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            evento.informacionContacto = vm.informacionContacto;
+            evento.redesSociales = vm.redesSociales;
+            evento.sitioWeb = vm.sitioWeb;
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion<ContactoEventoActualizdoDTO>.Ok(new ContactoEventoActualizdoDTO
+            {
+                informacionContacto = evento.informacionContacto,
+                redesSociales = evento.redesSociales,
+                sitioWeb = evento.sitioWeb
+            });
+        }
+        private async Task<ResultadoOperacion<Evento>> ValidarActualizacion(int idEvento)
+        {
+             Evento? evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);
+            if (evento == null || evento.estadoEvento == EstadoEvento.Cancelado|| evento.estadoEvento == EstadoEvento.Vencido)
+            {
+                return ResultadoOperacion<Evento>.Fail(MensajesSistema.ObjetoNoEncontrado);
+            }
+
+            if (evento.idUsuario != _usuarioActual.IdUsuario)
+            {
+                return ResultadoOperacion<Evento>.Fail(MensajesSistema.NoAutorizado);
+            }
+            return ResultadoOperacion<Evento>.Ok(evento);
+
+        }
+
     }
 }

@@ -38,5 +38,11 @@ namespace InffoEventos.Repositories
                 .Include(e => e.Auspiciantes)
                 .FirstOrDefaultAsync(e => e.idEvento == idEvento);
         }
+        public async Task<bool> ActualizarEventoAsync(Evento evento)
+        {
+            _context.Evento.Update(evento);
+            var cambios = await _context.SaveChangesAsync();
+            return cambios > 0;
+        }
     }
 }

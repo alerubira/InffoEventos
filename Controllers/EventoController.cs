@@ -65,7 +65,7 @@ namespace InffoEventos.Controllers
         {
             if (!ModelState.IsValid)
             {
-                await CargarCombosAsync();
+                await CargarCombosAsync(vm.idTipoEvento);
                 return View(vm);
             }
 
@@ -77,7 +77,7 @@ namespace InffoEventos.Controllers
                     string.Empty,
                     resultado.Mensaje ?? "Ocurrió un error al crear el evento.");
 
-                await CargarCombosAsync();
+                await CargarCombosAsync(vm.idTipoEvento);
 
                 return View(vm);
             }
@@ -102,12 +102,303 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = resultado.Mensaje;
                 return RedirectToAction(nameof(IndexPersonal));
             }
-                ViewBag.EnlaceEvento =
-               $"{Request.Scheme}://{Request.Host}/evento/{resultado.Datos.slug}";
-
+                ViewBag.EnlaceEvento =generarEnlace(resultado.Datos.slug);
+              // $"{Request.Scheme}://{Request.Host}/evento/{resultado.Datos.slug}";
+            await CargarCombosAsync(resultado.Datos.idTipoEvento);
             return View(resultado.Datos);
-        }     
-         [HttpGet]
+        }  
+         [HttpPost]
+        public async Task<IActionResult> ActualizarBannerEvento( int idEvento,IFormFile bannerEvento)
+        {
+            if (bannerEvento == null || bannerEvento.Length == 0)
+            {
+               TempData["Error"] = "Debe seleccionar una imagen.";
+                return RedirectToAction(nameof(Preview), new { id = idEvento });
+            }
+           
+            
+            var resultado = await _eventoService.ActualizarBanner(idEvento, bannerEvento);
+            if (!resultado.Exito)            {
+                TempData["Error"] = resultado.Mensaje ?? "Error al actualizar el banner.";
+                return RedirectToAction(nameof(Preview), new { id = idEvento });
+            }
+            TempData["Success"] = "Banner actualizado correctamente.";
+
+            return RedirectToAction(nameof(Preview), new { id = idEvento });
+        } 
+        [HttpPost]
+        public async Task<IActionResult> ActualizarDatosGeneralesEvento(DatosGeneralesEventoVM vm)
+        {
+           if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+
+            var resultado = await _eventoService.ActualizarDatosGeneralesEvento(vm);
+
+            if (!resultado.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = resultado.Mensaje ?? "Error al actualizar los datos generales del evento."
+                });
+            }
+            if(resultado == null||resultado.Datos == null)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje =  "Error al actualizar los datos generales del evento."
+                });
+            }
+            var enlaceEvento = generarEnlace(resultado.Datos.Slug);
+            return Ok(new
+            {
+                exito = true,
+                mensaje = "Datos generales del evento actualizados correctamente.",
+                datos = resultado.Datos,
+                enlaceEvento
+            });
+        } 
+        [HttpPost] 
+        public async Task<IActionResult> ActualizarDescripcionEvento(DescripcionEventoVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+
+            var resultado = await _eventoService.ActualizarDescripcionEvento(vm);
+
+            if (!resultado.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = resultado.Mensaje ?? "Error al actualizar los datos generales del evento."
+                });
+            }
+            if(resultado == null||resultado.Datos == null)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje =  "Error al actualizar los datos generales del evento."
+                });
+            }
+            
+            return Ok(new
+            {
+                exito = true,
+                mensaje = "Descripcion del evento actualizada correctamente.",
+                datos = resultado.Datos
+            });
+        
+        }
+        [HttpPost]
+        public async Task<IActionResult> ActualizarReglasIngreso(ReglasIngresoVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+
+            var resultado = await _eventoService.ActualizarReglasIngresoEvento(vm);
+
+            if (!resultado.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = resultado.Mensaje ?? "Error al actualizar las reglas de ingreso del evento."
+                });
+            }
+            if(resultado == null||resultado.Datos == null)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje =  "Error al actualizar las reglas de ingreso del evento."
+                });
+            }
+            
+            return Ok(new
+            {
+                exito = true,
+                mensaje = "Reglas de ingreso del evento actualizadas correctamente.",
+                datos = resultado.Datos
+            });
+        }
+        [HttpPost]
+        public async Task<IActionResult> ActualizarAccesibilidad(AccesibilidadVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+
+            var resultado = await _eventoService.ActualizarAccesibilidadEvento(vm);
+
+            if (!resultado.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = resultado.Mensaje ?? "Error al actualizar la accesibilidad del evento."
+                });
+            }
+            if(resultado == null||resultado.Datos == null)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje =  "Error al actualizar la accesibilidad del evento."
+                });
+            }
+            
+            return Ok(new
+            {
+                exito = true,
+                mensaje = "Accesibilidad del evento actualizada correctamente.",
+                datos = resultado.Datos
+            });
+        }
+        [HttpPost]
+        public async Task<IActionResult> ActualizarInformacionEntradas (InformacionEntradasVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+
+            var resultado = await _eventoService.ActualizarInformacionEntradasEvento(vm);
+
+            if (!resultado.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = resultado.Mensaje ?? "Error al actualizar la información de las entradas del evento."
+                });
+            }
+            if(resultado == null||resultado.Datos == null)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje =  "Error al actualizar la información de las entradas del evento."
+                });
+            }
+            
+            return Ok(new
+            {
+                exito = true,
+                mensaje = "Información de las entradas del evento actualizada correctamente.",
+                datos = resultado.Datos
+            });
+        }
+        [HttpPost]
+        public async Task<IActionResult> ActualizarContactoEvento (ContactoEventoVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+
+            var resultado = await _eventoService.ActualizarContactoEvento(vm);
+
+            if (!resultado.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = resultado.Mensaje ?? "Error al actualizar la información de contacto del evento."
+                });
+            }
+            if(resultado == null||resultado.Datos == null)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje =  "Error al actualizar la información de contacto del evento."
+                });
+            }
+            
+            return Ok(new
+            {
+                exito = true,
+                mensaje = "Información de contacto del evento actualizada correctamente.",
+                datos = resultado.Datos
+            });
+        }
+        [HttpGet]
         public async Task<IActionResult> ObtenerLocalidades(
             string provincia)
         {
@@ -122,7 +413,7 @@ namespace InffoEventos.Controllers
 
             return Json(localidades);
         }
-        private async Task CargarCombosAsync()
+        private async Task CargarCombosAsync(int? idTipoEventoSeleccionado = null)
         {
             var tiposEventos = await _tipoEventoService.ObtenerTiposEvento();
 
@@ -131,7 +422,8 @@ namespace InffoEventos.Controllers
                 ViewBag.TiposEvento = new SelectList(
                     tiposEventos.Datos,
                     "idTipoEvento",
-                    "nombre");
+                    "nombre",
+                    idTipoEventoSeleccionado);
             }
 
             var provincias = await _georefService.ObtenerProvinciasAsync();
@@ -140,6 +432,10 @@ namespace InffoEventos.Controllers
                 provincias,
                 "nombre",
                 "nombre");
+        }
+        private string generarEnlace (string slug)
+        {
+            return $"{Request.Scheme}://{Request.Host}/evento/{slug}";
         }
     }
 }
