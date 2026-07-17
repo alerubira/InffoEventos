@@ -107,3 +107,6 @@ body {
 .form-banner.mostrar {
     display: block;
 }
+.texto-acomodado {
+    white-space: pre-line;
+}
