@@ -1,9 +1,30 @@
 @model InffoEventos.Models.Evento
 @using InffoEventos.Constants
 @using InffoEventos.Enums
-@section Scripts{
-    <partial name="_ValidationScriptsPartial" />
-}
+
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1100">
+
+    <div id="toastMensaje"
+         class="toast align-items-center border-0"
+         role="alert"
+         aria-live="assertive"
+         aria-atomic="true">
+
+        <div class="d-flex">
+
+            <div id="toastTexto" class="toast-body"></div>
+
+            <button type="button"
+                    class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+@await Html.PartialAsync("_Mensajes")
 @await Html.PartialAsync("EventoPreView/_HeaderPreView", Model)
 @await Html.PartialAsync("EventoPreView/_BannerEvento", Model)
 @await Html.PartialAsync("EventoPreView/_DatosGeneralesEvento", Model)
@@ -15,5 +36,28 @@
 @await Html.PartialAsync("EventoPreView/_OrganizadorEvento", Model)   
 @await Html.PartialAsync("EventoPreView/_AuspiciantesEvento", Model) 
 @await Html.PartialAsync("EventoPreView/_InfoContactoEvento", Model)
-<script src="~/js/toggleFormulario.js"></script>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/toggleFormulario.js" asp-append-version="true"></script>
+    <script src="~/js/fechFormularios.js" asp-append-version="true"></script>
+    <script src="~/js/preViewActualizar.js" asp-append-version="true"></script>
+    <script src="~/js/ActualizarContadoresTxA.js" asp-append-version="true"></script>
+}
+<script>
+    function mostrarToast(mensaje, exito = true) {
+
+    const toast = document.getElementById("toastMensaje");
+    const texto = document.getElementById("toastTexto");
+
+    texto.textContent = mensaje;
+
+    toast.classList.remove("bg-success", "bg-danger");
+
+    toast.classList.add(exito ? "bg-success" : "bg-danger");
+
+    toast.classList.add("text-white");
+
+    bootstrap.Toast.getOrCreateInstance(toast).show();
+}
+</script>
 

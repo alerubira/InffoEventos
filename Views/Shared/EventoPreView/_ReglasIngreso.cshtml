@@ -9,7 +9,9 @@
             <div class="card-body">
                 @if (!string.IsNullOrWhiteSpace(Model.reglasIngreso))
                 {
-                    @Html.Raw(Model.reglasIngreso.Replace("\n", "<br/>"))
+                     <div id="preViewReglasIngreso" class="texto-acomodado">
+                        @Model.reglasIngreso
+                    </div>  
                 }else{
                     <div class="text-muted">
                         Aquí aparecerán las reglas de entrada de su evento.
@@ -32,23 +34,37 @@
             }
     </div>    
 </div>
-<div class="position-relative">
+<div class="position-relative text-white">
 
     <form asp-controller="Evento"
-        asp-action="ActualizarReglasIngresoEvento"
+        asp-action="ActualizarReglasIngreso"
         method="post"
-        enctype="multipart/form-data"
         id="formReglasIngreso"
-        class="form-banner">
+        class="form-banner"
+        data-fetch="true"
+        data-success="actualizarReglasIngresoPreview">
 
             <input type="hidden"
                 name="idEvento"
                 value="@Model.idEvento" />
 
-            <input type="file"
-                name="BannerEvento"
-                class="form-control form-control-sm mb-2"
-                accept=".jpg,.jpeg,.png,.webp">
+             <div class="mb-3">
+                <label class="form-label" asp-for="reglasIngreso">Reglas de ingreso</label>
+
+                <textarea
+                    id="reglasIngreso"
+                    name="@nameof(Model.reglasIngreso)"
+                    class="form-control"
+                    rows="8"
+                    maxlength="1000">@Model.reglasIngreso</textarea>
+
+                <div class="d-flex justify-content-between mt-1">
+                    <span class="text-danger campo-error" data-for="reglasIngreso"></span>
+                    <small class="text-white">
+                        <span id="contadorReglasIngreso">0</span>/1000
+                    </small>
+                </div>
+            </div>
 
             <div class="d-flex gap-2 justify-content-center">
                 <button type="submit"
