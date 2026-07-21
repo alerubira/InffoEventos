@@ -44,5 +44,10 @@ namespace InffoEventos.Repositories
             var cambios = await _context.SaveChangesAsync();
             return cambios > 0;
         }
+        public async Task<int> ContarEventosPorUbicacionAsync(int idUbicacion)
+        {
+            return await _context.Evento
+                .CountAsync(e => e.idUbicacion == idUbicacion);
+        }
     }
 }

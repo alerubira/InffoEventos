@@ -34,5 +34,16 @@ namespace InffoEventos.Repositories
         {
             await _context.Ubicacion.AddAsync(ubicacion);
         }
+        public async Task<Ubicacion?> ObtenerPorIdAsync(int idUbicacion)
+        {
+            return await _context.Ubicacion
+                .FirstOrDefaultAsync(u => u.idUbicacion == idUbicacion);
+        }
+
+        public Task ActualizarAsync(Ubicacion ubicacion)
+        {
+            _context.Ubicacion.Update(ubicacion);
+            return Task.CompletedTask;
+        }
     }
 }

@@ -8,4 +8,5 @@ using InffoEventos.Models;
         Task<List<Evento>> ObtenerPorOrganizador(int idOrganizador);
         Task<Evento?> ObtenerEventoCompleto(int idEvento);
         Task<bool> ActualizarEventoAsync(Evento evento);
+        Task<int> ContarEventosPorUbicacionAsync(int idUbicacion);
     }

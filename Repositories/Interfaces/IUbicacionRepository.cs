@@ -12,5 +12,7 @@ namespace InffoEventos.Repositories.Interfaces
             string pais);
 
         Task CrearAsync(Ubicacion ubicacion);
+        Task<Ubicacion?> ObtenerPorIdAsync(int idUbicacion);
+        Task ActualizarAsync(Ubicacion ubicacion);
     }
 }

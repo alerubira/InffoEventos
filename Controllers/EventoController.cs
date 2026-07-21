@@ -104,7 +104,7 @@ namespace InffoEventos.Controllers
             }
                 ViewBag.EnlaceEvento =generarEnlace(resultado.Datos.slug);
               // $"{Request.Scheme}://{Request.Host}/evento/{resultado.Datos.slug}";
-            await CargarCombosAsync(resultado.Datos.idTipoEvento);
+            await CargarCombosAsync(resultado.Datos.idTipoEvento,resultado.Datos.Ubicacion?.provincia,resultado.Datos.Ubicacion?.ciudad);
             return View(resultado.Datos);
         }  
          [HttpPost]
@@ -398,6 +398,51 @@ namespace InffoEventos.Controllers
                 datos = resultado.Datos
             });
         }
+        [HttpPost]
+        public async Task<IActionResult> ActualizarUbicacionEvento (UbicacionVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+
+            var resultado = await _eventoService.ActualizarUbicacionEvento(vm);
+
+            if (!resultado.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = resultado.Mensaje ?? "Error al actualizar la información de ubicación del evento."
+                });
+            }
+            if(resultado == null||resultado.Datos == null)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje =  "Error al actualizar la información de ubicación del evento."
+                });
+            }
+            
+            return Ok(new
+            {
+                exito = true,
+                mensaje = "Información de ubicación del evento actualizada correctamente.",
+                datos = resultado.Datos
+            });
+        }
         [HttpGet]
         public async Task<IActionResult> ObtenerLocalidades(
             string provincia)
@@ -413,7 +458,10 @@ namespace InffoEventos.Controllers
 
             return Json(localidades);
         }
-        private async Task CargarCombosAsync(int? idTipoEventoSeleccionado = null)
+        private async Task CargarCombosAsync(
+            int? idTipoEventoSeleccionado = null,
+            string? provinciaSeleccionada = null,
+            string? ciudadSeleccionada = null)
         {
             var tiposEventos = await _tipoEventoService.ObtenerTiposEvento();
 
@@ -431,11 +479,28 @@ namespace InffoEventos.Controllers
             ViewBag.Provincias = new SelectList(
                 provincias,
                 "nombre",
-                "nombre");
+                "nombre",
+                provinciaSeleccionada);
+            if (!string.IsNullOrWhiteSpace(provinciaSeleccionada))
+            {
+                var localidades = await _georefService.ObtenerLocalidadesAsync(
+                    provinciaSeleccionada);
+
+                ViewBag.Ciudades = new SelectList(
+                    localidades,
+                    "nombre",
+                    "nombre",
+                    ciudadSeleccionada);
+            }
+            else
+            {
+                ViewBag.Ciudades = Enumerable.Empty<SelectListItem>();
+            }    
         }
         private string generarEnlace (string slug)
         {
             return $"{Request.Scheme}://{Request.Host}/evento/{slug}";
         }
+        
     }
 }

@@ -315,6 +315,128 @@ namespace InffoEventos.Services
                 sitioWeb = evento.sitioWeb
             });
         }
+       public async Task<ResultadoOperacion<UbicacionActualizdaDTO>> ActualizarUbicacionEvento(UbicacionVM vm)
+        {
+            var valid = await ValidarActualizacion(vm.idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion<UbicacionActualizdaDTO>.Fail(valid.Mensaje!);
+            }
+
+            var evento = valid.Datos!;
+
+            if (evento.idUbicacion != vm.idUbicacion)
+            {
+                return ResultadoOperacion<UbicacionActualizdaDTO>.Fail(
+                    "La ubicación del evento ha cambiado. Recargue la página e intente nuevamente.");
+            }
+
+            var ubicacionActual =
+                await _ubicacionRepository.ObtenerPorIdAsync(evento.idUbicacion);
+
+            if (ubicacionActual == null)
+            {
+                return ResultadoOperacion<UbicacionActualizdaDTO>.Fail(
+                    "No se encontró la ubicación del evento.");
+            }
+
+            // Si no cambió ningún dato, no hacemos nada.
+            if (ubicacionActual.nombreLugar == vm.nombreLugar &&
+                ubicacionActual.direccion == vm.direccion &&
+                ubicacionActual.ciudad == vm.ciudad &&
+                ubicacionActual.provincia == vm.provincia &&
+                ubicacionActual.pais == vm.pais)
+            {
+                return ResultadoOperacion<UbicacionActualizdaDTO>.Ok(
+                    new UbicacionActualizdaDTO
+                    {
+                        idUbicacion = ubicacionActual.idUbicacion,
+                        nombreLugar = ubicacionActual.nombreLugar,
+                        direccion = ubicacionActual.direccion,
+                        ciudad = ubicacionActual.ciudad,
+                        provincia = ubicacionActual.provincia,
+                        pais = ubicacionActual.pais
+                    });
+            }
+
+            await using var transaccion =
+                await _context.Database.BeginTransactionAsync();
+
+            // Buscar si ya existe una ubicación con esos datos.
+            var ubicacionExistente = await _ubicacionRepository.BuscarAsync(
+                vm.nombreLugar,
+                vm.direccion,
+                vm.ciudad,
+                vm.provincia,
+                vm.pais);
+
+            if (ubicacionExistente != null)
+            {
+                // Solo reasignar si es otra ubicación.
+                if (ubicacionExistente.idUbicacion != evento.idUbicacion)
+                {
+                    evento.idUbicacion = ubicacionExistente.idUbicacion;
+                    await _eventoRepository.ActualizarEventoAsync(evento);
+                }
+            }
+            else
+            {
+                var cantidadEventos =
+                    await _eventoRepository.ContarEventosPorUbicacionAsync(
+                        ubicacionActual.idUbicacion);
+
+                if (cantidadEventos == 1)
+                {
+                    // Solo este evento utiliza la ubicación.
+                    // Se corrige la ubicación existente.
+
+                    ubicacionActual.nombreLugar = vm.nombreLugar;
+                    ubicacionActual.direccion = vm.direccion;
+                    ubicacionActual.ciudad = vm.ciudad;
+                    ubicacionActual.provincia = vm.provincia;
+                    ubicacionActual.pais = vm.pais;
+
+                    await _ubicacionRepository.ActualizarAsync(ubicacionActual);
+                }
+                else
+                {
+                    // La ubicación está compartida.
+                    // Se crea una nueva.
+
+                    var nuevaUbicacion = new Ubicacion
+                    {
+                        nombreLugar = vm.nombreLugar,
+                        direccion = vm.direccion,
+                        ciudad = vm.ciudad,
+                        provincia = vm.provincia,
+                        pais = vm.pais
+                    };
+
+                    await _ubicacionRepository.CrearAsync(nuevaUbicacion);
+
+                    await _context.SaveChangesAsync();
+
+                    evento.idUbicacion = nuevaUbicacion.idUbicacion;
+
+                    await _eventoRepository.ActualizarEventoAsync(evento);
+                }
+            }
+
+            await _context.SaveChangesAsync();
+
+            await transaccion.CommitAsync();
+
+            return ResultadoOperacion<UbicacionActualizdaDTO>.Ok(
+                new UbicacionActualizdaDTO
+                {
+                    idUbicacion = evento.idUbicacion,
+                    nombreLugar = vm.nombreLugar,
+                    direccion = vm.direccion,
+                    ciudad = vm.ciudad,
+                    provincia = vm.provincia,
+                    pais = vm.pais
+                });
+        }
         private async Task<ResultadoOperacion<Evento>> ValidarActualizacion(int idEvento)
         {
              Evento? evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);
