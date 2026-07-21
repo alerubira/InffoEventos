@@ -11,18 +11,21 @@
 
                 <div class="card-body">
 
-                    <h5>@Model.Ubicacion.nombreLugar</h5>
+                    <h5 id="preViewNombreLugar">@Model.Ubicacion.nombreLugar</h5>
 
-                    <p class="mb-1">
+                    <p id="preViewDireccion" class="mb-1">
                         @Model.Ubicacion.direccion
                     </p>
 
-                    <p class="mb-1">
-                        @Model.Ubicacion.ciudad,
+                    <p id="preViewCiudad" class="mb-1">
+                        @Model.Ubicacion.ciudad
+                    </p>
+                    <p id="preViewProvincia" class="mb-1">
                         @Model.Ubicacion.provincia
+
                     </p>
 
-                    <p>
+                    <p id="preViewPais">
                         @Model.Ubicacion.pais
                     </p>
 
@@ -38,23 +41,112 @@
                 }
         </div>
     </div>
-<div class="position-relative">
+<div class="position-relative text-white">
 
     <form asp-controller="Evento"
         asp-action="ActualizarUbicacionEvento"
         method="post"
-        enctype="multipart/form-data"
         id="formUbicacionEvento"
-        class="form-banner">
+        class="form-banner"
+        data-fetch="true"
+        data-success="actualizarUbicacionPreview">
 
             <input type="hidden"
                 name="idEvento"
                 value="@Model.idEvento" />
+            <input id="preViewIdUbicacion" type="hidden"
+                name="idUbicacion"
+                value="@Model.idUbicacion" />
+    
 
-            <input type="file"
-                name="BannerEvento"
-                class="form-control form-control-sm mb-2"
-                accept=".jpg,.jpeg,.png,.webp">
+            <div class="mb-3">
+                <label class="form-label" asp-for="Ubicacion.nombreLugar">Nombre del lugar</label>
+
+                 <textarea
+                    id="nombreLugar"
+                    name="@nameof(Model.Ubicacion.nombreLugar)"
+                    class="form-control"
+                    rows="1"
+                    maxlength="150">@Model.Ubicacion.nombreLugar</textarea>
+
+                <div class="d-flex justify-content-between mt-1">
+                    <span class="text-danger campo-error" data-for="nombreLugar"></span>
+                    <small class="text-white">
+                        <span id="contadorNombreLugar">0</span>/150
+                    </small>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="Ubicacion.direccion">Dirección</label>
+
+                 <textarea
+                    id="direccion"
+                    name="@nameof(Model.Ubicacion.direccion)"
+                    class="form-control"
+                    rows="1"
+                    maxlength="255">@Model.Ubicacion.direccion</textarea>
+
+                <div class="d-flex justify-content-between mt-1">
+                    <span class="text-danger campo-error" data-for="direccion"></span>
+                    <small class="text-white">
+                        <span id="contadorDireccion">0</span>/255
+                    </small>
+                </div>
+            </div>
+            <div class="row">
+                             <div class="col-md-4 mb-3">
+                                <label asp-for="Ubicacion.provincia"
+                                       class="form-label">
+                                </label>
+
+                               <select id="provincia"
+                                        name="provincia"
+                                        asp-items="ViewBag.Provincias"
+                                        class="form-select">
+
+                                    <option value="">Seleccione una provincia</option>
+
+                                </select>
+
+                                <span class="text-danger campo-error"
+                                  data-for="provincia"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Ubicacion.ciudad"
+                                       class="form-label">
+                                </label>
+
+                                <select id="ciudad"
+                                        name="ciudad"
+                                         asp-items="ViewBag.Ciudades"
+                                        class="form-select">
+                                    <option value="">Seleccione una localidad</option>
+                                </select>
+
+                                <span class="text-danger campo-error"
+                                   data-for="ciudad"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Ubicacion.pais"
+                                       class="form-label">
+                                </label>
+
+                               <select name="pais"
+                                        class="form-select"
+                                        disabled>
+                                    <option selected>Argentina</option>
+                                </select>
+
+                                <input type="hidden"
+                                    name="pais"
+                                    value="Argentina" />
+
+                                <span class="text-danger campo-error"
+                                      data-for="pais"></span>
+                            </div>
+            </div>       
 
             <div class="d-flex gap-2 justify-content-center">
                 <button type="submit"

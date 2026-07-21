@@ -60,6 +60,24 @@ function actualizarContadorRedesSociales() {
 }
 
 textareaRedesSociales.addEventListener("input", actualizarContadorRedesSociales);
+// nombre lugar
+const textareaNombreLugar = document.getElementById("nombreLugar");
+const contadorNombreLugar = document.getElementById("contadorNombreLugar");
+
+function actualizarContadorNombreLugar() {
+    contadorNombreLugar.textContent = textareaNombreLugar.value.length;
+}
+
+textareaNombreLugar.addEventListener("input", actualizarContadorNombreLugar);
+// direccion
+const textareaDireccion = document.getElementById("direccion");
+const contadorDireccion = document.getElementById("contadorDireccion");
+
+function actualizarContadorDireccion() {
+    contadorDireccion.textContent = textareaDireccion.value.length;
+}
+
+textareaDireccion.addEventListener("input", actualizarContadorDireccion);
 
 // Inicializar al cargar la página
 actualizarContadorDescripcion();
@@ -69,3 +87,5 @@ actualizarContadorInformacionContacto();
 actualizarContadorLugarVenta();
 actualizarContadorSitioWeb();
 actualizarContadorRedesSociales();
+actualizarContadorNombreLugar();
+actualizarContadorDireccion();

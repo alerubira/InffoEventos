@@ -92,3 +92,18 @@ function actualizarContactoEventoPreview(resultado, formulario) {
         resultado.datos.redesSociales || "No Publicado";
     toggleFormulario(formulario.id);
 }
+function actualizarUbicacionPreview(resultado, formulario) {
+    document.getElementById("preViewNombreLugar").innerHTML =
+        resultado.datos.nombreLugar || "Aquí aparecerá la ubicación de su evento.";
+    document.getElementById("preViewDireccion").innerHTML =
+        resultado.datos.direccion || "Aquí aparecerá la dirección de su evento.";
+    document.getElementById("preViewProvincia").innerHTML =
+        resultado.datos.provincia || "Aquí aparecerá la provincia de su evento.";
+    document.getElementById("preViewCiudad").innerHTML =
+        resultado.datos.ciudad || "Aquí aparecerá la ciudad de su evento.";
+    document.getElementById("preViewPais").innerHTML =
+        resultado.datos.pais || "Aquí aparecerá el país de su evento.";
+    document.getElementById("preViewIdUbicacion").value =
+        resultado.datos.idUbicacion;        
+    toggleFormulario(formulario.id);
+}
