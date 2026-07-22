@@ -220,10 +220,8 @@ Implementado:
 
 Pendiente:
 
-* Edición.
 * Contratación por organizadores.
 * Generación de pagos.
-* Aplicación de promociones.
 * Integración con Mercado Pago.
 * Renovaciones automáticas.
 * Historial de contrataciones.
