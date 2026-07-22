@@ -33,6 +33,10 @@ public static class RepositoryExtensions
         services.AddScoped<
             ITipoPagoEventoRepository,
             TipoPagoEventoRepository>();
+            
+        services.AddScoped<
+            ITipoPagoAuspicianteRepository,
+            TipoPagoAuspicianteRepository>();    
 
         services.AddScoped<
             IEventoRepository,

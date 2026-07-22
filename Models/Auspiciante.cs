@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using InffoEventos.Models;
+namespace InffoEventos.Models
+{
 [Table("auspiciante")]
 public class Auspiciante
 {
@@ -25,4 +27,5 @@ public class Auspiciante
 
     [ForeignKey(nameof(idEvento))]
     public Evento? Evento { get; set; }
+}
 }

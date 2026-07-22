@@ -1,0 +1,69 @@
+@model IEnumerable<InffoEventos.Models.TipoPagoAuspiciante>
+
+@{
+    ViewData["Title"] = "Tipos de Pago para Auspiciantes";
+}
+
+<div class="d-flex justify-content-center">
+     <h2>Tipos de Pago para Auspiciantes</h2>
+
+    <a asp-controller="TipoPagoAuspiciante" asp-action="Create"  class="btn btn-primary">
+        Nuevo Tipo de Pago
+    </a>
+</div>
+  @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                Todavía no hay tipos de pago configurados.
+            </div>
+        }
+
+<div class="d-flex justify-content-center">
+    <table class="table mt-3 w-auto table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Id)</th>
+                <th>@Html.DisplayNameFor(model => model.CantidadAuspiciantes)</th>
+                <th>@Html.DisplayNameFor(model => model.Precio)</th>
+                 <th>@Html.DisplayNameFor(model => model.Activo)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var tipoPagoEvento in Model)
+                {
+                    <tr>
+                        <td>
+                            @tipoPagoEvento.Id
+                        </td>
+                        <td>
+                            @tipoPagoEvento.CantidadAuspiciantes
+                        </td>
+                        <td>
+                            @tipoPagoEvento.Precio
+                        </td>
+                        <td>
+                            @tipoPagoEvento.Activo
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                            
+                                <a class="btn btn-primary" asp-controller="TipoPagoAuspiciante" asp-action="Edit"
+                                asp-route-id="@tipoPagoEvento.Id" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a class="btn btn-danger" asp-controller="TipoPagoAuspiciante" asp-action="Delete" 
+                                asp-route-id="@tipoPagoEvento.Id" 
+                                title="Eliminar">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </a>
+                                
+                                
+                            </div>
+                        </td>
+                    </tr>    
+                }
+            </tbody>
+        
+    </table>
+</div>
