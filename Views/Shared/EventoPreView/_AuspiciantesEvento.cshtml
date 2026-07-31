@@ -1,5 +1,6 @@
 @using InffoEventos.Constants
 @model InffoEventos.Models.Evento
+@using InffoEventos.Enums
 @{
     var auspiciantesMostrar = Model.Auspiciantes.Any()
     ? Model.Auspiciantes
@@ -8,80 +9,93 @@
 }
     <div class="card shadow-sm mb-4">
 
-        <div class="card-header">
-            Así se verán sus auspiciantes en la página
-            <small class="d-block text-muted fw-normal">
-                Ejemplo de visualización para patrocinadores del evento.
-            </small>
-        </div>
+        <div class="position-relative d-inline-block">            
+                <div class="card-header">
+                    Así se verán sus auspiciantes en la página
+                    <small class="d-block text-muted fw-normal">
+                        Ejemplo de visualización para patrocinadores del evento.
+                    </small>
+                </div>
 
-        <div class="card-body">
+                <div class="card-body">
 
-           <div id="carouselSponsors"
-                class="carousel slide px-5"
-                data-bs-ride="carousel"
-                data-bs-interval="4000"
-                data-bs-pause="false">
+                        <div id="carouselSponsors"
+                            class="carousel slide px-5"
+                            data-bs-ride="carousel"
+                            data-bs-interval="4000"
+                            data-bs-pause="false">
 
-                <div class="carousel-inner">
+                            <div class="carousel-inner">
 
-                    @{
-                        bool primero = true;
-                    }
+                                @{
+                                    bool primero = true;
+                                }
 
-                    @foreach (var sponsor in auspiciantesMostrar)
-                    {
-                        var imagen = string.IsNullOrWhiteSpace(sponsor.imagen)
-                            ? Url.Content($"~/img_defaults/banner-default.png")
-                            : Url.Content(sponsor.imagen);
+                                @foreach (var sponsor in auspiciantesMostrar)
+                                {
+                                    var imagen = string.IsNullOrWhiteSpace(sponsor.imagen)
+                                        ? Url.Content($"~/img_defaults/banner-default.png")
+                                        : Url.Content(sponsor.imagen);
 
-                        <div class="carousel-item @(primero ? "active" : "")">
+                                    <div class="carousel-item @(primero ? "active" : "")">
 
-                            <div class="card border-0">
-                                <div class="text-center">
-                                    <img src="@imagen"
-                                        class="img-fluid mx-auto d-block"
-                                        style="max-height:25vh;object-fit:contain;"/>
-                                </div>
-                                <div class="card-body text-center">
+                                        <div class="card border-0">
+                                            <div class="text-center">
+                                                <img src="@imagen"
+                                                    class="img-fluid mx-auto d-block"
+                                                    style="max-height:25vh;object-fit:contain;"/>
+                                            </div>
+                                            <div class="card-body text-center">
 
-                                    <h5>@sponsor.nombre</h5>
+                                                <h5>@sponsor.nombre</h5>
 
-                                    <p>
-                                        @sponsor.datosComplementarios
-                                    </p>
+                                                <p>
+                                                    @sponsor.datosComplementarios
+                                                </p>
 
-                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    primero = false;
+                                }
 
                             </div>
 
+                            <button class="carousel-control-prev"
+                                    type="button"
+                                    data-bs-target="#carouselSponsors"
+                                    data-bs-slide="prev">
+
+                                <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+
+                            </button>
+
+                            <button class="carousel-control-next"
+                                    type="button"
+                                    data-bs-target="#carouselSponsors"
+                                    data-bs-slide="next">
+
+                                <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+
+                            </button>
+
                         </div>
 
-                        primero = false;
-                    }
-
                 </div>
-
-                <button class="carousel-control-prev"
-                        type="button"
-                        data-bs-target="#carouselSponsors"
-                        data-bs-slide="prev">
-
-                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
-
-                </button>
-
-                <button class="carousel-control-next"
-                        type="button"
-                        data-bs-target="#carouselSponsors"
-                        data-bs-slide="next">
-
-                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
-
-                </button>
-
-            </div>
-
-        </div>
+                @if(Model.estadoEvento!=EstadoEvento.Borrador)
+                {
+                    <a asp-controller="Auspiciante"
+                        asp-action="Index"
+                        asp-route-idEvento="@Model.idEvento"
+                        class="btn btn-primary btn-sm rounded-circle position-absolute"
+                        style="bottom:0;right:0;width:46px;height:46px;"
+                        title="Administrar auspiciantes">
+                        <i class="bi bi-megaphone"></i>
+                    </a> 
+                }
+            </div>    
 
     </div>

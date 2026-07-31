@@ -79,6 +79,7 @@ function actualizarContadorDireccion() {
 
 textareaDireccion.addEventListener("input", actualizarContadorDireccion);
 
+
 // Inicializar al cargar la página
 actualizarContadorDescripcion();
 actualizarContadorReglasIngreso();

@@ -110,3 +110,19 @@ body {
 .texto-acomodado {
     white-space: pre-line;
 }
+.carousel-control-prev,
+.carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    height: 48px;
+}
+.card-text-preview {
+    white-space: pre-line;      /* Respeta los Enter */
+    overflow: hidden;
+    display: -webkit-box;
+     cursor: pointer;
+     line-clamp: 3;  
+    -webkit-line-clamp: 3;      /* Máximo 3 líneas */
+    -webkit-box-orient: vertical;
+}
