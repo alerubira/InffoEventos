@@ -1,0 +1,202 @@
+@model PagoAuspiciante
+@using System.Globalization
+
+@{
+    var tiposPagoAuspiciante = ViewBag.TiposPagoAuspiciante as List<TipoPagoAuspiciante>;
+}
+<div class="bg-dark text-center">
+    <h5 class="text-white">
+        Estos son nuestros planes de Pago para publicar Auspiciantes en su Evento
+    </h5>
+</div>
+<div class="d-flex justify-content-center gap-2 flex-wrap">
+
+        <a asp-controller="Evento"
+           asp-action="Preview"
+           asp-route-id="@Model.idEvento"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left-circle"></i>
+            Volver al evento
+        </a>
+
+        <a asp-controller="Auspiciante"
+           asp-action="Index"
+           asp-route-idEvento="@Model.idEvento"
+           class="btn btn-outline-success btn-sm">
+             <i class="bi bi-megaphone"></i>
+            Volver a los Auspiciantes
+        </a>
+
+    </div>
+<div class="row g-4">
+
+    @foreach (var tipo in tiposPagoAuspiciante!)
+    {
+        <div class="col-12 col-md-6 col-xl-3">
+
+            <div class="card card-tipo-pago h-100 borde_1"
+                 data-id="@tipo.Id"
+                data-precio="@tipo.Precio.ToString(CultureInfo.InvariantCulture)">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        @tipo.CantidadAuspiciantes @(tipo.CantidadAuspiciantes == 1 ? "Auspiciante" : "Auspiciantes")
+                    </h5>
+                     <h4 class="card-title">
+                        @($"$_{tipo.Precio}")
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+}
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-12 col-lg-7 col-xl-6">
+
+        <form id="formPago" asp-action="Create" method="post" style="display:none;">
+
+            <input asp-for="idEvento" type="hidden" />
+            <input asp-for="idTipoPagoAuspiciante" id="idTipoPago" type="hidden" />
+            <input asp-for="idPromocion" id="idPromocion" type="hidden" />
+
+            <input asp-for="importeOriginal" id="importeOriginal" type="hidden" />
+            <input asp-for="importeDescuento" id="importeDescuento" type="hidden" value="0" />
+
+            <input asp-for="fechaPago" type="hidden" />
+            <input asp-for="estadoPago" type="hidden" />
+            <input asp-for="proveedorPago" type="hidden" />
+            <input asp-for="referenciaExterna" type="hidden" />
+            <input asp-for="facturaEntregada" type="hidden" />
+
+            <div class="card shadow-sm">
+
+                <div class="card-header text-center">
+                    <h5 class="mb-0">
+                        Resumen del Pago
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row text-center mb-4">
+
+                        <div class="col-12 col-md-4">
+                            <label class="form-label fw-bold">
+                                Importe Original
+                            </label>
+
+                            <input asp-for="importeOriginal"
+                                   id="importeOriginalVisible"
+                                   class="form-control text-center"
+                                   readonly />
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="form-label fw-bold">
+                                Descuento
+                            </label>
+
+                            <input id="importeDescuentoVisible"
+                                   class="form-control text-center"
+                                   value="$ 0,00"
+                                   readonly />
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label asp-for="importeFinal" class="form-label fw-bold"></label>
+
+                            <input asp-for="importeFinal"
+                                   id="importeFinal"
+                                   class="form-control text-center fw-bold"
+                                   readonly />
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                                <label class="form-label">
+                                    Código de promoción
+                                    <span class="text-muted">(Opcional)</span>
+                                </label>
+
+                                <div class="input-group">
+                                    <input asp-for="CodigoPromocion"
+                                        class="form-control"
+                                        placeholder="Ingrese su código de promoción y aplique" />
+
+                                    <button type="button"
+                                            id="btnAplicarPromocion"
+                                            class="btn btn-outline-primary">
+                                        <i class="bi bi-ticket-perforated"></i>
+                                        Aplicar
+                                    </button>
+
+                                </div>
+
+                        <small id="mensajePromocion" class="form-text"></small>
+
+                    </div>
+                    <div class="mb-4">
+
+                        <div class="form-check border rounded p-3">
+
+                            <input asp-for="factura"
+                                class="form-check-input border rounded p-3" />
+
+                            <label asp-for="factura"
+                                class="form-check-label">
+                                Deseo recibir factura por este pago.
+                            </label>
+
+                        </div>
+
+                        <small class="text-muted">
+                            Si selecciona esta opción, una vez acreditado el pago nos comunicaremos para gestionar la emisión de la factura.
+                        </small>
+
+                    </div>
+
+                    <input asp-for="facturaEntregada" type="hidden" value="false" />
+                    <div class="d-flex justify-content-end gap-2">
+
+                        <a asp-controller="Auspiciante"
+                           asp-action="Index"
+                           asp-route-id="@Model.idEvento"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i>
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-credit-card"></i>
+                            Continuar con el pago
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/PagoEvento/create.js" asp-append-version="true"></script>
+}
