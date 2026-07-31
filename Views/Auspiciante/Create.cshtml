@@ -1,0 +1,208 @@
+@model AuspicianteVM
+@{
+    var esEdicion = ViewBag.EsEdicion == true;
+}
+@{
+    ViewData["Title"] = esEdicion ? "Editar Auspiciante" : "Crear Auspiciante";
+}
+
+
+<div class="text-center mb-4">
+    <h2 class="mb-3">
+        <i class="bi bi-megaphone-fill"></i>
+        @(esEdicion ? "Editar Auspiciante" : "Crear Auspiciante")
+    </h2>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+        <a asp-controller="Evento"
+           asp-action="Preview"
+           asp-route-id="@Model.IdEvento"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left-circle"></i>
+            Volver al evento
+        </a>
+
+        <a asp-controller="Auspiciante"
+           asp-action="Index"
+           asp-route-idEvento="@Model.IdEvento"
+           class="btn btn-outline-success btn-sm">
+            <i class="bi bi-megaphone-fill"></i> 
+            Volver a Auspiciantes
+        </a>
+
+    </div>
+</div>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <div asp-validation-summary="ModelOnly"></div>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+    </div>
+}
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class=" card shadow-sm border-0 rounded-4 col-lg-8">
+              <form asp-controller="Auspiciante"
+                    asp-action="@(esEdicion ? "Edit" : "Create")"
+                    method="post"
+                    enctype="multipart/form-data"
+                    id="formCreateAuspiciante">
+                            @if (esEdicion)
+                            {
+                                <input type="hidden" asp-for="IdAuspiciante" />
+                            }
+                        <input type="hidden"
+                            name="IdEvento"
+                            value="@Model.IdEvento" />
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="Nombre">Nombre del Auspiciante</label>
+
+                            <textarea
+                                id="nombreAuspiciante"
+                                name="@nameof(Model.Nombre)"
+                                class="form-control"
+                                rows="2"
+                                maxlength="150">@Model.Nombre</textarea>
+
+                            <div class="d-flex justify-content-between mt-1">
+                                <span class="text-danger campo-error" data-for="Nombre"></span>
+                                <small class="text-black">
+                                    <span id="contadorNombreAuspiciante">0</span>/150
+                                </small>
+                            </div>
+                        </div> 
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="DatosComplementarios">Datos Complementarios</label>
+
+                            <textarea
+                                id="datosComplementarios"
+                                name="@nameof(Model.DatosComplementarios)"
+                                class="form-control"
+                                rows="3"
+                                maxlength="150">@Model.DatosComplementarios</textarea>
+
+                            <div class="d-flex justify-content-between mt-1">
+                                <span class="text-danger campo-error" data-for="Nombre"></span>
+                                <small class="text-black">
+                                    <span id="contadorDatosComplementarios">0</span>/150
+                                </small>
+                            </div>
+                        </div>   
+                        
+                        <div class="mb-3">
+                            <label class="form-label" >Imagen del Auspiciante</label>    
+
+                            <input asp-for="BannerAuspiciante"
+                                type="file"
+                                class="form-control form-control-sm mb-2"
+                                accept=".jpg,.jpeg,.png,.webp">
+                        </div>
+                        
+
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                @(esEdicion ? "Actualizar" : "Crear")    
+                            </button>
+                             @if (esEdicion)
+                                {
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalEliminarAuspiciante">
+                                        <i class="bi bi-trash"></i>
+                                        Eliminar
+                                    </button>
+                                }
+                             <a asp-controller="Auspiciante"
+                                asp-action="Index"
+                                asp-route-idEvento="@Model.IdEvento"
+                                class="btn btn-secondary btn-sm">
+                                    Cancelar
+                            </a>
+                        </div>
+
+                </form>
+
+        </div> 
+    </div>
+</div>   
+@if (esEdicion)
+{
+    <div class="modal fade"
+         id="modalEliminarAuspiciante"
+         tabindex="-1"
+         aria-labelledby="modalEliminarAuspicianteLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"
+                        id="modalEliminarAuspicianteLabel">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        Eliminar Auspiciante
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="mb-2">
+                        ¿Está seguro de eliminar el auspiciante
+                        <strong>@Model.Nombre</strong>?
+                    </p>
+
+                    <p class="text-danger fw-semibold mb-0">
+                        Esta acción no se puede deshacer.
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <form asp-action="Delete"
+                          asp-controller="Auspiciante"
+                          method="post">
+
+                        <input type="hidden"
+                               name="idAuspiciante"
+                               value="@Model.IdAuspiciante" />
+
+                        <input type="hidden"
+                               name="idEvento"
+                               value="@Model.IdEvento" />
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            <i class="bi bi-trash"></i>
+                            Eliminar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/CreateAuspiciante/ActualizarContadoresTxA.js" asp-append-version="true"></script>
+} 

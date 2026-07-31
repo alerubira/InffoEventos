@@ -1,0 +1,157 @@
+@using InffoEventos.ViewModels
+@model AuspicianteIndexVM
+
+@{
+    ViewData["Title"] = "Auspiciantes";
+}
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["Exito"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["Error"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+<div class="text-center mb-4">
+    <h2 class="mb-3">
+        <i class="bi bi-megaphone-fill"></i> Auspiciantes
+    </h2>
+
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+        <a asp-controller="Evento"
+           asp-action="Preview"
+           asp-route-id="@Model.IdEvento"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left-circle"></i>
+            Volver al evento
+        </a>
+
+        <a asp-controller="PagoAuspiciante"
+           asp-action="Create"
+           asp-route-idEvento="@Model.IdEvento"
+           class="btn btn-outline-success btn-sm">
+            <i class="bi bi-credit-card"></i>
+            Nuevo pago
+        </a>
+        @if (Model.PuedeAgregarAuspiciante)
+            {
+                <a asp-action="Create"
+                    asp-route-idEvento="@Model.IdEvento"
+                    class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-megaphone-fill"></i>
+                    Agregar auspiciante
+                </a>
+            }
+
+    </div>
+</div>
+@if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <div asp-validation-summary="All" class="text-danger"></div>
+        </div>
+    }
+ @if (!Model.PuedeAgregarAuspiciante)
+    {
+        <div class="alert alert-warning">
+            Alcanzaste el límite de auspiciantes para este evento.
+        </div>
+    }
+  <div class="alert alert-info">
+    <p>Tiene @Model.CantidadAuspiciantes Auspiciantes Cargados </p>
+     <p>Puede Cargar hasta @Model.CapacidadAuspiciantes Auspiciantes </p>
+  </div>
+  @if (!Model.Auspiciantes.Any())
+        {
+            <div class="alert alert-info">
+                Todavía no hay auspiciantes configurados.
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-lg-4 g-4">
+
+                @foreach (var auspiciante in Model.Auspiciantes)
+                {
+                    <div class="col">
+
+                        <div class="card h-100 shadow-sm position-relative">
+                            
+                            <div class="d-flex justify-content-center align-items-center"
+                                style="height:120px;">
+
+                                @if (!string.IsNullOrEmpty(auspiciante.imagen))
+                                {
+                                    <img src="@auspiciante.imagen"
+                                        class="img-fluid p-3"
+                                        style="max-height:100%; max-width:100%; object-fit:contain;"
+                                        alt="@auspiciante.nombre" />
+                                }
+
+                            </div>
+
+                            <div class="card-body text-center">
+
+                                <h5 class="card-title mb-2">
+                                    @auspiciante.nombre
+                                </h5>
+
+                                @if (!string.IsNullOrWhiteSpace(auspiciante.datosComplementarios))
+                                {
+                                   <p class="card-text text-muted small card-text-preview"
+                                    onclick="mostrarDetalle(this)"
+                                    style="cursor:pointer"
+                                    data-nombre="@auspiciante.nombre"
+                                    data-imagen="@auspiciante.imagen"
+                                    data-datos="@auspiciante.datosComplementarios">
+
+                                        @auspiciante.datosComplementarios
+
+                                    </p>
+                                }
+                                <div class="d-flex justify-content-end mt-3">
+                                    <a asp-controller="Auspiciante"
+                                    asp-action="Edit"
+                                    asp-route-idAuspiciante="@auspiciante.idAuspiciante"
+                                    class="btn btn-outline-primary btn-sm"
+                                    title="Editar auspiciante">
+                                        <i class="bi bi-pencil"></i>
+                                        Editar
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+@await Html.PartialAsync("Auspiciante/_mostrarDetalle", Model)     
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/Auspiciante/mostrarDetalle.js" asp-append-version="true"></script>
+   >
+} 
+
