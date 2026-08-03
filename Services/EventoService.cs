@@ -437,6 +437,38 @@ namespace InffoEventos.Services
                     pais = vm.pais
                 });
         }
+        public async Task<ResultadoOperacion> PublicarEvento(int idEvento)
+        {
+            var valid = await ValidarActualizacion(idEvento);
+            if (!valid.Exito)
+            {
+                return ResultadoOperacion.Fail(valid.Mensaje!);
+            }
+            var evento = valid.Datos!;
+            if (evento.estadoEvento == EstadoEvento.Publicado)
+            {
+                return ResultadoOperacion.Fail("El evento ya está publicado.");
+            }
+            if(evento.estadoEvento == EstadoEvento.Cancelado)
+            {
+                return ResultadoOperacion.Fail("No se puede publicar un evento cancelado.");
+            }
+            if(evento.estadoEvento == EstadoEvento.Vencido)
+            {
+                return ResultadoOperacion.Fail("No se puede publicar un evento vencido.");
+            }
+            if(evento.fechaEvento.Date < DateTime.Today)
+            {
+                return ResultadoOperacion.Fail("No se puede publicar un evento cuya fecha ya ha pasado.");
+            }
+            if(evento.fechaFinPublicacion.HasValue && evento.fechaFinPublicacion.Value.Date < DateTime.Today)
+            {
+                return ResultadoOperacion.Fail("No se puede publicar un evento cuya fecha de fin de publicación ya ha pasado.");
+            }
+            evento.estadoEvento = EstadoEvento.Publicado;
+            await _eventoRepository.ActualizarEventoAsync(evento);
+            return ResultadoOperacion.Ok(MensajesSistema.EXITO);
+        }
         private async Task<ResultadoOperacion<Evento>> ValidarActualizacion(int idEvento)
         {
              Evento? evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);

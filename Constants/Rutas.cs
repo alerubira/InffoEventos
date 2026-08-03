@@ -20,4 +20,6 @@ public static class Rutas
   public const string IMG_BANNER_EVENTO_DEFAULT_RELATIVA = "/img/defaults/banner_evento-default";
   public const string IMG_BANNER_AUSPICIANTE_DEFAULT_RELATIVA = "/img/defaults/banner_auspiciante-default";
   */
+public const string RUTA_EVENTOS="Eventos";
+
 }

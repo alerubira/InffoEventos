@@ -458,6 +458,20 @@ namespace InffoEventos.Controllers
 
             return Json(localidades);
         }
+        [HttpGet]
+        public async Task<IActionResult> Publicar(int idEvento)
+        {
+            var resultado = await _eventoService.PublicarEvento(idEvento);
+
+            if (!resultado.Exito)
+            {
+                TempData["Error"] = resultado.Mensaje ?? "Ocurrió un error al publicar el evento.";
+                return RedirectToAction(nameof(Preview), new { id = idEvento });
+            }
+
+            TempData["Success"] = resultado.Mensaje ?? "Evento publicado correctamente.";
+            return RedirectToAction(nameof(Preview), new { id = idEvento });
+        }
         private async Task CargarCombosAsync(
             int? idTipoEventoSeleccionado = null,
             string? provinciaSeleccionada = null,
@@ -499,7 +513,7 @@ namespace InffoEventos.Controllers
         }
         private string generarEnlace (string slug)
         {
-            return $"{Request.Scheme}://{Request.Host}/evento/{slug}";
+            return $"{Request.Scheme}://{Request.Host}/{Rutas.RUTA_EVENTOS}/{slug}";
         }
         
     }

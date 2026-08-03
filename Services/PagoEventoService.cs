@@ -76,8 +76,7 @@ namespace InffoEventos.Services
             if (evento.estadoEvento == EstadoEvento.Cancelado)
                 return ResultadoOperacion<Evento>.Fail(MensajesSistema.InconvenientePago);
 
-            if (evento.estadoEvento == EstadoEvento.PendientePublicacion)
-                return ResultadoOperacion<Evento>.Fail(MensajesSistema.InconvenientePago);
+            
 
             return ResultadoOperacion<Evento>.Ok(evento);
         }
@@ -154,11 +153,14 @@ namespace InffoEventos.Services
                 evento.estadoEvento =
                 EstadoEvento.PendientePublicacion;    
             }
-            else if (evento.estadoEvento == EstadoEvento.Publicado)
+            else if (evento.estadoEvento == EstadoEvento.Publicado|| evento.estadoEvento== EstadoEvento.PendientePublicacion)
             {
-                evento.fechaFinPublicacion =
-                    (evento.fechaFinPublicacion ?? ahora)
-                        .AddMonths(tipoPago.CantidadMeses);
+                evento.fechaFinPublicacion = (
+                    evento.fechaFinPublicacion.HasValue &&
+                    evento.fechaFinPublicacion.Value > ahora
+                        ? evento.fechaFinPublicacion.Value
+                        : ahora
+                ).AddMonths(tipoPago.CantidadMeses);
             }
 
             

@@ -55,13 +55,15 @@
                         }
                   @if(Model.estadoEvento==EstadoEvento.PendientePublicacion)
                         {
-                                
-                            <button class="btn btn-success">
-                                <i class="bi bi-rocket-takeoff me-1"></i>
-                                Publicar Evento
-                            </button>
+                                <a asp-controller="Evento"
+                                        asp-action="Publicar"
+                                        asp-route-idEvento="@Model.idEvento"
+                                        class="btn btn-success">
+                                        <i class="bi bi-rocket-takeoff me-1"></i>
+                                            Publicar Evento
+                                </a>
                         }
-                    @if(Model.estadoEvento==EstadoEvento.Publicado)
+                    @if(Model.estadoEvento==EstadoEvento.Publicado||Model.estadoEvento==EstadoEvento.PendientePublicacion)
                          {
                                     <a asp-controller="PagoEvento"
                                         asp-action="Create"

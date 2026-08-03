@@ -20,6 +20,7 @@ namespace InffoEventos.Services.Interfaces
         Task<ResultadoOperacion<AccesibilidadActualizadaDTO>> ActualizarAccesibilidadEvento(AccesibilidadVM vm);
         Task<ResultadoOperacion<InformacionEntradasActualizadaDTO>> ActualizarInformacionEntradasEvento(InformacionEntradasVM vm);
         Task<ResultadoOperacion<ContactoEventoActualizdoDTO>> ActualizarContactoEvento(ContactoEventoVM vm);
-        Task<ResultadoOperacion<UbicacionActualizdaDTO>> ActualizarUbicacionEvento(UbicacionVM vm);    
+        Task<ResultadoOperacion<UbicacionActualizdaDTO>> ActualizarUbicacionEvento(UbicacionVM vm);
+        Task<ResultadoOperacion> PublicarEvento(int idEvento);    
         }
 }
