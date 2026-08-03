@@ -9,4 +9,7 @@ using InffoEventos.Models;
         Task<Evento?> ObtenerEventoCompleto(int idEvento);
         Task<bool> ActualizarEventoAsync(Evento evento);
         Task<int> ContarEventosPorUbicacionAsync(int idUbicacion);
+        Task<List<Evento>> ObtenerEventosPublicadosAsync();
+
+        Task<Evento?> ObtenerPorSlugAsync(string slug);
     }

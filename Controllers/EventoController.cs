@@ -472,6 +472,9 @@ namespace InffoEventos.Controllers
             TempData["Success"] = resultado.Mensaje ?? "Evento publicado correctamente.";
             return RedirectToAction(nameof(Preview), new { id = idEvento });
         }
+        [AllowAnonymous]
+        [HttpGet]
+       
         private async Task CargarCombosAsync(
             int? idTipoEventoSeleccionado = null,
             string? provinciaSeleccionada = null,

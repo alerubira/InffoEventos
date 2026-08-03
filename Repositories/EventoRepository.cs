@@ -2,6 +2,7 @@ using InffoEventos.Data;
 using InffoEventos.Models;
 using InffoEventos.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using InffoEventos.Enums;
 
 namespace InffoEventos.Repositories
 {
@@ -48,6 +49,36 @@ namespace InffoEventos.Repositories
         {
             return await _context.Evento
                 .CountAsync(e => e.idUbicacion == idUbicacion);
+        }
+       public async Task<List<Evento>> ObtenerEventosPublicadosAsync()
+        {
+            return await EventosPublicados()
+                .Include(e => e.TipoEvento)
+                .Include(e => e.Ubicacion)
+                .OrderBy(e => e.fechaEvento)
+                .ToListAsync();
+        }
+
+        public async Task<Evento?> ObtenerPorSlugAsync(string slug)
+        {
+            return await EventosPublicados()
+                .Include(e => e.TipoEvento)
+                .Include(e => e.Ubicacion)
+                .Include(e => e.Auspiciantes)
+                .FirstOrDefaultAsync(e => e.slug == slug);
+        }
+        private IQueryable<Evento> EventosPublicados()
+        {
+            var ahora = DateTime.Now;
+
+            return _context.Evento
+                .AsNoTracking()
+                .Where(e =>
+                    e.estadoEvento == EstadoEvento.Publicado &&
+                    e.fechaInicioPublicacion.HasValue &&
+                    e.fechaFinPublicacion.HasValue &&
+                    e.fechaInicioPublicacion.Value <= ahora &&
+                    e.fechaFinPublicacion.Value >= ahora);
         }
     }
 }

@@ -50,6 +50,9 @@ public static class ServiceExtensions
         services.AddScoped<
             IEventoService,
             EventoService>();
+        services.AddScoped<
+            IHomeService,
+            HomeService>();    
          services.AddScoped<
             IAuspicianteService,
             AuspicianteService>();    

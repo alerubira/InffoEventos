@@ -76,12 +76,12 @@ body {
 .navbar-blur .navbar-nav {
     gap: .4rem;
 }
-.card-tipo-pago{
+.card-tipo-pago, .card-evento{
     cursor:pointer;
     transition:all .25s ease;
 }
 
-.card-tipo-pago:hover{
+.card-tipo-pago, .card-evento:hover{
     transform:scale(1.05);
     box-shadow:0 .5rem 1rem rgba(0,0,0,.15);
 }
