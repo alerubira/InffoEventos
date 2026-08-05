@@ -75,15 +75,39 @@
                         }           
 
                 <div class="border rounded p-3 bg-light">
-                    <i class="bi bi-link-45deg"></i>
-                    El enlace público será:
-                    <strong id="preViewEnlaceEvento" class="d-block text-break">
-                        @ViewBag.EnlaceEvento
-                    </strong>
 
-                    <small>
-                        Este enlace estará disponible una vez que publiques el evento.
-                    </small>
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-link-45deg me-2"></i>
+                    <strong>Enlace público</strong>
+                </div>
+
+                <div class="input-group">
+
+                    <input id="preViewEnlaceEvento"
+                        type="text"
+                        class="form-control"
+                        value="@ViewBag.EnlaceEvento"
+                        readonly />
+
+                    @if (Model.estadoEvento == EstadoEvento.Publicado)
+                    {
+                        <button type="button"
+                                class="btn btn-outline-primary"
+                                onclick="copiarEnlaceEvento()">
+                            <i class="bi bi-clipboard"></i>
+                            Copiar
+                        </button>
+                    }
+
+                </div>
+
+                    @if (Model.estadoEvento != EstadoEvento.Publicado)
+                    {
+                        <small class="text-muted d-block mt-2">
+                            Este enlace estará disponible una vez que publiques el evento.
+                        </small>
+                    }
+
                 </div>
 
             </div>
@@ -91,3 +115,26 @@
         </div>
     </div>
 </div>
+<script>
+async function copiarEnlaceEvento() {
+
+    const enlace = document.getElementById("preViewEnlaceEvento").value;
+
+    try {
+        await navigator.clipboard.writeText(enlace);
+        mostrarToast("Enlace copiado al portapapeles.");
+    }
+    catch {
+
+        const input = document.getElementById("preViewEnlaceEvento");
+
+        input.select();
+        input.setSelectionRange(0, 99999);
+
+        document.execCommand("copy");
+
+        mostrarToast("Enlace copiado al portapapeles.");
+    }
+}
+
+</script>
