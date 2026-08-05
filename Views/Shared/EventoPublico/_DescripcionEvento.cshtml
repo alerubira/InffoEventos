@@ -1,0 +1,38 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <i class="bi bi-card-text me-2"></i>
+            Sobre el evento
+        </div>
+
+        <div class="card-body">
+
+            <div class="texto-acomodado">
+                @Model.Descripcion
+            </div>
+
+        </div>
+
+    </div>
+}
+else
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <i class="bi bi-card-text me-2"></i>
+            Sobre el evento
+        </div>
+
+        <div class="card-body text-muted">
+
+            El organizador aún no agregó una descripción para este evento.
+
+        </div>
+
+    </div>
+}

@@ -1,0 +1,175 @@
+@using InffoEventos.Constants
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@{
+        var grupos = Model.Auspiciantes
+            .Select((auspiciante, indice) => new { auspiciante, indice })
+            .GroupBy(x => x.indice / 4)
+            .Select(g => g.Select(x => x.auspiciante).ToList())
+            .ToList();
+    }
+@if (Model.Auspiciantes.Any())
+{
+    
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="bi bi-megaphone"></i>
+                Auspiciantes
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div id="carouselSponsors"
+                 class="carousel slide px-5"
+                 data-bs-ride="carousel"
+                 data-bs-interval="5000">
+
+                <div class="carousel-inner">
+
+                    @for (int i = 0; i < grupos.Count; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+
+                            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+                                @foreach (var sponsor in grupos[i])
+                                {
+                                    var imagen = string.IsNullOrWhiteSpace(sponsor.Imagen)
+                                        ? Url.Content($"/{Rutas.IMG_BANNER_AUSPICIANTE_DEFAULT}")
+                                        : Url.Content(sponsor.Imagen);
+
+                                    <div class="col">
+
+                                        <div class="card h-100 shadow-sm">
+
+                                            <div class="d-flex justify-content-center align-items-center" style="height:120px;">
+                                                 
+
+                                                <img src="@imagen"
+                                                     class="img-fluid p-3"
+                                                     style="max-height:100%; max-width:100%; object-fit:contain;"
+                                                     alt="@sponsor.Nombre" />
+
+                                            </div>
+
+                                            <div class="card-body text-center">
+
+                                                <h5 class="card-title mb-2">
+                                                    @sponsor.Nombre
+                                                </h5>
+
+                                                @if (!string.IsNullOrWhiteSpace(sponsor.DatosComplementarios))
+                                                {
+                                                    <p class="card-text text-muted small card-text-preview"
+                                                        style="cursor:pointer"
+                                                        onclick="mostrarDetalleAuspiciante(this)"
+                                                        data-nombre="@sponsor.Nombre"
+                                                        data-imagen="@imagen"
+                                                        data-datos="@sponsor.DatosComplementarios">
+
+                                                            @sponsor.DatosComplementarios
+
+                                                    </p>
+                                                }
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+                @if (grupos.Count > 1)
+                {
+                    <button class="carousel-control-prev"
+                            type="button"
+                            data-bs-target="#carouselSponsors"
+                            data-bs-slide="prev">
+
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+
+                    </button>
+
+                    <button class="carousel-control-next"
+                            type="button"
+                            data-bs-target="#carouselSponsors"
+                            data-bs-slide="next">
+
+                        <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+
+                    </button>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+}
+<div class="modal fade"
+     id="modalAuspiciante"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 id="modalNombreAuspiciante"
+                    class="modal-title">
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <img id="modalImagenAuspiciante"
+                     class="img-fluid mb-3"
+                     style="max-height:180px;object-fit:contain;" />
+
+                <div id="modalDatosAuspiciante"
+                     class="texto-acomodado text-start">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>    
+<script>
+    function mostrarDetalleAuspiciante(elemento) {
+
+    document.getElementById("modalNombreAuspiciante").textContent =
+        elemento.dataset.nombre;
+
+    document.getElementById("modalImagenAuspiciante").src =
+        elemento.dataset.imagen;
+
+    document.getElementById("modalDatosAuspiciante").textContent =
+        elemento.dataset.datos;
+
+    bootstrap.Modal
+        .getOrCreateInstance(document.getElementById("modalAuspiciante"))
+        .show();
+}
+</script>

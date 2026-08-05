@@ -10,6 +10,7 @@ namespace InffoEventos.Services.Interfaces
             EventoCrearVM vm);
         Task<ResultadoOperacion<List<Evento>>> ObtenerEventosPorOrganizador();
         Task<ResultadoOperacion<Evento>> ObtenerEventoCompleto(int idEvento);
+        Task<ResultadoOperacion<EventoPublicoVM>> ObtenerEventoPublico(string slug);
         Task<ResultadoOperacion> ActualizarBanner(
             int idUsuario,
             IFormFile banner

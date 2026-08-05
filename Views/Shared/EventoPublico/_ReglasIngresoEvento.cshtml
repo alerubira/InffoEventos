@@ -1,0 +1,21 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@if (!string.IsNullOrWhiteSpace(Model.ReglasIngreso))
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <i class="bi bi-person-check me-2"></i>
+            Reglas de ingreso
+        </div>
+
+        <div class="card-body">
+
+            <div class="texto-acomodado">
+                @Model.ReglasIngreso
+            </div>
+
+        </div>
+
+    </div>
+}

@@ -1,0 +1,73 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar-event fs-4 text-primary"></i>
+
+                    <div>
+                        <small class="text-muted d-block">Fecha</small>
+                        <strong>
+                            @Model.FechaEvento.ToString("dd/MM/yyyy")
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clock fs-4 text-primary"></i>
+
+                    <div>
+                        <small class="text-muted d-block">Hora</small>
+                        <strong>
+                            @(Model.HoraEvento?.ToString(@"hh\:mm") ?? "A confirmar")
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-bookmark-star fs-4 text-primary"></i>
+
+                    <div>
+                        <small class="text-muted d-block">Tipo</small>
+                        <strong>@Model.TipoEvento</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-ticket-perforated fs-4 text-primary"></i>
+
+                    <div>
+                        <small class="text-muted d-block">Entrada</small>
+                        <strong>
+                            @(Model.PrecioEntrada.HasValue
+                                ? $"$ {Model.PrecioEntrada:N2}"
+                                : "Gratuita")
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

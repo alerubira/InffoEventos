@@ -1,0 +1,21 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@if (!string.IsNullOrWhiteSpace(Model.Accesibilidad))
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <i class="bi bi-universal-access me-2"></i>
+            Accesibilidad
+        </div>
+
+        <div class="card-body">
+
+            <div class="texto-acomodado">
+                @Model.Accesibilidad
+            </div>
+
+        </div>
+
+    </div>
+}

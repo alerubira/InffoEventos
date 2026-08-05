@@ -1,0 +1,54 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@if (!string.IsNullOrWhiteSpace(Model.InformacionContacto)
+    || !string.IsNullOrWhiteSpace(Model.RedesSociales)
+    || !string.IsNullOrWhiteSpace(Model.SitioWeb))
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="bi bi-envelope"></i>
+                Contacto
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!string.IsNullOrWhiteSpace(Model.InformacionContacto))
+            {
+                <div class="mb-4">
+                    <h6>Información de contacto</h6>
+                    <div class="texto-acomodado">
+                        @Model.InformacionContacto
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.RedesSociales))
+            {
+                <div class="mb-4">
+                    <h6>Redes sociales</h6>
+                    <div class="texto-acomodado">
+                        @Model.RedesSociales
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.SitioWeb))
+            {
+                <div>
+                    <h6>Sitio web</h6>
+
+                    <a href="@Model.SitioWeb"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        @Model.SitioWeb
+                    </a>
+                </div>
+            }
+
+        </div>
+
+    </div>
+}

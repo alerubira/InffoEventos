@@ -1,0 +1,16 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+@await Html.PartialAsync("EventoPublico/_HeaderEvento", Model)
+@await Html.PartialAsync("EventoPublico/_BannerEvento", Model)
+@await Html.PartialAsync("EventoPublico/_DatosGeneralesEvento", Model)
+@await Html.PartialAsync("EventoPublico/_DescripcionEvento", Model)
+@await Html.PartialAsync("EventoPublico/_UbicacionEvento", Model)
+@await Html.PartialAsync("EventoPublico/_InfoEntradasEvento", Model)
+@await Html.PartialAsync("EventoPublico/_AuspiciantesEvento", Model)
+@await Html.PartialAsync("EventoPublico/_ReglasIngresoEvento", Model)
+@await Html.PartialAsync("EventoPublico/_AccesibilidadEvento", Model)
+@await Html.PartialAsync("EventoPublico/_InfoContactoEvento", Model)

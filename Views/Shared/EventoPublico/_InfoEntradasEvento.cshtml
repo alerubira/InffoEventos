@@ -1,0 +1,45 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+        <i class="bi bi-ticket-perforated me-2"></i>
+        Información de entradas
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+
+            <strong>
+                Precio:
+            </strong>
+
+            <div class="mt-1">
+                @(Model.PrecioEntrada.HasValue
+                    ? "$ " + Model.PrecioEntrada.Value.ToString("N2")
+                    : "Entrada gratuita")
+            </div>
+
+        </div>
+
+
+        @if (!string.IsNullOrWhiteSpace(Model.LugarVenta))
+        {
+            <div>
+
+                <strong>
+                    <i class="bi bi-shop me-2"></i>
+                    Lugar de venta y promociones:
+                </strong>
+
+                <div class="mt-2 texto-acomodado">
+                    @Model.LugarVenta
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

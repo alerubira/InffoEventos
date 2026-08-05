@@ -1,0 +1,17 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+@using InffoEventos.Constants
+
+@{
+    var bannerEvento = string.IsNullOrWhiteSpace(Model.ImagenPrincipal)
+        ? Url.Content($"/{Rutas.IMG_BANNER_EVENTO_DEFAULT}")
+        : Url.Content(Model.ImagenPrincipal);
+}
+
+<div class="mb-4">
+
+    <img src="@bannerEvento"
+         asp-append-version="true"
+         class="img-fluid rounded shadow-sm w-100"
+         alt="@Model.Titulo" />
+
+</div>

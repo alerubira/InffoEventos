@@ -473,7 +473,18 @@ namespace InffoEventos.Controllers
             return RedirectToAction(nameof(Preview), new { id = idEvento });
         }
         [AllowAnonymous]
-        [HttpGet]
+        [HttpGet("/" + Rutas.RUTA_EVENTOS + "/{slug}")]
+        public async Task<IActionResult> Ver(string slug)
+        {
+            var resultado = await _eventoService.ObtenerEventoPublico(slug);
+
+            if (!resultado.Exito)
+            {
+                return NotFound();
+            }
+
+            return View(resultado.Datos);
+        }
        
         private async Task CargarCombosAsync(
             int? idTipoEventoSeleccionado = null,

@@ -113,6 +113,54 @@ namespace InffoEventos.Services
                     MensajesSistema.ErrorAlGuardar + ": " + ex.Message);
             }
         }
+        public async Task<ResultadoOperacion<EventoPublicoVM>> ObtenerEventoPublico(string slug)
+        {
+            var evento = await _eventoRepository.ObtenerPorSlugAsync(slug);
+            if (evento == null)
+            {
+                return ResultadoOperacion<EventoPublicoVM>.Fail(
+                    MensajesSistema.ObjetoNoEncontrado);
+            }
+           var vm = new EventoPublicoVM
+            {
+                Titulo = evento.titulo,
+                Slug = evento.slug,
+                FechaEvento = evento.fechaEvento,
+                HoraEvento = evento.horaEvento,
+                PrecioEntrada = evento.precioEntrada,
+                TipoEvento = evento.TipoEvento?.nombre ?? string.Empty,
+                ImagenPrincipal = evento.imagenPrincipal,
+                Descripcion = evento.descripcion,
+                ReglasIngreso = evento.reglasIngreso,
+                Accesibilidad = evento.accesibilidad,
+                LugarVenta = evento.lugarVenta,
+                InformacionContacto = evento.informacionContacto,
+                RedesSociales = evento.redesSociales,
+                SitioWeb = evento.sitioWeb,
+
+                Ubicacion = new UbicacionPublicaVM
+                {
+                    NombreLugar = evento.Ubicacion?.nombreLugar ?? string.Empty,
+                    Direccion = evento.Ubicacion?.direccion ?? string.Empty,
+                    Ciudad = evento.Ubicacion?.ciudad ?? string.Empty,
+                    Provincia = evento.Ubicacion?.provincia ?? string.Empty,
+                    Pais = evento.Ubicacion?.pais ?? string.Empty,
+                    Latitud = evento.Ubicacion?.latitud,
+                    Longitud = evento.Ubicacion?.longitud
+                },
+
+                Auspiciantes = evento.Auspiciantes
+                    .Select(a => new AuspiciantePublicoVM
+                    {
+                        Nombre = a.nombre,
+                        DatosComplementarios = a.datosComplementarios,
+                        Imagen = a.imagen
+                    })
+                    .ToList()
+            };
+            
+            return ResultadoOperacion<EventoPublicoVM>.Ok(vm);
+        }
         private async Task<string> GenerarSlugUnicoAsync(string titulo)
         {
             var slugBase = SlugHelper.GenerarSlug(titulo);

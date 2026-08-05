@@ -118,11 +118,15 @@ body {
     height: 48px;
 }
 .card-text-preview {
-    white-space: pre-line;      /* Respeta los Enter */
+    white-space: pre-line;
     overflow: hidden;
     display: -webkit-box;
-     cursor: pointer;
-     line-clamp: 3;  
-    -webkit-line-clamp: 3;      /* Máximo 3 líneas */
+    cursor: pointer;
+
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
+
+    text-overflow: ellipsis;
+    min-height: 4.5em;
 }
