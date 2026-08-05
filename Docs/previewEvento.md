@@ -156,11 +156,25 @@ Permitirá cambiar el estado del evento de borrador a publicado.
 
 ---
 
-### Copiar Enlace
+## Enlace Público
 
-Actualmente deshabilitado.
+La vista previa muestra la URL pública que tendrá el evento.
 
-Será habilitado cuando exista una URL pública del evento.
+Comportamiento según el estado del evento:
+
+- **Borrador:** se informa que el enlace estará disponible al publicarlo.
+- **Pendiente de publicación:** se mantiene visible la URL, pero aún no puede compartirse.
+- **Publicado:** se habilita un botón para copiar el enlace al portapapeles.
+
+El enlace utiliza el slug único del evento.
+
+Ejemplo:
+
+```text
+https://misitio.com/Evento/Ver/festival-rock
+```
+
+La copia se realiza utilizando la API Clipboard del navegador, con un mecanismo alternativo para navegadores que no la soporten.
 
 ---
 
@@ -188,13 +202,12 @@ Implementado:
 * Ubicación.
 * Auspiciantes.
 * Imágenes predeterminadas.
+* URL pública mediante slug.
+* Copia del enlace público al portapapeles.
 
 Pendiente:
 
-* Publicación de eventos.
-* URL pública por slug.
-* Copiar enlace.
-* Compartir en redes sociales.
+* Compartir el evento en redes sociales.
 * Mapa interactivo.
 ---
 
