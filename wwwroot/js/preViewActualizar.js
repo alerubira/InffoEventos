@@ -9,9 +9,6 @@ function actualizarDatosGenerales(resultado) {
     // Título
     document.getElementById("preViewTitulo").textContent =
         resultado.datos.titulo || "No Publicado";
-    // enlace
-    document.getElementById("preViewEnlaceEvento").textContent =
-        resultado.enlaceEvento || "No Publicado";
     // Tipo de evento
     document.getElementById("preViewTipo").textContent =
         resultado.datos.tipoEvento || "No Publicado";
@@ -48,7 +45,7 @@ function actualizarDatosGenerales(resultado) {
             })
             : "No Publicado";  
     //enlace del evento
-    document.getElementById("preViewEnlaceEvento").textContent =
+    document.getElementById("preViewEnlaceEvento").value =
         resultado.enlaceEvento || "No Publicado";              
 }
 function actualizarDescripcionPreview(resultado, formulario) {

@@ -104,8 +104,7 @@ namespace InffoEventos.Services
             PagoAuspiciante model,
             TipoPagoAuspiciante tipoPago)
         {
-            if(model.importeOriginal != tipoPago.Precio)
-                    return ResultadoOperacion.Fail(MensajesSistema.InconvenientePago);
+           
             model.importeOriginal = tipoPago.Precio;
 
             if (string.IsNullOrWhiteSpace(model.CodigoPromocion))
