@@ -96,15 +96,15 @@ namespace InffoEventos.Services
             PagoEvento model,
             TipoPagoEvento tipoPago)
         {
-            if(model.importeOriginal != tipoPago.Precio)
-                    return ResultadoOperacion.Fail(MensajesSistema.InconvenientePago);
+            /*if(model.importeOriginal != tipoPago.Precio)
+                    return ResultadoOperacion.Fail(MensajesSistema.InconvenientePago);*/
             model.importeOriginal = tipoPago.Precio;
 
             if (string.IsNullOrWhiteSpace(model.CodigoPromocion))
             {
                 model.idPromocion = null;
                 model.importeDescuento = 0;
-                model.importeFinal = model.importeOriginal;
+                model.importeFinal = tipoPago.Precio;
 
                 return ResultadoOperacion.Ok();
             }

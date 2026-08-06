@@ -4,6 +4,17 @@
 @{
     var tiposPagoEvento = ViewBag.TiposPagoEvento as List<TipoPagoEvento>;
 }
+<div class="d-flex justify-content-center gap-2 flex-wrap">
+
+        <a asp-controller="Evento"
+           asp-action="Preview"
+           asp-route-id="@Model.idEvento"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left-circle"></i>
+            Volver al evento
+        </a>
+
+    </div>
 <div class="bg-dark text-center">
     <h5 class="text-white">
         Estos son nuestros planes de Pago para publicar su Evento
@@ -77,7 +88,7 @@
                                 Importe Original
                             </label>
 
-                            <input asp-for="importeOriginal"
+                            <input 
                                    id="importeOriginalVisible"
                                    class="form-control text-center"
                                    readonly />
