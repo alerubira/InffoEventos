@@ -26,12 +26,29 @@ namespace InffoEventos.Controllers
             _pagoEventoService = pagoEventoService;
             _tipoPagoEventoService = tipoPagoEventoService;
         }
-
+        [Authorize(Policy = "Administrador")]
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         { 
-           //traer los tipos de pago y armar la vista
-            return View();
+           var pagosEvento =await _pagoEventoService.ObtenerTodosPagosEvento();
+            if (!pagosEvento.Exito)
+            {
+                ModelState.AddModelError("", pagosEvento.Mensaje ?? "Error interno.");
+                return View();
+            }
+            return View(pagosEvento.Datos);
+        }
+         [Authorize(Policy = "Administrador")]
+        [HttpGet]
+        public async Task<IActionResult> Get(int idPago)
+        { 
+           var pagoEvento =await _pagoEventoService.ObtenerPagoEventoPorId(idPago);
+            if (!pagoEvento.Exito)
+            {
+                ModelState.AddModelError("", pagoEvento.Mensaje ?? "Error interno.");
+                return View();
+            }
+            return View(pagoEvento.Datos);
         }
          [HttpGet]
         public async Task<IActionResult> Create(int idEvento)
@@ -49,6 +66,7 @@ namespace InffoEventos.Controllers
             return View(cargarDatos(idEvento));
         }
         [HttpPost]
+         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PagoEvento model)
         {
             var result= await _pagoEventoService.CrearPagoEvento(model);
@@ -69,6 +87,19 @@ namespace InffoEventos.Controllers
             }
 
             return RedirectToAction("Preview", "Evento", new { id = model.idEvento });
+        }
+        [HttpPost]
+         [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int idPago)
+        {
+            var result = await _pagoEventoService.ModificarPagoEvento(idPago);
+            if (!result.Exito)
+            {
+                TempData["Error"] = result.Mensaje ?? "Ocurrió un error al modificar el pago.";
+                return RedirectToAction("Get", new { idPago = idPago });
+            }
+            TempData["Exito"] = result.Mensaje ?? "Pago actualizado correctamente.";  
+            return RedirectToAction("Get", new { idPago = result.Datos!.idPago });
         }
         private PagoEvento cargarDatos(int idEvento)
         {

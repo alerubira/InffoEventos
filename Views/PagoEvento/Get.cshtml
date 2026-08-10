@@ -1,0 +1,364 @@
+@model InffoEventos.Models.PagoEvento
+
+@{
+ViewData["Title"] = "Detalle del Pago de Evento";
+}
+
+<div class="container py-4">
+
+```
+<!-- Encabezado -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <h2 class="mb-1">
+            <i class="bi bi-receipt"></i>
+            Pago de Evento
+        </h2>
+        <p class="text-muted mb-0">
+            Detalle de la operación realizada
+        </p>
+    </div>
+
+    <a asp-controller="PagoEvento"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left-circle"></i>
+        Volver a los pagos
+    </a>
+</div>
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["Exito"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["Error"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+<!-- Errores -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <div class="fw-bold mb-2">
+            <i class="bi bi-exclamation-triangle"></i>
+            Se produjo un error
+        </div>
+
+        @foreach (var error in ViewData.ModelState.Values
+            .SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+
+<!-- Información principal -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <i class="bi bi-info-circle"></i>
+            Información del pago
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="text-muted small">
+                    Código interno
+                </div>
+                <div class="fw-semibold">
+                    @Model.idPago
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-muted small">
+                    Fecha del pago
+                </div>
+                <div class="fw-semibold">
+                    @Model.fechaPago
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-muted small">
+                    Estado del pago
+                </div>
+                <div class="fw-semibold">
+                    @Model.estadoPago
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Evento
+                </div>
+                <div class="fw-semibold">
+                    @(Model.Evento?.titulo ?? "Evento no disponible")
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Tipo de pago
+                </div>
+                <div class="fw-semibold">
+                    @(Model.TipoPagoEvento != null
+                        ? Model.TipoPagoEvento.CantidadMeses + " mes(es)"
+                        : "No disponible")
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Importes -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <i class="bi bi-cash-coin"></i>
+            Información económica
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="text-muted small">
+                    Importe original
+                </div>
+                <div class="fs-5 fw-semibold">
+                    @Model.importeOriginal
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-muted small">
+                    Descuento
+                </div>
+                <div class="fs-5 fw-semibold">
+                    @Model.importeDescuento
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-muted small">
+                    Importe final
+                </div>
+                <div class="fs-5 fw-bold">
+                    @Model.importeFinal
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Facturación -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <i class="bi bi-file-earmark-text"></i>
+            Facturación
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Requiere factura
+                </div>
+
+                @if (Model.factura)
+                {
+                    <span class="badge bg-success">
+                        Sí
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">
+                        No
+                    </span>
+                }
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Factura entregada
+                </div>
+
+                @if (Model.facturaEntregada)
+                {
+                    <span class="badge bg-success">
+                        Sí
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">
+                        No
+                    </span>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Información del proveedor -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <i class="bi bi-credit-card"></i>
+            Información de la operación
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Proveedor de pago
+                </div>
+                <div class="fw-semibold">
+                    @(Model.proveedorPago ?? "No informado")
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Referencia externa
+                </div>
+                <div class="fw-semibold">
+                    @(Model.referenciaExterna ?? "No informada")
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Promoción -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <i class="bi bi-tag"></i>
+            Promoción
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Código de promoción
+                </div>
+                <div class="fw-semibold">
+                    @(Model.Promocion?.Codigo ?? "Sin promoción")
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Descripcion Promocion
+                </div>
+                <div class="fw-semibold">
+                    @(Model.Promocion?.Descripcion ?? "Sin descripcion")
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    ID de promoción
+                </div>
+                <div class="fw-semibold">
+                    @(Model.idPromocion?.ToString() ?? "Sin promoción")
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Usuario Organizador -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <i class="bi bi-person-gear"></i>
+            Organizador
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Nombre del organizador
+                </div>
+                <div class="fw-semibold">
+                    @(Model.Evento?.Usuario?.nombre + " " + Model.Evento?.Usuario?.apellido ?? "Organizador no disponible")
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="text-muted small">
+                    Email
+                </div>
+                <div class="fw-semibold">
+                    @(Model.Evento?.Usuario?.email ?? "Email no disponible")
+                </div>
+            </div>
+
+        
+
+        </div>
+    </div>
+</div>
+@if(Model.factura && !Model.facturaEntregada)
+{
+    <div class="d-flex justify-content-center">
+
+        <form asp-action="SolicitarDatosFactura" method="post">
+            <input type="hidden" name="idPago" value="@Model.idPago" />
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-envelope-fill"></i>
+                Solicitar Datos de factura
+            </button>
+        </form>
+        <form asp-action="Edit" method="post">
+            <input type="hidden" name="idPago" value="@Model.idPago" />
+
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-file-earmark-check me-1"></i>
+                Marcar factura como entregada
+            </button>
+        </form>
+    </div>
+}
+       
+
+</div>

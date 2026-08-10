@@ -63,6 +63,39 @@ namespace InffoEventos.Services
 
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
+        public async Task<ResultadoOperacion<List<PagoEvento>>> ObtenerTodosPagosEvento()
+        {
+            var pagos = await _pagoEventoRepository.ObtenerTodosPagosEventos();
+            if (!pagos.Any()||pagos == null)
+                return ResultadoOperacion<List<PagoEvento>>.Fail(MensajesSistema.ObjetoNoEncontrado);
+
+            return ResultadoOperacion<List<PagoEvento>>.Ok(pagos);
+        }
+        public async Task<ResultadoOperacion<PagoEvento>> ObtenerPagoEventoPorId(int idPago)
+        {
+            var pago = await _pagoEventoRepository.ObtenerPagoEventoPorId(idPago);
+            if (pago == null)
+                return ResultadoOperacion<PagoEvento>.Fail(MensajesSistema.ObjetoNoEncontrado);
+
+            return ResultadoOperacion<PagoEvento>.Ok(pago);
+        }
+        public async Task<ResultadoOperacion<PagoEvento>> ModificarPagoEvento(int idPago)
+        {
+            var pago = await _pagoEventoRepository.ObtenerPagoEventoPorId(idPago);
+            if (pago == null)
+                return ResultadoOperacion<PagoEvento>.Fail(MensajesSistema.ObjetoNoEncontrado);
+            if(!pago.factura)
+                return ResultadoOperacion<PagoEvento>.Fail(MensajesSistema.InconvenientePago);
+             pago.facturaEntregada = true;
+
+            var actualizado = await _pagoEventoRepository.ActualizarPagoEvento(pago);
+
+            if (!actualizado)
+                return ResultadoOperacion<PagoEvento>.Fail(
+                    MensajesSistema.InconvenientePago);    
+
+                    return ResultadoOperacion<PagoEvento>.Ok(pago);
+        }
         private async Task<ResultadoOperacion<Evento>> ValidarEventoAsync(int idEvento)
         {
             var evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);

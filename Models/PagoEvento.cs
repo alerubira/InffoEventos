@@ -8,6 +8,7 @@ namespace InffoEventos.Models
     public class PagoEvento
     {
         [Key]
+        [Display(Name = "Código Interno")]
         [Column("id_pago")]
         public int idPago { get; set; }
 
@@ -23,6 +24,7 @@ namespace InffoEventos.Models
         public int? idPromocion { get; set; }
 
         [Required]
+        [Display(Name = "Fecha del Pago")]
         [Column("fecha_pago")]
         public DateTime fechaPago { get; set; }
 
@@ -35,16 +37,21 @@ namespace InffoEventos.Models
         public decimal importeDescuento { get; set; }
 
         [Required]
+        [Display(Name = "Importe Final")]
         [Column("importe_final", TypeName = "decimal(10,2)")]
         public decimal importeFinal { get; set; }
         
         [Column("factura")]
+        [Display(Name = "Requiere Factura")]
         public bool factura{get;set;} = false;
+        
         [Column("factura_entregada")]
+        [Display(Name = "Factura Entregada")]
         public bool facturaEntregada{get;set;}=false;
 
         [Required]
         [Column("estado_pago")]
+        [Display(Name = "Estado del Pago")]
         public EstadoPago estadoPago { get; set; }
 
         [Column("proveedor_pago")]
