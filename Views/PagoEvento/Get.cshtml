@@ -342,7 +342,9 @@ ViewData["Title"] = "Detalle del Pago de Evento";
 {
     <div class="d-flex justify-content-center">
 
-        <form asp-action="SolicitarDatosFactura" method="post">
+       <form asp-controller="Facturacion"
+        asp-action="SolicitarDatosFacturaPagoEvento"
+        method="post">
             <input type="hidden" name="idPago" value="@Model.idPago" />
             <button type="submit" class="btn btn-primary">
                 <i class="bi bi-envelope-fill"></i>

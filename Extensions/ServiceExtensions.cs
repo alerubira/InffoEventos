@@ -65,7 +65,10 @@ public static class ServiceExtensions
             PagoEventoService>();  
         services.AddScoped<
             IPagoAuspicianteService,
-            PagoAuspicianteService>();        
+            PagoAuspicianteService>();
+        services.AddScoped<
+            IFacturacionService,
+            FacturacionService>();            
     
 
         services.AddScoped<
