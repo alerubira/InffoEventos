@@ -294,3 +294,53 @@ Actualiza las fechas de publicación y el estado del evento.
 - Expiración automática de pagos pendientes.
 - Historial completo de renovaciones.
 - Reversión automática del uso de promociones cuando un pago sea cancelado.
+# Módulo de Pago de Publicación de Eventos
+
+## Objetivo
+
+El módulo de Pago de Eventos permite gestionar el pago requerido para publicar o extender la publicación de un evento dentro de la plataforma.
+
+Toda la lógica crítica se ejecuta del lado del servidor. Los datos enviados desde el navegador nunca se consideran confiables y son nuevamente validados antes de registrar el pago.
+
+El módulo también permite gestionar los datos de facturación asociados al pago y el posterior envío de la factura al organizador.
+
+---
+
+# Flujo general
+
+```text
+Evento
+    │
+    ▼
+Seleccionar tipo de pago
+    │
+    ▼
+Ingresar código de promoción (opcional)
+    │
+    ▼
+Validación AJAX de la promoción
+    │
+    ▼
+Indicar si requiere factura
+    │
+    ├── No
+    │
+    └── Sí
+         │
+         ▼
+    Ingresar datos de facturación
+    │
+    ▼
+Envío del formulario
+    │
+    ▼
+PagoEventoService
+    │
+    ├── Validar evento
+    ├── Validar tipo de pago
+    ├── Validar promoción
+    ├── Recalcular importes
+    ├── Configurar pago
+    ├── Registrar datos de facturación
+    ├── Actualizar evento
+    └── Registrar pago
