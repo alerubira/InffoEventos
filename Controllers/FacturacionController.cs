@@ -7,30 +7,47 @@ namespace InffoEventos.Controllers
     [Authorize(Policy = "Administrador")]
     public class FacturacionController : Controller
     {
-        private readonly IFacturacionService _facturacionService;
+        private readonly IEnviarFacturaService _enviarFacturaService;
 
         public FacturacionController(
-            IFacturacionService facturacionService)
+            IEnviarFacturaService enviarFacturaService)
         {
-            _facturacionService = facturacionService;
+            _enviarFacturaService = enviarFacturaService;
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SolicitarDatosFacturaPagoEvento(int idPago)
+        public async Task<IActionResult> EnviarFacturaPagoEvento(
+            int idPago,
+            IFormFile archivo)
         {
-            var resultado = await _facturacionService
-                .SolicitarDatosFacturaPagoEventoAsync(idPago);
+            if (archivo == null || archivo.Length == 0)
+            {
+                TempData["Error"] = "Debe adjuntar la factura.";
+                return RedirectToAction("Get", "PagoEvento", new { idPago });
+            }
+
+            using var memoryStream = new MemoryStream();
+
+            await archivo.CopyToAsync(memoryStream);
+
+            byte[] archivoBytes = memoryStream.ToArray();
+
+            var resultado = await _enviarFacturaService
+                .EnviarFacturaPagoEventoAsync(
+                    idPago,
+                    archivoBytes,
+                    archivo.FileName);
 
             if (!resultado.Exito)
             {
                 TempData["Error"] = resultado.Mensaje;
-                return RedirectToAction("Get", "PagoEvento", new { idPago = idPago });
+                return RedirectToAction("Get", "PagoEvento", new { idPago });
             }
 
-            TempData["Exito"] = "La solicitud de datos para facturación fue enviada correctamente.";
+            TempData["Exito"] = "La factura fue enviada correctamente.";
 
-            return RedirectToAction("Get", "PagoEvento", new { idPago = idPago });
+            return RedirectToAction("Get", "PagoEvento", new { idPago });
         }
     }
 }

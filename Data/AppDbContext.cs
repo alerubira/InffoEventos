@@ -18,6 +18,7 @@ namespace InffoEventos.Data
             public DbSet<TipoPagoAuspiciante> TipoPagoAuspiciante {get ; set;}
             public DbSet<PagoEvento> PagoEvento { get; set; }
              public DbSet<PagoAuspiciante> PagoAuspiciante { get; set; }
+             public DbSet<DatosFacturacion> DatosFacturacion { get; set; }
             public DbSet<TipoEvento> TipoEvento { get; set; }
             public DbSet<Evento> Evento { get; set; }
              public DbSet<Ubicacion> Ubicacion { get; set; }

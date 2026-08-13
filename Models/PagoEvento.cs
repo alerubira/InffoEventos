@@ -61,6 +61,8 @@ namespace InffoEventos.Models
         [Column("referencia_externa")]
         [StringLength(255)]
         public string? referenciaExterna { get; set; }
+        [Column("id_datos_facturacion")]
+        public int? idDatosFacturacion { get; set; }
 
         #region Relaciones
 
@@ -72,8 +74,12 @@ namespace InffoEventos.Models
 
         [ForeignKey(nameof(idPromocion))]
         public Promocion? Promocion { get; set; }
+        [ForeignKey(nameof(idDatosFacturacion))]
+        public DatosFacturacion? DatosFacturacion { get; set; }
         [NotMapped]
         public string? CodigoPromocion { get; set; }
+        
+
 
         #endregion
     }

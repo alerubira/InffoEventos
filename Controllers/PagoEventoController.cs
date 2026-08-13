@@ -65,28 +65,68 @@ namespace InffoEventos.Controllers
 
             return View(cargarDatos(idEvento));
         }
-        [HttpPost]
-         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(PagoEvento model)
+        
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(PagoEvento model)
         {
-            var result= await _pagoEventoService.CrearPagoEvento(model);
+            if (model.factura && model.DatosFacturacion == null)
+            {
+                ModelState.AddModelError(
+                    "DatosFacturacion",
+                    "Debe completar los datos de facturación.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                var tiposPagoEvento = await _tipoPagoEventoService.ObtenerTiposPagoEvento();
+
+                if (!tiposPagoEvento.Exito)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        tiposPagoEvento.Mensaje ?? "Error interno.");
+
+                    ViewBag.TiposPagoEvento = tiposPagoEvento.Datos;
+
+                    return View(cargarDatos(model.idEvento));
+                }
+
+                ViewBag.TiposPagoEvento = tiposPagoEvento.Datos;
+
+                return View(cargarDatos(model.idEvento));
+            }
+
+            var result = await _pagoEventoService.CrearPagoEvento(model);
+
             if (!result.Exito)
             {
                 var tiposPagoEvento = await _tipoPagoEventoService.ObtenerTiposPagoEvento();
+
                 if (!tiposPagoEvento.Exito)
                 {
-                    ModelState.AddModelError("", tiposPagoEvento.Mensaje ?? "Error interno.");
-                    ViewBag.TiposPagoEvento = tiposPagoEvento.Datos;
-                    return View(cargarDatos(model.idEvento));
-        
-                }
-                ViewBag.TiposPagoEvento = tiposPagoEvento.Datos;
-                ModelState.AddModelError("", result.Mensaje ?? "Error interno.");  
-                return View(cargarDatos(model.idEvento));
-                
-            }
+                    ModelState.AddModelError(
+                        "",
+                        tiposPagoEvento.Mensaje ?? "Error interno.");
 
-            return RedirectToAction("Preview", "Evento", new { id = model.idEvento });
+                    ViewBag.TiposPagoEvento = tiposPagoEvento.Datos;
+
+                    return View(cargarDatos(model.idEvento));
+                }
+
+                ViewBag.TiposPagoEvento = tiposPagoEvento.Datos;
+
+                ModelState.AddModelError(
+                    "",
+                    result.Mensaje ?? "Error interno.");
+
+                return View(cargarDatos(model.idEvento));
+            }
+             TempData["Exito"] = result.Mensaje ?? "Pago Realizado correctamente."; 
+            return RedirectToAction(
+                "Preview",
+                "Evento",
+                new { id = model.idEvento });
         }
         [HttpPost]
          [ValidateAntiForgeryToken]

@@ -35,6 +35,7 @@ namespace InffoEventos.Repositories
                 .ThenInclude(e => e!.Usuario)
             .Include(p => p.TipoPagoEvento)
             .Include(p => p.Promocion)
+            .Include(p => p.DatosFacturacion)
             .FirstOrDefaultAsync(p => p.idPago == idPago);
         }
         public async Task<bool> ActualizarPagoEvento(PagoEvento model)

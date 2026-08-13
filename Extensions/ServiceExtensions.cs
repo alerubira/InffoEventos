@@ -67,8 +67,8 @@ public static class ServiceExtensions
             IPagoAuspicianteService,
             PagoAuspicianteService>();
         services.AddScoped<
-            IFacturacionService,
-            FacturacionService>();            
+            IEnviarFacturaService,
+            EnviarFacturaService>();            
     
 
         services.AddScoped<

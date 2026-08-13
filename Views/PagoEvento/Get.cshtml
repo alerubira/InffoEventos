@@ -340,25 +340,120 @@ ViewData["Title"] = "Detalle del Pago de Evento";
 </div>
 @if(Model.factura && !Model.facturaEntregada)
 {
-    <div class="d-flex justify-content-center">
+    <div class="card shadow-sm mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="bi bi-receipt"></i>
+                    Datos de facturación
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Razón social
+                        </div>
+                        <div class="fs-5 fw-semibold">
+                            @Model.DatosFacturacion?.razonSocial
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            CUIT / CUIL
+                        </div>
+                        <div class="fs-5 fw-semibold">
+                            @Model.DatosFacturacion?.cuitCuil
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Domicilio fiscal
+                        </div>
+                        <div class="fs-5 fw-semibold">
+                            @Model.DatosFacturacion?.domicilioFiscal
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Condición IVA
+                        </div>
+                        <div class="fs-5 fw-semibold">
+                            @Model.DatosFacturacion?.condicionIva
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Tipo de comprobante
+                        </div>
+                        <div class="fs-5 fw-semibold">
+                            @Model.DatosFacturacion?.tipoComprobante
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+      </div>
+    <div class="d-flex flex-column align-items-center gap-4 w-100">
 
        <form asp-controller="Facturacion"
-        asp-action="SolicitarDatosFacturaPagoEvento"
-        method="post">
-            <input type="hidden" name="idPago" value="@Model.idPago" />
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-envelope-fill"></i>
-                Solicitar Datos de factura
-            </button>
-        </form>
-        <form asp-action="Edit" method="post">
+            asp-action="EnviarFacturaPagoEvento"
+            method="post"
+            enctype="multipart/form-data"
+            class="w-100"
+             style="max-width: 500px;">
+
             <input type="hidden" name="idPago" value="@Model.idPago" />
 
-            <button type="submit" class="btn btn-success">
-                <i class="bi bi-file-earmark-check me-1"></i>
-                Marcar factura como entregada
-            </button>
+            <div class="mb-2">
+                <label for="archivoFactura" class="form-label">
+                    Factura en PDF
+                </label>
+
+                <input type="file"
+                    id="archivoFactura"
+                    name="archivo"
+                    class="form-control"
+                    accept=".pdf"
+                    required />
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send-fill me-1"></i>
+                    Enviar factura
+                </button>
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        onclick="this.form.reset();">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancelar
+                </button>
+            </div>
+
         </form>
+       <div class="border-top pt-3 w-100 text-center">
+        <div class="text-muted small mb-2">
+            Si la factura fue entregada por otro medio
+        </div>
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" name="idPago" value="@Model.idPago" />
+
+                <button type="submit"
+                        class="btn btn-success"
+                        onclick="return confirm('¿Está seguro de marcar la factura como entregada?');">
+                    <i class="bi bi-file-earmark-check me-1"></i>
+                    Marcar factura como entregada
+                </button>
+            </form>
+        </div>
     </div>
 }
        

@@ -52,6 +52,16 @@ namespace InffoEventos.Services
                 return ResultadoOperacion.Fail(resultadoPromocion.Mensaje!);
 
             ConfigurarPago(model);
+            if (model.factura)
+            {
+                if (model.DatosFacturacion == null)
+                {
+                    return ResultadoOperacion.Fail(
+                        "Debe ingresar los datos de facturación.");
+                }
+
+                _context.DatosFacturacion.Add(model.DatosFacturacion);
+            }
 
             ActualizarEvento(resultadoEvento.Datos!, resultadoTipoPago.Datos!);
 

@@ -140,11 +140,12 @@
                         <small id="mensajePromocion" class="form-text"></small>
 
                     </div>
-                    <div class="mb-4">
+                   <div class="mb-4">
 
                         <div class="form-check border rounded p-3">
 
                             <input asp-for="factura"
+                                id="requiereFactura"
                                 class="form-check-input border rounded p-3" />
 
                             <label asp-for="factura"
@@ -155,11 +156,92 @@
                         </div>
 
                         <small class="text-muted">
-                            Si selecciona esta opción, una vez acreditado el pago nos comunicaremos para gestionar la emisión de la factura.
+                            Complete los siguientes datos para poder emitir la factura.
                         </small>
 
                     </div>
 
+                    <div id="datosFacturacion" class="border rounded p-3 mb-4" style="display:none;">
+
+                        <h5 class="mb-3">
+                            Datos para facturación
+                        </h5>
+
+                        <div class="row">
+
+                            <div class="col-12 mb-3">
+                                <label asp-for="DatosFacturacion.razonSocial"
+                                    class="form-label">
+                                    Razón social / Nombre completo
+                                </label>
+
+                                <input asp-for="DatosFacturacion.razonSocial"
+                                    class="form-control" />
+
+                                <span asp-validation-for="DatosFacturacion.razonSocial"
+                                    class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-3">
+                                <label asp-for="DatosFacturacion.cuitCuil"
+                                    class="form-label">
+                                    CUIT / CUIL
+                                </label>
+
+                                <input asp-for="DatosFacturacion.cuitCuil"
+                                    class="form-control" />
+
+                                <span asp-validation-for="DatosFacturacion.cuitCuil"
+                                    class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-3">
+                                <label asp-for="DatosFacturacion.condicionIva"
+                                    class="form-label">
+                                    Condición frente al IVA
+                                </label>
+
+                                <input asp-for="DatosFacturacion.condicionIva"
+                                    class="form-control" />
+
+                                <span asp-validation-for="DatosFacturacion.condicionIva"
+                                    class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label asp-for="DatosFacturacion.domicilioFiscal"
+                                    class="form-label">
+                                    Domicilio fiscal
+                                </label>
+
+                                <input asp-for="DatosFacturacion.domicilioFiscal"
+                                    class="form-control" />
+
+                                <span asp-validation-for="DatosFacturacion.domicilioFiscal"
+                                    class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label asp-for="DatosFacturacion.tipoComprobante"
+                                    class="form-label">
+                                    Tipo de comprobante
+                                </label>
+
+                                <select asp-for="DatosFacturacion.tipoComprobante"
+                                        class="form-select">
+                                    <option value="">Seleccione una opción</option>
+                                    <option value="Factura A">Factura A</option>
+                                    <option value="Factura B">Factura B</option>
+                                    <option value="Factura C">Factura C</option>
+                                </select>
+
+                                <span asp-validation-for="DatosFacturacion.tipoComprobante"
+                                    class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
                     <input asp-for="facturaEntregada" type="hidden" value="false" />
                     <div class="d-flex justify-content-end gap-2">
 
@@ -192,3 +274,23 @@
 
     <script src="~/js/PagoEvento/create.js" asp-append-version="true"></script>
 }
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+    const requiereFactura = document.getElementById("requiereFactura");
+    const datosFacturacion = document.getElementById("datosFacturacion");
+
+    function actualizarDatosFacturacion() {
+
+        if (requiereFactura.checked) {
+            datosFacturacion.style.display = "block";
+        } else {
+            datosFacturacion.style.display = "none";
+        }
+    }
+
+    requiereFactura.addEventListener("change", actualizarDatosFacturacion);
+
+    actualizarDatosFacturacion();
+});
+</script>

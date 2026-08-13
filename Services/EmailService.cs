@@ -42,5 +42,47 @@ namespace InffoEventos.Services
 
             await smtpClient.SendMailAsync(mailMessage);
         }
+        public async Task EnviarEmailConAdjuntoAsync(
+            string destinatario,
+            string asunto,
+            string cuerpo,
+            byte[] archivo,
+            string nombreArchivo)
+        {
+            using var smtpClient = new SmtpClient(_settings.SmtpServer)
+            {
+                Port = _settings.Port,
+                Credentials = new NetworkCredential(
+                    _settings.FromAddress,
+                    _settings.Password
+                ),
+                EnableSsl = true
+            };
+
+            using var mailMessage = new MailMessage
+            {
+                From = new MailAddress(
+                    _settings.FromAddress,
+                    _settings.DisplayName
+                ),
+                Subject = asunto,
+                Body = cuerpo,
+                IsBodyHtml = true
+            };
+
+            mailMessage.To.Add(destinatario);
+
+            using var stream = new MemoryStream(archivo);
+
+            var attachment = new Attachment(
+                stream,
+                nombreArchivo,
+                "application/pdf"
+            );
+
+            mailMessage.Attachments.Add(attachment);
+
+            await smtpClient.SendMailAsync(mailMessage);
+        }
     }
 }
