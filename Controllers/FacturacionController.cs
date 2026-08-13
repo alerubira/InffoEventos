@@ -49,5 +49,39 @@ namespace InffoEventos.Controllers
 
             return RedirectToAction("Get", "PagoEvento", new { idPago });
         }
+         [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EnviarFacturaPagoAuspiciante(
+            int idPago,
+            IFormFile archivo)
+        {
+            if (archivo == null || archivo.Length == 0)
+            {
+                TempData["Error"] = "Debe adjuntar la factura.";
+                return RedirectToAction("Get", "PagoAuspiciante", new { idPago });
+            }
+
+            using var memoryStream = new MemoryStream();
+
+            await archivo.CopyToAsync(memoryStream);
+
+            byte[] archivoBytes = memoryStream.ToArray();
+
+            var resultado = await _enviarFacturaService
+                .EnviarFacturaPagoAuspicianteAsync(
+                    idPago,
+                    archivoBytes,
+                    archivo.FileName);
+
+            if (!resultado.Exito)
+            {
+                TempData["Error"] = resultado.Mensaje;
+                return RedirectToAction("Get", "PagoAuspiciante", new { idPago });
+            }
+
+            TempData["Exito"] = "La factura fue enviada correctamente.";
+
+            return RedirectToAction("Get", "PagoAuspiciante", new { idPago });
+        }
     }
 }

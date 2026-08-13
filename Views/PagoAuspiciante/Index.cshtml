@@ -1,0 +1,106 @@
+@model IEnumerable<InffoEventos.Models.PagoAuspiciante>
+
+@{
+    ViewData["Title"] = "Pagos de Auspiciantes";
+}
+
+<div class="d-flex justify-content-center">
+     <h2>Pagos de Auspiciantes</h2>
+</div>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values
+            .SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+  @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                Todavía no hay Pagos de Auspiciantes configurados.
+            </div>
+        }
+
+<div class="d-flex justify-content-center">
+    <table class="table mt-3 w-auto table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.idPagoAuspiciante)</th>
+                <th>Evento</th>
+                <th>@Html.DisplayNameFor(model => model.fechaPago)</th>
+                <th>@Html.DisplayNameFor(model => model.importeFinal)</th>
+                <th>@Html.DisplayNameFor(model => model.factura)</th>
+                <th>@Html.DisplayNameFor(model => model.facturaEntregada)</th>
+                <th>@Html.DisplayNameFor(model => model.estadoPago)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var PagoEvento in Model)
+                {
+                    <tr>
+                        <td>
+                            @PagoEvento.idPagoAuspiciante
+                        </td>
+                       <td>
+                            @(PagoEvento.Evento?.titulo ?? "Evento no disponible")
+                        </td>
+                        <td>
+                            @PagoEvento.fechaPago
+                        </td>
+                        <td>
+                            @PagoEvento.importeFinal
+                        </td>
+                        <td>
+                             @if (PagoEvento.factura)
+                            {
+                                <span class="badge bg-success">
+                                    Sí
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    No
+                                </span>
+                            }
+            
+                        </td>
+                        <td>
+                             @if (PagoEvento.facturaEntregada)
+                            {
+                                <span class="badge bg-success">
+                                    Sí
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    No
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            @PagoEvento.estadoPago
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                            
+                                 <a class="btn btn-secondary" asp-controller="PagoAuspiciante" asp-action="Get" 
+                                    asp-route-idPago="@PagoEvento.idPagoAuspiciante" 
+                                    title="Vista del Pago de Auspiciante">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                
+                                
+                            </div>
+                        </td>
+                    </tr>    
+                }
+            </tbody>
+        
+    </table>
+</div>

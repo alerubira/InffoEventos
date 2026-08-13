@@ -53,7 +53,17 @@ namespace InffoEventos.Services
 
             ConfigurarPago(model);
 
-            //ActualizarEvento(resultadoEvento.Datos!, resultadoTipoPago.Datos!);
+            if (model.factura)
+            {
+                if (model.DatosFacturacion == null)
+                {
+                    return ResultadoOperacion.Fail(
+                        "Debe ingresar los datos de facturación.");
+                }
+
+                _context.DatosFacturacion.Add(model.DatosFacturacion);
+            }
+            
 
             _context.PagoAuspiciante.Add(model);
 
@@ -70,6 +80,39 @@ namespace InffoEventos.Services
                 return ResultadoOperacion<int>.Fail(resultadoEvento.Mensaje !);
             var cantidadAuspiciantes =await _pagoAuspicianteRepository.ObtenerCapacidadAuspiciantesAsync(idEvento);
             return ResultadoOperacion<int>.Ok(cantidadAuspiciantes);  
+        }
+        public async Task<ResultadoOperacion<List<PagoAuspiciante>>> ObtenerTodosPagosAuspiciantes()
+        {
+            var pagos = await _pagoAuspicianteRepository.ObtenerTodosPagosAuspiciante();
+            if (!pagos.Any()||pagos == null)
+                return ResultadoOperacion<List<PagoAuspiciante>>.Fail(MensajesSistema.ObjetoNoEncontrado);
+
+            return ResultadoOperacion<List<PagoAuspiciante>>.Ok(pagos);
+        }
+        public async Task<ResultadoOperacion<PagoAuspiciante>> ObtenerPagoAuspiciantePorId(int idPago)
+        {
+            var pago = await _pagoAuspicianteRepository.ObtenerPagoAuspiciantePorId(idPago);
+            if (pago == null)
+                return ResultadoOperacion<PagoAuspiciante>.Fail(MensajesSistema.ObjetoNoEncontrado);
+
+            return ResultadoOperacion<PagoAuspiciante>.Ok(pago);
+        }
+        public async Task<ResultadoOperacion<PagoAuspiciante>> ModificarPagoAuspiciante(int idPago)
+        {
+            var pago = await _pagoAuspicianteRepository.ObtenerPagoAuspiciantePorId(idPago);
+            if (pago == null)
+                return ResultadoOperacion<PagoAuspiciante>.Fail(MensajesSistema.ObjetoNoEncontrado);
+            if(!pago.factura)
+                return ResultadoOperacion<PagoAuspiciante>.Fail(MensajesSistema.InconvenientePago);
+             pago.facturaEntregada = true;
+
+            var actualizado = await _pagoAuspicianteRepository.ActualizarPagoAuspiciante(pago);
+
+            if (!actualizado)
+                return ResultadoOperacion<PagoAuspiciante>.Fail(
+                    MensajesSistema.InconvenientePago);    
+
+                    return ResultadoOperacion<PagoAuspiciante>.Ok(pago);
         }
         private async Task<ResultadoOperacion<Evento>> ValidarEventoAsync(int idEvento)
         {

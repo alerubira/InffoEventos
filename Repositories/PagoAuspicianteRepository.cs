@@ -29,5 +29,33 @@ namespace InffoEventos.Repositories
                 .Select(p => p.TipoPagoAuspiciante!.CantidadAuspiciantes)
                 .SumAsync();
         }
+         public async Task<List<PagoAuspiciante>> ObtenerTodosPagosAuspiciante()
+        {
+            return await _context.PagoAuspiciante
+                .Include(p => p.Evento)
+                .Include(p => p.TipoPagoAuspiciante)
+                .Include(p => p.Promocion)
+                .ToListAsync();
+        }
+        public async Task<PagoAuspiciante?> ObtenerPagoAuspiciantePorId(int idPago)
+        {
+            return await _context.PagoAuspiciante
+            .Include(p => p.Evento)
+                .ThenInclude(e => e!.Usuario)
+            .Include(p => p.TipoPagoAuspiciante)
+            .Include(p => p.Promocion)
+            .Include(p => p.DatosFacturacion)
+            .FirstOrDefaultAsync(p => p.idPagoAuspiciante == idPago);
+        }
+        public async Task<bool> ActualizarPagoAuspiciante(PagoAuspiciante model)
+        {
+            _context.PagoAuspiciante.Attach(model);
+
+            _context.Entry(model)
+                .Property(p => p.facturaEntregada)
+                .IsModified = true;
+
+            return await _context.SaveChangesAsync() > 0;
+        }
     }
 }

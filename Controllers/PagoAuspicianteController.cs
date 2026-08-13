@@ -27,11 +27,29 @@ namespace InffoEventos.Controllers
             _tipoPagoAuspicianteService = tipoPagoAuspicianteService;
         }
 
+         [Authorize(Policy = "Administrador")]
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         { 
-           //traer los tipos de pago y armar la vista
-            return View();
+           var pagosAuspiciantes =await _pagoAuspicianteService.ObtenerTodosPagosAuspiciantes();
+            if (!pagosAuspiciantes.Exito)
+            {
+                ModelState.AddModelError("", pagosAuspiciantes.Mensaje ?? "Error interno.");
+                return View();
+            }
+            return View(pagosAuspiciantes.Datos);
+        }
+          [Authorize(Policy = "Administrador")]
+        [HttpGet]
+        public async Task<IActionResult> Get(int idPago)
+        { 
+           var pagoAuspiciante =await _pagoAuspicianteService.ObtenerPagoAuspiciantePorId(idPago);
+            if (!pagoAuspiciante.Exito)
+            {
+                ModelState.AddModelError("", pagoAuspiciante.Mensaje ?? "Error interno.");
+                return View();
+            }
+            return View(pagoAuspiciante.Datos);
         }
          [HttpGet]
         public async Task<IActionResult> Create(int idEvento)
@@ -70,6 +88,20 @@ namespace InffoEventos.Controllers
             TempData["Exito"] = "Pago creado correctamente.";
             return RedirectToAction("Index", "Auspiciante", new { idEvento = model.idEvento });
         }
+        [HttpPost]
+         [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int idPago)
+        {
+            var result = await _pagoAuspicianteService.ModificarPagoAuspiciante(idPago);
+            if (!result.Exito)
+            {
+                TempData["Error"] = result.Mensaje ?? "Ocurrió un error al modificar el pago.";
+                return RedirectToAction("Get", new { idPago = idPago });
+            }
+            TempData["Exito"] = result.Mensaje ?? "Pago actualizado correctamente.";  
+            return RedirectToAction("Get", new { idPago = result.Datos!.idPagoAuspiciante });
+        }
+
         private PagoAuspiciante cargarDatos(int idEvento)
         {
            
