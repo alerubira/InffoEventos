@@ -27,7 +27,6 @@ public class DatosFacturacion
     [StringLength(30)]
     public string condicionIva { get; set; } = string.Empty;
     [Required]
-
     [Column("tipo_comprobante")]
     [StringLength(10)]
     public string tipoComprobante { get; set; } = string.Empty;
