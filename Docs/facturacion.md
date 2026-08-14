@@ -1,8 +1,8 @@
-# Funcionalidad: Envío de factura de pago de evento
+# Funcionalidad: Envío de factura de pago de evento y pago por cantidad de Auspiciantes
 
 ## 1. Objetivo
 
-Esta funcionalidad permite que un usuario con permisos de **Administrador** adjunte una factura correspondiente a un `PagoEvento` y la envíe por correo electrónico al organizador del evento.
+Esta funcionalidad permite que un usuario con permisos de **Administrador** adjunte una factura correspondiente a un `PagoEvento o PagoAuspiciante` y la envíe por correo electrónico al organizador del evento.
 
 El proceso completo es:
 
