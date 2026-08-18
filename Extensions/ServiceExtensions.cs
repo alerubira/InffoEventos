@@ -43,6 +43,11 @@ public static class ServiceExtensions
         services.AddScoped<
             ITipoPagoEventoService,
             TipoPagoEventoService>();
+
+         services.AddScoped<
+            ITipoDenunciaService,
+            TipoDenunciaService>();
+
         services.AddScoped<
             ITipoPagoAuspicianteService,
             TipoPagoAuspicianteService>();    

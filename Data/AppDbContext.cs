@@ -13,6 +13,7 @@ namespace InffoEventos.Data
             public DbSet<Usuario> Usuario { get; set; }
 
             public DbSet<Rol> Rol { get; set; }
+            public DbSet<TipoDenuncia> TipoDenuncia { get; set; }
             public DbSet<Promocion> Promocion { get; set; }
             public DbSet<TipoPagoEvento> TipoPagoEvento { get; set; }
             public DbSet<TipoPagoAuspiciante> TipoPagoAuspiciante {get ; set;}
