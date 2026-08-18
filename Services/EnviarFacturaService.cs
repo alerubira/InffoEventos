@@ -92,115 +92,6 @@ namespace InffoEventos.Services
             return ResultadoOperacion.Ok(
                 "Factura enviada correctamente.");
         }
-        private (string Asunto, string Cuerpo) ConstruirEmailFacturaPagoEvento(
-            PagoEvento pago)
-        {
-            var nombreEvento = pago.Evento?.titulo ?? "Evento no disponible";
-
-            var tipoPago = pago.TipoPagoEvento?.CantidadMeses != null
-                ? $"{pago.TipoPagoEvento.CantidadMeses} mes(es)"
-                : "Pago de evento";
-
-            var asunto =
-                $"Comprobante de pago #{pago.idPago} - InffoEventos";
-
-            var cuerpo = $@"
-                <!DOCTYPE html>
-                <html lang=""es"">
-                <head>
-                    <meta charset=""UTF-8"">
-                </head>
-
-                <body style=""font-family: Arial, sans-serif; color: #333;"">
-
-                    <h2>Comprobante de pago</h2>
-
-                    <p>Hola,</p>
-
-                    <p>
-                        Muchas gracias por su pago.
-                    </p>
-
-                    <p>
-                        Adjuntamos el comprobante correspondiente al
-                        pago <strong>#{pago.idPago}</strong>.
-                    </p>
-
-                    <h3>Datos del pago</h3>
-
-                    <table style=""border-collapse: collapse; width: 100%; max-width: 600px;"">
-
-                        <tr>
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                <strong>Número de pago</strong>
-                            </td>
-
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                #{pago.idPago}
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                <strong>Evento</strong>
-                            </td>
-
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                {nombreEvento}
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                <strong>Fecha del pago</strong>
-                            </td>
-
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                {pago.fechaPago:dd/MM/yyyy HH:mm}
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                <strong>Concepto</strong>
-                            </td>
-
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                {tipoPago}
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                <strong>Importe</strong>
-                            </td>
-
-                            <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                ${pago.importeFinal:N2}
-                            </td>
-                        </tr>
-
-                    </table>
-
-                    <p>
-                        El comprobante correspondiente se encuentra
-                        adjunto a este correo.
-                    </p>
-
-                    <p>
-                        Muchas gracias por confiar en InffoEventos.
-                    </p>
-
-                    <p>
-                        Saludos,<br>
-                        <strong>Equipo de InffoEventos</strong>
-                    </p>
-
-                </body>
-                </html>";
-
-            return (asunto, cuerpo);
-        }
         public async Task<ResultadoOperacion> EnviarFacturaPagoAuspicianteAsync(
             int idPago,
             byte[] archivo,
@@ -272,17 +163,46 @@ namespace InffoEventos.Services
 
             return ResultadoOperacion.Ok();
         }
+        private (string Asunto, string Cuerpo) ConstruirEmailFacturaPagoEvento(
+            PagoEvento pago)
+        {
+            var concepto = pago.TipoPagoEvento?.CantidadMeses != null
+                ? $"{pago.TipoPagoEvento.CantidadMeses} mes(es)"
+                : "Pago de evento";
+
+            return ConstruirEmailComprobante(
+                pago.idPago,
+                pago.Evento?.titulo,
+                pago.fechaPago,
+                concepto,
+                pago.importeFinal);
+        }
+
         private (string Asunto, string Cuerpo) ConstruirEmailFacturaAuspiciante(
             PagoAuspiciante pago)
         {
-            var nombreEvento = pago.Evento?.titulo ?? "Evento no disponible";
-
-            var tipoPago = pago.TipoPagoAuspiciante?.CantidadAuspiciantes != null
+            var concepto = pago.TipoPagoAuspiciante?.CantidadAuspiciantes != null
                 ? $"{pago.TipoPagoAuspiciante.CantidadAuspiciantes} auspiciante(s)"
                 : "Pago por auspiciantes";
 
-            var asunto =
-                $"Comprobante de pago #{pago.idPagoAuspiciante} - InffoEventos";
+            return ConstruirEmailComprobante(
+                pago.idPagoAuspiciante,
+                pago.Evento?.titulo,
+                pago.fechaPago,
+                concepto,
+                pago.importeFinal);
+        }
+
+        private (string Asunto, string Cuerpo) ConstruirEmailComprobante(
+            int idPago,
+            string? nombreEvento,
+            DateTime fechaPago,
+            string concepto,
+            decimal importe)
+        {
+            nombreEvento ??= "Evento no disponible";
+
+            var asunto = $"Comprobante de pago #{idPago} - InffoEventos";
 
             var cuerpo = $@"
                 <!DOCTYPE html>
@@ -297,13 +217,11 @@ namespace InffoEventos.Services
 
                     <p>Hola,</p>
 
-                    <p>
-                        Muchas gracias por su pago.
-                    </p>
+                    <p>Muchas gracias por su pago.</p>
 
                     <p>
                         Adjuntamos el comprobante correspondiente al
-                        pago <strong>#{pago.idPagoAuspiciante}</strong>.
+                        pago <strong>#{idPago}</strong>.
                     </p>
 
                     <h3>Datos del pago</h3>
@@ -314,9 +232,8 @@ namespace InffoEventos.Services
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
                                 <strong>Número de pago</strong>
                             </td>
-
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                #{pago.idPagoAuspiciante}
+                                #{idPago}
                             </td>
                         </tr>
 
@@ -324,7 +241,6 @@ namespace InffoEventos.Services
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
                                 <strong>Evento</strong>
                             </td>
-
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
                                 {nombreEvento}
                             </td>
@@ -334,9 +250,8 @@ namespace InffoEventos.Services
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
                                 <strong>Fecha del pago</strong>
                             </td>
-
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                {pago.fechaPago:dd/MM/yyyy HH:mm}
+                                {fechaPago:dd/MM/yyyy HH:mm}
                             </td>
                         </tr>
 
@@ -344,9 +259,8 @@ namespace InffoEventos.Services
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
                                 <strong>Concepto</strong>
                             </td>
-
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                {tipoPago}
+                                {concepto}
                             </td>
                         </tr>
 
@@ -354,9 +268,8 @@ namespace InffoEventos.Services
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
                                 <strong>Importe</strong>
                             </td>
-
                             <td style=""padding: 8px; border: 1px solid #ddd;"">
-                                ${pago.importeFinal:N2}
+                                ${importe:N2}
                             </td>
                         </tr>
 
