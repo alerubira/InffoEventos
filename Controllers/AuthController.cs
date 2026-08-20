@@ -35,26 +35,7 @@ namespace InffoEventos.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterVM model)
         {
-            /*if (!ModelState.IsValid)
-                return View(model);
-
-            var resultado = await _authService.Registrar(model);
-
-            if (!resultado.Exito)
-            {
-                ModelState.AddModelError(
-                    "",
-                    resultado.Mensaje!
-                );
-
-                return View(model);
-            }
-
-            TempData["Success"] = resultado.Mensaje
-                ?? MensajesSistema.EXITO;
-
-            return RedirectToAction("Login");
-        }*/
+           
             if (!ModelState.IsValid)
             return View(model);
 

@@ -1,0 +1,118 @@
+@model IEnumerable<InffoEventos.Models.Denuncia>
+
+@{
+    ViewData["Title"] = "Denuncias";
+}
+
+<div class="d-flex justify-content-center">
+     <h2>Denuncias</h2>
+</div>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values
+            .SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["Exito"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["Error"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+  @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                Todavía no hay Denuncias configuradas.
+            </div>
+        }
+
+<div class="d-flex justify-content-center">
+    <table class="table mt-3 w-auto table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.idDenuncia)</th>
+                <th>Evento</th>
+                <th>Tipo Denuncia</th>
+                <th>@Html.DisplayNameFor(model => model.fecha)</th>
+                <th>@Html.DisplayNameFor(model => model.emailDenunciante)</th>
+                <th>@Html.DisplayNameFor(model => model.activa)</th>
+                <th>Acceder</th>
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var denuncia in Model)
+                {
+                    <tr>
+                        <td>
+                            @denuncia.idDenuncia
+                        </td>
+                       <td>
+                            @(denuncia.Evento?.titulo ?? "Evento no disponible")
+                        </td>
+                        <td>
+                            @(denuncia.TipoDenuncia?.nombre ?? "Tipo de denuncia no disponible")
+                        </td>
+                        <td>
+                            @denuncia.fecha
+                        </td>
+                        <td>
+                            @denuncia.emailDenunciante
+                        </td>
+                        <td>
+                             @if (denuncia.activa)
+                            {
+                                <span class="badge bg-success">
+                                    Sí
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    No
+                                </span>
+                            }
+            
+                        </td>
+                        
+                        <td>
+                            <div class="btn-group" role="group">
+                            
+                                 <a class="btn btn-secondary" asp-controller="Denuncia" asp-action="Get" 
+                                    asp-route-idDenuncia="@denuncia.idDenuncia" 
+                                    title="Vista de la Denuncia">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                
+                                
+                            </div>
+                        </td>
+                    </tr>    
+                }
+            </tbody>
+        
+    </table>
+</div>

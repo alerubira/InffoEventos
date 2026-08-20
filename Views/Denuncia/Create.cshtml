@@ -1,0 +1,131 @@
+@model InffoEventos.ViewModels.CrearDenunciaVM
+
+@{
+    ViewData["Title"] = "Realizar denuncia";
+}
+@if (ViewData.ModelState.TryGetValue("", out var errores))
+{
+    foreach (var error in errores.Errors)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @error.ErrorMessage
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-9 col-lg-7 col-xl-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-2">
+                            Realizar denuncia
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Usted está por denunciar el evento
+                        </p>
+
+                        <h5 class="fw-semibold mt-2">
+                            @Model.nombreEvento
+                        </h5>
+                    </div>
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger"
+                         role="alert">
+                    </div>
+
+                    <form asp-action="Create"
+                          method="post">
+
+                        <input asp-for="idEvento" type="hidden" />
+                        <input asp-for="nombreEvento" type="hidden" />
+
+                        <div class="mb-3">
+                            <label asp-for="idTipoDenuncia"
+                                   class="form-label fw-semibold">
+                                Motivo de la denuncia
+                            </label>
+
+                            <select asp-for="idTipoDenuncia"
+                                    class="form-select"
+                                    asp-items="@(new SelectList(Model.TiposDenuncia, "idTipoDenuncia", "nombre"))">
+                                <option value="">
+                                    Seleccione un motivo
+                                </option>
+                            </select>
+
+                            <span asp-validation-for="idTipoDenuncia"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="emailDenunciante"
+                                   class="form-label fw-semibold">
+                                Email
+                            </label>
+
+                            <input asp-for="emailDenunciante"
+                                   class="form-control"
+                                   type="email"
+                                   placeholder="Ingrese su email" />
+
+                            <span asp-validation-for="emailDenunciante"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="descripcion"
+                                   class="form-label fw-semibold">
+                                Descripción
+                            </label>
+
+                            <textarea asp-for="descripcion"
+                                      class="form-control"
+                                      rows="4"
+                                      maxlength="150"
+                                      placeholder="Describa el motivo de la denuncia (opcional)"></textarea>
+
+                            <span asp-validation-for="descripcion"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row gap-2 justify-content-end">
+
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Realizar denuncia
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

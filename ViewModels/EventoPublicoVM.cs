@@ -3,6 +3,7 @@ namespace InffoEventos.ViewModels
 {
     public class EventoPublicoVM
 {
+    public int IdEvento { get; set; }
     public string Titulo { get; set; } = string.Empty;
 
     public string Slug { get; set; } = string.Empty;

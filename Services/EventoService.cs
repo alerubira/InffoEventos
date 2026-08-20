@@ -123,6 +123,7 @@ namespace InffoEventos.Services
             }
            var vm = new EventoPublicoVM
             {
+                IdEvento=evento.idEvento,
                 Titulo = evento.titulo,
                 Slug = evento.slug,
                 FechaEvento = evento.fechaEvento,

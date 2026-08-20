@@ -76,7 +76,7 @@ namespace InffoEventos.Services
         public async Task<ResultadoOperacion<List<PagoEvento>>> ObtenerTodosPagosEvento()
         {
             var pagos = await _pagoEventoRepository.ObtenerTodosPagosEventos();
-            if (!pagos.Any()||pagos == null)
+            if (pagos.Count == 0||pagos == null)
                 return ResultadoOperacion<List<PagoEvento>>.Fail(MensajesSistema.ObjetoNoEncontrado);
 
             return ResultadoOperacion<List<PagoEvento>>.Ok(pagos);

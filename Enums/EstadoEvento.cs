@@ -7,6 +7,7 @@ namespace InffoEventos.Enums
          PendientePublicacion = 3,
         Publicado = 4,
         Vencido = 5,
-        Cancelado = 6
+        Cancelado = 6,
+        Suspendido_Momentaneamente=7
     }
 }

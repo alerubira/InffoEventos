@@ -21,9 +21,14 @@ public static class RepositoryExtensions
         services.AddScoped<
             ITipoEventoRepository,
             TipoEventoRepository>();
+
         services.AddScoped<
             ITipoDenunciaRepository,
-            TipoDenunciaRepository>();    
+            TipoDenunciaRepository>(); 
+
+         services.AddScoped<
+            IDenunciaRepository,
+            DenunciaRepository>();       
 
         services.AddScoped<
             IUsuarioRepository,
