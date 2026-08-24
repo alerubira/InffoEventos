@@ -18,16 +18,19 @@ namespace InffoEventos.Controllers
         private readonly ITipoEventoService _tipoEventoService;
         private readonly IGeorefService _georefService;
         private readonly IEventoService _eventoService;
+        private readonly IEventoUrlService _eventoUrlService;
               public EventoController(
             AppDbContext context,
             ITipoEventoService tipoEventoService,
             IGeorefService georefService,
-            IEventoService eventoService)
+            IEventoService eventoService,
+            IEventoUrlService eventoUrlService)
         {
             _context = context;
             _tipoEventoService = tipoEventoService;
             _georefService = georefService;
             _eventoService = eventoService;
+            _eventoUrlService = eventoUrlService;
         }
 
         [HttpGet]
@@ -102,7 +105,13 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = resultado.Mensaje;
                 return RedirectToAction(nameof(IndexPersonal));
             }
-                ViewBag.EnlaceEvento =generarEnlace(resultado.Datos.slug);
+                var enlaceEvento =_eventoUrlService.GenerarEnlaceEvento(resultado.Datos.slug);
+            if (!enlaceEvento.Exito)
+            {
+                TempData["Error"] = resultado.Mensaje;
+                return RedirectToAction(nameof(IndexPersonal));
+            }
+                ViewBag.EnlaceEvento=enlaceEvento.Datos;
               // $"{Request.Scheme}://{Request.Host}/evento/{resultado.Datos.slug}";
             await CargarCombosAsync(resultado.Datos.idTipoEvento,resultado.Datos.Ubicacion?.provincia,resultado.Datos.Ubicacion?.ciudad);
             return View(resultado.Datos);
@@ -163,13 +172,21 @@ namespace InffoEventos.Controllers
                     mensaje =  "Error al actualizar los datos generales del evento."
                 });
             }
-            var enlaceEvento = generarEnlace(resultado.Datos.Slug);
+            var enlaceEvento =_eventoUrlService.GenerarEnlaceEvento(resultado.Datos.Slug);
+            if (!enlaceEvento.Exito)
+            {
+                 return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = enlaceEvento.Mensaje ?? "Error al armar el enlace"
+                });
+            }
             return Ok(new
             {
                 exito = true,
                 mensaje = "Datos generales del evento actualizados correctamente.",
                 datos = resultado.Datos,
-                enlaceEvento
+                enlaceEvento.Datos
             });
         } 
         [HttpPost] 
@@ -473,7 +490,7 @@ namespace InffoEventos.Controllers
             return RedirectToAction(nameof(Preview), new { id = idEvento });
         }
         [AllowAnonymous]
-        [HttpGet("/" + Rutas.RUTA_EVENTOS + "/{slug}")]
+        [HttpGet("/" + Rutas.RUTA_EVENTOS + "/{slug}", Name = "EventoPublico")]
         public async Task<IActionResult> Ver(string slug)
         {
             var resultado = await _eventoService.ObtenerEventoPublico(slug);
@@ -525,10 +542,7 @@ namespace InffoEventos.Controllers
                 ViewBag.Ciudades = Enumerable.Empty<SelectListItem>();
             }    
         }
-        private string generarEnlace (string slug)
-        {
-            return $"{Request.Scheme}://{Request.Host}/{Rutas.RUTA_EVENTOS}/{slug}";
-        }
+        
         
     }
 }

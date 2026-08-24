@@ -82,6 +82,8 @@ namespace InffoEventos.Models
         [Column("estado_evento")]
         [Display(Name = "Estado del Evento")]
         public EstadoEvento estadoEvento { get; set; }
+       [NotMapped]
+       public string? enlace { get; set; }
 
         #region Relaciones
 

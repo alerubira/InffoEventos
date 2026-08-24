@@ -521,7 +521,7 @@ namespace InffoEventos.Services
         private async Task<ResultadoOperacion<Evento>> ValidarActualizacion(int idEvento)
         {
              Evento? evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);
-            if (evento == null || evento.estadoEvento == EstadoEvento.Cancelado|| evento.estadoEvento == EstadoEvento.Vencido)
+            if (evento == null || evento.estadoEvento == EstadoEvento.Cancelado|| evento.estadoEvento == EstadoEvento.Vencido||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente)
             {
                 return ResultadoOperacion<Evento>.Fail(MensajesSistema.ObjetoNoEncontrado);
             }

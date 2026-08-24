@@ -17,18 +17,20 @@ namespace InffoEventos.Controllers
         private readonly IEventoService _eventosService;
         private readonly ITipoDenunciaService _TipoDenunciaService;
          private readonly IEmailVerificationService _emailVerificationService;
+         private readonly IEventoUrlService _eventoUrlService;
 
         public DenunciaController( IDenunciaService denunciaService, 
         IEventoService eventosService, 
         ITipoDenunciaService tipoDenunciaService,
-        IEmailVerificationService emailVerificationService)
+        IEmailVerificationService emailVerificationService,
+        IEventoUrlService eventoUrlService)
         {
             
             _denunciaService = denunciaService;
             _eventosService = eventosService;
             _TipoDenunciaService = tipoDenunciaService;
             _emailVerificationService = emailVerificationService;
-
+            _eventoUrlService = eventoUrlService;
         }
         [HttpGet]
         public async Task<IActionResult> Index()
@@ -53,7 +55,26 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = denuncia.Mensaje;
                 return RedirectToAction(nameof(Index));
             }
+            var evento = denuncia.Datos.Evento;
+
+            if (evento == null)
+            {
+                TempData["Error"] = "No se encontró el evento asociado a la denuncia.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var enlaceEvento = _eventoUrlService.GenerarEnlaceEvento(evento.slug);
+
+            if (!enlaceEvento.Exito)
+            {
+                TempData["Error"] = enlaceEvento.Mensaje;
+                return RedirectToAction(nameof(Index));
+            }
+
+            evento.enlace = enlaceEvento.Datos;
+
             return View(denuncia.Datos);
+                        
         }
         [HttpPost]
         public async Task<IActionResult> Edit(int idDenuncia)
