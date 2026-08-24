@@ -205,3 +205,27 @@ Program.cs
 Constants/MensajesSistema.cs
 Models/Evento.cs
 ```
+## Generación de enlaces públicos
+
+La generación de enlaces públicos de los eventos se encuentra centralizada mediante `IEventoUrlService`.
+
+Esto evita que los controladores y servicios construyan manualmente la URL del evento.
+
+### 1. Definición de la ruta pública
+
+La ruta pública se define en `EventoController` mediante una ruta con nombre:
+
+```csharp
+[AllowAnonymous]
+[HttpGet("/" + Rutas.RUTA_EVENTOS + "/{slug}", Name = "EventoPublico")]
+public async Task<IActionResult> Ver(string slug)
+{
+    var resultado = await _eventoService.ObtenerEventoPublico(slug);
+
+    if (!resultado.Exito)
+    {
+        return NotFound();
+    }
+
+    return View(resultado.Datos);
+}
