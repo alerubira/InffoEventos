@@ -169,16 +169,44 @@ ViewData["Title"] = "Detalle de la Denuncia";
     </div>
 </div>
 
-<div class="border-top pt-3 w-100 text-center">
+<div class="border-top pt-3 mt-3 w-100 d-flex justify-content-center gap-2">
 
-            <form asp-action="Edit" method="post">
-                <input type="hidden" name="idDenuncia" value="@Model.idDenuncia" />
+    <form asp-action="Edit" method="post">
+        <input type="hidden" name="idDenuncia" value="@Model.idDenuncia" />
 
-                <button type="submit"
-                        class="btn btn-success"
-                        onclick="return confirm('¿Está seguro de marcar la Denuncia como Inactiva?');">
-                    <i class="bi bi-file-earmark-check me-1"></i>
-                    Marcar denuncia como inactiva
-                </button>
-            </form>
+        <button type="submit"
+                class="btn btn-success"
+                onclick="return confirm('¿Está seguro de marcar la Denuncia como Inactiva?');">
+            <i class="bi bi-file-earmark-check me-1"></i>
+            Marcar denuncia como inactiva
+        </button>
+    </form>
+
+    <form asp-controller="EnviarNotificacionDenuncia"
+          asp-action="NotificarDenunciante"
+          method="post">
+
+        <input type="hidden" name="idDenuncia" value="@Model.idDenuncia" />
+
+        <button type="submit"
+                class="btn btn-primary"
+                onclick="return confirm('¿Desea notificar al denunciante el resultado de su denuncia?');">
+            <i class="bi bi-envelope-check me-1"></i>
+            Notificar al denunciante
+        </button>
+    </form>
+     <form asp-controller="EnviarNotificacionDenuncia"
+          asp-action="NotificarDenunciado"
+          method="post">
+
+        <input type="hidden" name="idDenuncia" value="@Model.idDenuncia" />
+
+        <button type="submit"
+                class="btn btn-warning"
+                onclick="return confirm('¿Desea notificar al denunciado y suspender momentaneamente el Evento?');">
+            <i class="bi bi-megaphone me-1"></i>
+            Notificar al denunciado
+        </button>
+    </form>
+
 </div>

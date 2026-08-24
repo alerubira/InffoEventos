@@ -50,7 +50,11 @@ public static class ServiceExtensions
 
         services.AddScoped<
             IDenunciaService,
-            DenunciaService>();    
+            DenunciaService>();
+
+         services.AddScoped<
+            IEnviarNotificacionDenunciaService,
+            EnviarNotificacionDenunciaService>();        
 
         services.AddScoped<
             ITipoPagoAuspicianteService,
