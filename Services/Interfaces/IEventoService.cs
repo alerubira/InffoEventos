@@ -11,6 +11,7 @@ namespace InffoEventos.Services.Interfaces
         Task<ResultadoOperacion<List<Evento>>> ObtenerEventosPorOrganizador();
         Task<ResultadoOperacion<Evento>> ObtenerEventoCompleto(int idEvento);
         Task<ResultadoOperacion<EventoPublicoVM>> ObtenerEventoPublico(string slug);
+        Task<ResultadoOperacion<List<Evento>>> ObtenerEventos();
         Task<ResultadoOperacion> ActualizarBanner(
             int idUsuario,
             IFormFile banner
@@ -22,6 +23,8 @@ namespace InffoEventos.Services.Interfaces
         Task<ResultadoOperacion<InformacionEntradasActualizadaDTO>> ActualizarInformacionEntradasEvento(InformacionEntradasVM vm);
         Task<ResultadoOperacion<ContactoEventoActualizdoDTO>> ActualizarContactoEvento(ContactoEventoVM vm);
         Task<ResultadoOperacion<UbicacionActualizdaDTO>> ActualizarUbicacionEvento(UbicacionVM vm);
+
+        Task<ResultadoOperacion> ActualizarEstadoEvento(EventoModificarEstadoVM vm);
         Task<ResultadoOperacion> PublicarEvento(int idEvento);    
         }
 }

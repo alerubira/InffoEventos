@@ -17,6 +17,7 @@ namespace InffoEventos.Services
         private readonly IUbicacionRepository _ubicacionRepository;
         private readonly IUsuarioActualService _usuarioActual;
          private readonly ITipoEventoService _tipoEventoService;
+         private readonly IEnviarNotificacionEstadoEventoService _enviarNotificacionEstado;
 
 
         public EventoService(
@@ -24,13 +25,15 @@ namespace InffoEventos.Services
             IEventoRepository eventoRepository,
             IUbicacionRepository ubicacionRepository,
             IUsuarioActualService usuarioActual,
-            ITipoEventoService tipoEventoService)
+            ITipoEventoService tipoEventoService,
+            IEnviarNotificacionEstadoEventoService enviarNotificacionEstado)
         {
             _context = context;
             _eventoRepository = eventoRepository;
             _ubicacionRepository = ubicacionRepository;
             _usuarioActual = usuarioActual;
             _tipoEventoService = tipoEventoService;
+            _enviarNotificacionEstado = enviarNotificacionEstado;
         }
 
         public async Task<ResultadoOperacion<int>> CrearBorradorAsync(
@@ -198,6 +201,17 @@ namespace InffoEventos.Services
                     MensajesSistema.ObjetoNoEncontrado);
             }
             return ResultadoOperacion<Evento>.Ok(evento);
+        }
+        public async Task<ResultadoOperacion<List<Evento>>> ObtenerEventos()
+        {
+            var eventos = await  _eventoRepository.ObtenerEventosAsync();
+            if(eventos==null|| eventos.Count==0 )
+            {
+                 return ResultadoOperacion<List<Evento>>.Fail(
+                    MensajesSistema.ObjetoNoEncontrado);
+            }
+
+            return ResultadoOperacion<List<Evento>>.Ok(eventos);
         }
         public async Task<ResultadoOperacion> ActualizarBanner( int idEvento,IFormFile banner)
         {
@@ -485,6 +499,37 @@ namespace InffoEventos.Services
                     provincia = vm.provincia,
                     pais = vm.pais
                 });
+        }
+        public async Task<ResultadoOperacion> ActualizarEstadoEvento(EventoModificarEstadoVM vm)
+        {
+           
+            if (!Enum.IsDefined(vm.estadoEvento))
+            {
+                return ResultadoOperacion.Fail("El estado del evento no es válido.");
+            }
+            var evento = await _eventoRepository.ObtenerEventoCompleto(vm.idEvento);
+            if (evento == null)
+            {
+                return ResultadoOperacion.Fail(MensajesSistema.ObjetoNoEncontrado);
+            }
+            if (evento.Usuario == null)
+            {
+                return ResultadoOperacion.Fail(MensajesSistema.ObjetoNoEncontrado);
+            }
+            evento.estadoEvento=vm.estadoEvento;
+            var edit=await _eventoRepository.ActualizarEventoAsync(evento);
+            if (!edit)
+            {
+                 return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
+            }
+            
+            var enviarEmail= await _enviarNotificacionEstado.EnviarNotificacionOrganizadorAsync(evento.titulo,evento.estadoEvento,evento.Usuario.email);
+            if (!enviarEmail.Exito)
+            {
+                 return ResultadoOperacion.Fail("El estado del evento se modificó correctamente, " +
+            "pero no fue posible enviar la notificación al organizador.");
+            }
+            return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
         public async Task<ResultadoOperacion> PublicarEvento(int idEvento)
         {

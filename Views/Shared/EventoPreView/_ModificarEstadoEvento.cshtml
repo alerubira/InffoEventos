@@ -1,0 +1,61 @@
+@model InffoEventos.Models.Evento;
+@using InffoEventos.Enums;
+<button type="button"
+        class="btn btn-primary btn-lg px-4 py-2 shadow-sm"
+        onclick="toggleFormulario('formEstadoEvento')">
+    <i class="bi bi-pencil-square me-2"></i>
+    Editar estado y Notificar
+</button>
+<div class="position-relative text-white">
+
+    <form asp-controller="Evento"
+        asp-action="ActualizarEstadoEvento"
+        method="post"
+        id="formEstadoEvento"
+        class="form-banner"
+        data-fetch="true">
+
+            <input type="hidden"
+                name="idEvento"
+                value="@Model.idEvento" />
+            
+    
+
+            <div class="mb-3">
+                            <label for="estadoEvento" class="form-label">
+                    Estado del Evento
+                </label>
+
+                <select id="estadoEvento"
+                        name="estadoEvento"
+                        class="form-select"
+                        required>
+
+                    @foreach (EstadoEvento estado in Enum.GetValues<EstadoEvento>())
+                    {
+                        <option value="@estado"
+                                selected="@(Model.estadoEvento == estado)">
+                            @estado
+                        </option>
+                    }
+
+                </select>
+            </div>
+             
+
+            <div class="d-flex gap-2 justify-content-center">
+                <button type="submit"
+                        class="btn btn-success btn-sm">
+                    Guardar
+                </button>
+
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        onclick="toggleFormulario('formEstadoEvento')">
+                    Cancelar
+                </button>
+            </div>
+
+    </form>
+
+</div>

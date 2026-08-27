@@ -103,7 +103,7 @@ namespace InffoEventos.Services
             try
             {
                 denuncia.Datos.activa = false;
-                evento.Datos.estadoEvento = EstadoEvento.PendientePublicacion;
+                evento.Datos.estadoEvento = EstadoEvento.Suspendido_Momentaneamente;
 
                 await _context.SaveChangesAsync();
 

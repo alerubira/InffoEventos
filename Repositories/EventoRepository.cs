@@ -67,6 +67,10 @@ namespace InffoEventos.Repositories
                 .Include(e => e.Auspiciantes)
                 .FirstOrDefaultAsync(e => e.slug == slug);
         }
+        public async Task<List<Evento>> ObtenerEventosAsync()
+        {
+             return await _context.Evento.ToListAsync();
+        }
         private IQueryable<Evento> EventosPublicados()
         {
             var ahora = DateTime.Now;

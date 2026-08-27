@@ -12,4 +12,5 @@ using InffoEventos.Models;
         Task<List<Evento>> ObtenerEventosPublicadosAsync();
 
         Task<Evento?> ObtenerPorSlugAsync(string slug);
+        Task<List<Evento>> ObtenerEventosAsync ();
     }

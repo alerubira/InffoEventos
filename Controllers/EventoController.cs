@@ -34,10 +34,16 @@ namespace InffoEventos.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+         [Authorize(Policy = "Administrador")]
+        public async Task<IActionResult> Index()
         { 
-           
-            return View();
+           var eventosResult=await _eventoService.ObtenerEventos();
+            if (!eventosResult.Exito)
+            {
+                 ModelState.AddModelError("", eventosResult.Mensaje ?? "Sin Eventos");
+                  return View();
+            }
+            return View(eventosResult.Datos);
         }
         [HttpGet]
         public async Task<IActionResult> IndexPersonal()
@@ -108,7 +114,7 @@ namespace InffoEventos.Controllers
                 var enlaceEvento =_eventoUrlService.GenerarEnlaceEvento(resultado.Datos.slug);
             if (!enlaceEvento.Exito)
             {
-                TempData["Error"] = resultado.Mensaje;
+                TempData["Error"] = enlaceEvento.Mensaje;
                 return RedirectToAction(nameof(IndexPersonal));
             }
                 ViewBag.EnlaceEvento=enlaceEvento.Datos;
@@ -117,6 +123,7 @@ namespace InffoEventos.Controllers
             return View(resultado.Datos);
         }  
          [HttpPost]
+         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarBannerEvento( int idEvento,IFormFile bannerEvento)
         {
             if (bannerEvento == null || bannerEvento.Length == 0)
@@ -136,6 +143,7 @@ namespace InffoEventos.Controllers
             return RedirectToAction(nameof(Preview), new { id = idEvento });
         } 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarDatosGeneralesEvento(DatosGeneralesEventoVM vm)
         {
            if (!ModelState.IsValid)
@@ -190,6 +198,7 @@ namespace InffoEventos.Controllers
             });
         } 
         [HttpPost] 
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarDescripcionEvento(DescripcionEventoVM vm)
         {
             if (!ModelState.IsValid)
@@ -236,6 +245,7 @@ namespace InffoEventos.Controllers
         
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarReglasIngreso(ReglasIngresoVM vm)
         {
             if (!ModelState.IsValid)
@@ -281,6 +291,7 @@ namespace InffoEventos.Controllers
             });
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarAccesibilidad(AccesibilidadVM vm)
         {
             if (!ModelState.IsValid)
@@ -326,6 +337,7 @@ namespace InffoEventos.Controllers
             });
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarInformacionEntradas (InformacionEntradasVM vm)
         {
             if (!ModelState.IsValid)
@@ -371,6 +383,7 @@ namespace InffoEventos.Controllers
             });
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarContactoEvento (ContactoEventoVM vm)
         {
             if (!ModelState.IsValid)
@@ -416,6 +429,7 @@ namespace InffoEventos.Controllers
             });
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarUbicacionEvento (UbicacionVM vm)
         {
             if (!ModelState.IsValid)
@@ -458,6 +472,44 @@ namespace InffoEventos.Controllers
                 exito = true,
                 mensaje = "Información de ubicación del evento actualizada correctamente.",
                 datos = resultado.Datos
+            });
+        }
+         [HttpPost]
+        [ValidateAntiForgeryToken]
+         [Authorize(Policy = "Administrador")]
+        public async Task<IActionResult> ActualizarEstadoEvento (EventoModificarEstadoVM vm)
+        {
+            
+            if (!ModelState.IsValid)
+            {
+                var errores = ModelState
+                    .Where(x => x.Value!.Errors.Any())
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    exito = false,
+                    errores
+                });
+            }
+ 
+            var result = await _eventoService.ActualizarEstadoEvento(vm);
+            if (!result.Exito)
+            {
+                return BadRequest(new
+                {
+                    exito = false,
+                    mensaje = result.Mensaje ?? "Error Estado del evento."
+                });
+            }
+               return Ok(new
+            {
+                exito = true,
+                mensaje = "Estado del evento actualizada correctamente.",
+                
             });
         }
         [HttpGet]

@@ -1,5 +1,6 @@
 @model InffoEventos.Models.Evento
 @using InffoEventos.Constants
+@using System.Security.Claims
 @using InffoEventos.Enums
 
 <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1100">
@@ -62,6 +63,11 @@
 @await Html.PartialAsync("EventoPreView/_OrganizadorEvento", Model)   
 @await Html.PartialAsync("EventoPreView/_AuspiciantesEvento", Model) 
 @await Html.PartialAsync("EventoPreView/_InfoContactoEvento", Model)
+
+@if (User.HasClaim(ClaimTypes.Role, RolesSistema.Administrador.ToString()))
+{
+    @await Html.PartialAsync("EventoPreView/_ModificarEstadoEvento", Model)
+}
 @section Scripts{
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/toggleFormulario.js" asp-append-version="true"></script>
