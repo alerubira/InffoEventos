@@ -5,7 +5,7 @@ function actualizarDatosGeneralesPreview(resultado, formulario) {
     toggleFormulario(formulario.id);
 }
 function actualizarDatosGenerales(resultado) {
-    console.log("Actualizando datos generales del evento en la vista previa:", resultado);
+   
     // Título
     document.getElementById("preViewTitulo").textContent =
         resultado.datos.titulo || "No Publicado";

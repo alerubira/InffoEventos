@@ -194,7 +194,7 @@ namespace InffoEventos.Controllers
                 exito = true,
                 mensaje = "Datos generales del evento actualizados correctamente.",
                 datos = resultado.Datos,
-                enlaceEvento.Datos
+                enlaceEvento= enlaceEvento.Datos
             });
         } 
         [HttpPost] 

@@ -30,12 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 if (resultado.errores) {
-
+                     console.log(resultado.errores);
                     mostrarErrores(this, resultado.errores);
                     return;
                 }
 
                 if (resultado.mensaje) {
+                    console.log(resultado.mensaje);
                     alert(resultado.mensaje);
                 }
 

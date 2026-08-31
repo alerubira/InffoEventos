@@ -567,9 +567,13 @@ namespace InffoEventos.Services
         private async Task<ResultadoOperacion<Evento>> ValidarActualizacion(int idEvento)
         {
              Evento? evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);
-            if (evento == null || evento.estadoEvento == EstadoEvento.Cancelado|| evento.estadoEvento == EstadoEvento.Vencido||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente)
+            if (evento == null )
             {
                 return ResultadoOperacion<Evento>.Fail(MensajesSistema.ObjetoNoEncontrado);
+            }
+            if( evento.estadoEvento == EstadoEvento.Cancelado|| evento.estadoEvento == EstadoEvento.Vencido||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente)
+            {
+                return ResultadoOperacion<Evento>.Fail("El Estado Actual de su Evento le impide Actualizar");
             }
 
             if (evento.idUsuario != _usuarioActual.IdUsuario)
