@@ -89,8 +89,15 @@ public static class ServiceExtensions
                     EnviarNotificacionEstadoEventoService>(); 
 
         services.AddScoped<
+                    IVencimientoEventoService,
+                    VencimientoEventoService>();             
+
+        services.AddScoped<
             IEventoUrlService,
-            EventoUrlService>();                
+            EventoUrlService>();  
+
+       services.AddHostedService<
+            VencimientoEventoBackgroundService>();                 
     
 
         services.AddScoped<

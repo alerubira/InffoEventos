@@ -10,5 +10,7 @@ namespace InffoEventos.ViewModels
          [Required]
         [Display(Name = "Estado del Evento")]
         public EstadoEvento estadoEvento { get; set; }
+
+        public MotivoVencimientoEvento? motivoVencimiento{ get; set; }
     }
 }

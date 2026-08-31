@@ -6,9 +6,7 @@ namespace InffoEventos.Services.Interfaces
     {
     
         Task<ResultadoOperacion> EnviarNotificacionOrganizadorAsync(
-            string titulo,EstadoEvento estado,string email);
+            string titulo,EstadoEvento estado,string email,MotivoVencimientoEvento? motivoVencimiento);
         
-       
-    
-    }
+       }
 }

@@ -523,7 +523,8 @@ namespace InffoEventos.Services
                  return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
             }
             
-            var enviarEmail= await _enviarNotificacionEstado.EnviarNotificacionOrganizadorAsync(evento.titulo,evento.estadoEvento,evento.Usuario.email);
+            var enviarEmail= await _enviarNotificacionEstado.EnviarNotificacionOrganizadorAsync(
+                evento.titulo,evento.estadoEvento,evento.Usuario.email,vm.motivoVencimiento);
             if (!enviarEmail.Exito)
             {
                  return ResultadoOperacion.Fail("El estado del evento se modificó correctamente, " +

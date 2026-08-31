@@ -17,9 +17,9 @@ namespace InffoEventos.Services
             _emailService = emailService;
         }
         public async Task<ResultadoOperacion> EnviarNotificacionOrganizadorAsync(
-            string titulo,EstadoEvento estado,string email)
+            string titulo,EstadoEvento estado,string email,MotivoVencimientoEvento? motivoVencimiento)
         {
-            var (asunto,cuerpo) =ConstruirEmailNotificacionEstado(titulo,estado);
+            var (asunto,cuerpo) =ConstruirEmailNotificacionEstado(titulo,estado,motivoVencimiento);
              try
             {
                 await _emailService.EnviarEmailAsync(
@@ -37,7 +37,8 @@ namespace InffoEventos.Services
         } 
         private (string Asunto, string Cuerpo) ConstruirEmailNotificacionEstado(
                 string titulo,
-                EstadoEvento estado)
+                EstadoEvento estado,
+                MotivoVencimientoEvento? motivoVencimiento)
             {
                 string asunto;
                 string mensaje;
@@ -66,20 +67,52 @@ namespace InffoEventos.Services
 
                     case EstadoEvento.Vencido:
 
-                        asunto = $"Su evento ha finalizado - {titulo}";
+                    asunto = $"Su evento ha vencido - {titulo}";
 
-                        mensaje = $@"
-                            Le informamos que el evento <strong>{titulo}</strong>
-                            ha pasado al estado <strong>Vencido</strong>.";
+                    switch (motivoVencimiento)
+                    {
+                        case MotivoVencimientoEvento.FechaEvento:
 
-                        detalle = @"
-                            El evento ya ha alcanzado su fecha de realización y, por este
-                            motivo, dejará de considerarse un evento vigente en la plataforma.";
+                            mensaje = $@"
+                                Le informamos que el evento <strong>{titulo}</strong>
+                                ha pasado al estado <strong>Vencido</strong> debido a que
+                                la fecha programada para su realización ya ha finalizado.";
 
-                        colorFondo = "#e2e3e5";
-                        colorBorde = "#d6d8db";
+                            detalle = @"
+                                La fecha del evento ya ha pasado y, por este motivo,
+                                el evento dejará de considerarse vigente en la plataforma.";
 
-                        break;
+                            break;
+
+                        case MotivoVencimientoEvento.FinPublicacion:
+
+                            mensaje = $@"
+                                Le informamos que el evento <strong>{titulo}</strong>
+                                ha pasado al estado <strong>Vencido</strong> debido a que
+                                ha finalizado el período de publicación contratado.";
+
+                            detalle = @"
+                                El período durante el cual el evento podía permanecer
+                                publicado en la plataforma ha finalizado.";
+
+                            break;
+
+                        default:
+
+                            mensaje = $@"
+                                Le informamos que el evento <strong>{titulo}</strong>
+                                ha pasado al estado <strong>Vencido</strong>.";
+
+                            detalle = @"
+                                El evento ya no se encuentra vigente en la plataforma.";
+
+                            break;
+                    }
+
+                    colorFondo = "#e2e3e5";
+                    colorBorde = "#d6d8db";
+
+                    break;
 
                     case EstadoEvento.Cancelado:
 

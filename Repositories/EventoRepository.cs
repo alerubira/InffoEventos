@@ -84,5 +84,30 @@ namespace InffoEventos.Repositories
                     e.fechaInicioPublicacion.Value <= ahora &&
                     e.fechaFinPublicacion.Value >= ahora);
         }
+
+        public async Task<List<Evento>> ObtenerEventosPublicadosVencidosPorFechaEventoAsync()
+        {
+            var fechaActual = DateTime.Now.Date;
+
+            return await _context.Evento
+                .Where(e =>
+                    e.estadoEvento == EstadoEvento.Publicado &&
+                    e.fechaEvento < fechaActual)
+                .ToListAsync();
+        }
+
+        public async Task<List<Evento>> ObtenerEventosPublicadosVencidosPorFinPublicacionAsync()
+        {
+            var fechaActual = DateTime.Now.Date;
+
+            return await _context.Evento
+                .Where(e =>
+                    e.estadoEvento == EstadoEvento.Publicado &&
+                    (
+                        e.fechaFinPublicacion == null ||
+                        e.fechaFinPublicacion.Value.Date < fechaActual
+                    ))
+                .ToListAsync();
+        }
     }
 }

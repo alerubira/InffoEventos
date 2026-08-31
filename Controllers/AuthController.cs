@@ -199,7 +199,7 @@ namespace InffoEventos.Controllers
                 CookieAuthenticationDefaults.AuthenticationScheme,
                 claimsPrincipal);
 
-            return RedirectToAction("Index", "Evento");
+            return RedirectToAction("Index", "Home");
         }
 
         // -----------------------
