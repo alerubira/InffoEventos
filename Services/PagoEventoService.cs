@@ -196,7 +196,9 @@ namespace InffoEventos.Services
                 evento.estadoEvento =
                 EstadoEvento.PendientePublicacion;    
             }
-            else if (evento.estadoEvento == EstadoEvento.Publicado|| evento.estadoEvento== EstadoEvento.PendientePublicacion)
+            else if (evento.estadoEvento == EstadoEvento.Publicado||
+             evento.estadoEvento== EstadoEvento.PendientePublicacion ||
+             evento.estadoEvento== EstadoEvento.Vencido)
             {
                 evento.fechaFinPublicacion = (
                     evento.fechaFinPublicacion.HasValue &&
