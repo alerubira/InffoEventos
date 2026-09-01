@@ -249,7 +249,7 @@ namespace InffoEventos.Services
         }
         public async Task<ResultadoOperacion<DatosGeneralesActualizadosDTO>> ActualizarDatosGeneralesEvento(DatosGeneralesEventoVM vm)
         {
-            var valid = await ValidarActualizacion(vm.idEvento);
+            var valid = await ValidarActualizacion(vm.idEvento, permitirVencido: true);
             if (!valid.Exito)
             {
                 return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Fail(valid.Mensaje!);
@@ -260,7 +260,24 @@ namespace InffoEventos.Services
                     return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Fail(
                         "La fecha del evento no puede ser anterior a la fecha actual.");
                 }
-            if(vm.precioEntrada < 0)
+           
+            if(evento.estadoEvento==EstadoEvento.Vencido)
+            {
+                evento.fechaEvento = vm.fechaEvento;
+                 await _eventoRepository.ActualizarEventoAsync(evento);
+                return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Ok(new DatosGeneralesActualizadosDTO
+                {
+                    Titulo = evento.titulo,
+                    Slug = evento.slug,
+                    FechaEvento = evento.fechaEvento,
+                    HoraEvento = evento.horaEvento,
+                    PrecioEntrada = evento.precioEntrada,
+                    IdTipoEvento = evento.idTipoEvento,
+                    TipoEvento = evento.TipoEvento?.nombre ?? string.Empty
+                });
+
+            } 
+             if(vm.precioEntrada < 0)
                 {
                     return ResultadoOperacion<DatosGeneralesActualizadosDTO>.Fail(
                         "El precio de entrada no puede ser negativo.");
@@ -534,7 +551,7 @@ namespace InffoEventos.Services
         }
         public async Task<ResultadoOperacion> PublicarEvento(int idEvento)
         {
-            var valid = await ValidarActualizacion(idEvento);
+            var valid = await ValidarActualizacion(idEvento,permitirVencido:true);
             if (!valid.Exito)
             {
                 return ResultadoOperacion.Fail(valid.Mensaje!);
@@ -548,10 +565,7 @@ namespace InffoEventos.Services
             {
                 return ResultadoOperacion.Fail("No se puede publicar un evento cancelado.");
             }
-            if(evento.estadoEvento == EstadoEvento.Vencido)
-            {
-                return ResultadoOperacion.Fail("No se puede publicar un evento vencido.");
-            }
+           
             if(evento.fechaEvento.Date < DateTime.Today)
             {
                 return ResultadoOperacion.Fail("No se puede publicar un evento cuya fecha ya ha pasado.");
@@ -564,14 +578,17 @@ namespace InffoEventos.Services
             await _eventoRepository.ActualizarEventoAsync(evento);
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
-        private async Task<ResultadoOperacion<Evento>> ValidarActualizacion(int idEvento)
+        private async Task<ResultadoOperacion<Evento>> ValidarActualizacion(int idEvento,
+        bool permitirVencido = false)
         {
              Evento? evento = await _eventoRepository.ObtenerEventoCompleto(idEvento);
             if (evento == null )
             {
                 return ResultadoOperacion<Evento>.Fail(MensajesSistema.ObjetoNoEncontrado);
             }
-            if( evento.estadoEvento == EstadoEvento.Cancelado|| evento.estadoEvento == EstadoEvento.Vencido||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente)
+            if( evento.estadoEvento == EstadoEvento.Cancelado|| 
+             (!permitirVencido && evento.estadoEvento == EstadoEvento.Vencido)
+            ||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente)
             {
                 return ResultadoOperacion<Evento>.Fail("El Estado Actual de su Evento le impide Actualizar");
             }
