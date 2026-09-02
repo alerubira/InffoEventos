@@ -1,0 +1,105 @@
+@model InffoEventos.ViewModels.NotificacionesEventoVM
+
+@{
+    ViewData["Title"] = "Notificaciones";
+}
+
+<div class="text-center mb-4">
+    <h2>Notificaciones</h2>
+    <h4 class="text-muted">@Model.nombreEvento</h4>
+
+    <a class="btn btn-primary mt-3"
+       asp-controller="Notificacion"
+       asp-action="Create"
+       asp-route-idEvento="@Model.idEvento">
+        <i class="fa-solid fa-bell me-2"></i>
+        Nueva notificación
+    </a>
+</div>
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["Exito"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["Error"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values
+            .SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+  @if (!Model.Notificaciones.Any())
+        {
+            <div class="alert alert-info">
+                Todavía no hay Notificaciones de este Evento.
+            </div>
+        }
+
+<div class="d-flex justify-content-center">
+    <table class="table mt-3 w-auto table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Identificacion Interna</th>
+                <th>Mensage</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var Notificacion in Model.Notificaciones)
+                {
+                    <tr>
+                        <td>
+                            @Notificacion.idNotificacion
+                        </td>
+                       <td>
+                            @Notificacion.mensaje
+                        </td>
+                        <td>
+                            @Notificacion.fecha
+                        </td>
+                       
+                        <td>
+                            <div class="btn-group" role="group">
+                            
+                                <a class="btn btn-outline-secondary"
+                                    asp-controller="Notificacion"
+                                    asp-action="Edit"
+                                    asp-route-idNotificacion="@Notificacion.idNotificacion"
+                                    title="Editar o eliminar notificación">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                
+                            </div>
+                        </td>
+                    </tr>    
+                }
+            </tbody>
+        
+    </table>
+</div>

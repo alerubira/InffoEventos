@@ -8,6 +8,32 @@
      <h2>Mis Eventos</h2>
 
 </div>
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["Exito"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["Error"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
 
 
 <div class="d-flex justify-content-center">
@@ -53,6 +79,13 @@
                                     asp-route-id="@evento.idEvento" 
                                     title="Vista Previa">
                                     <i class="fa-solid fa-eye"></i>
+                            </a>
+                           <a class="btn btn-outline-primary"
+                                asp-controller="Notificacion"
+                                asp-action="Index"
+                                asp-route-idEvento="@evento.idEvento"
+                                title="Gestionar notificaciones">
+                                <i class="fa-solid fa-bell"></i>
                             </a>
                            
                             

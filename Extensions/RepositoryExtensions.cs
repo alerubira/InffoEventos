@@ -62,7 +62,11 @@ public static class RepositoryExtensions
             PagoAuspicianteRepository>(); 
         services.AddScoped<
             IAuspicianteRepository,
-            AuspicianteRepository>();            
+            AuspicianteRepository>(); 
+
+        services.AddScoped<
+            INotificacionRepository,
+            NotificacionRepository>();               
 
         return services;
     }

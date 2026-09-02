@@ -94,7 +94,11 @@ public static class ServiceExtensions
 
         services.AddScoped<
             IEventoUrlService,
-            EventoUrlService>();  
+            EventoUrlService>(); 
+
+         services.AddScoped<
+            INotificacionService,
+            NotificacionService>();      
 
        services.AddHostedService<
             VencimientoEventoBackgroundService>();                 

@@ -53,7 +53,8 @@
                                 Continuar con la publicación
                             </a>
                         }
-                  @if(Model.estadoEvento==EstadoEvento.PendientePublicacion)
+                  @if(Model.estadoEvento==EstadoEvento.PendientePublicacion||
+                       Model.estadoEvento==EstadoEvento.Vencido)
                         {
                                 <a asp-controller="Evento"
                                         asp-action="Publicar"
@@ -63,7 +64,9 @@
                                             Publicar Evento
                                 </a>
                         }
-                    @if(Model.estadoEvento==EstadoEvento.Publicado||Model.estadoEvento==EstadoEvento.PendientePublicacion)
+                    @if(Model.estadoEvento==EstadoEvento.Publicado||
+                    Model.estadoEvento==EstadoEvento.PendientePublicacion||
+                    Model.estadoEvento==EstadoEvento.Vencido)
                          {
                                     <a asp-controller="PagoEvento"
                                         asp-action="Create"

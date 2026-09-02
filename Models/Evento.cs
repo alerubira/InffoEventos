@@ -99,6 +99,8 @@ namespace InffoEventos.Models
         public ICollection<PagoEvento> PagosEvento { get; set; } = new List<PagoEvento>();
         public ICollection<Auspiciante> Auspiciantes { get; set; }
        = new List<Auspiciante>();
+       public ICollection<Notificacion> Notificaciones { get; set; }
+      = new List<Notificacion>();
 
         #endregion
     }
