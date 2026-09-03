@@ -4,7 +4,7 @@
 
 Esta funcionalidad permite a un usuario con rol de **Organizador** administrar las notificaciones internas de cada uno de sus eventos publicados. Una notificación contiene un mensaje de hasta 200 caracteres y la fecha en que fue creada.
 
-Las notificaciones de este módulo son registros almacenados en la base de datos; esta funcionalidad no realiza envíos por correo electrónico.
+Las notificaciones de este módulo son registros almacenados en la base de datos; esta funcionalidad no realiza envíos por correo electrónico. Además de administrarlas, el organizador puede publicarlas para que sean consultadas desde la vista pública de su evento.
 
 ## Acceso y reglas de autorización
 
@@ -59,6 +59,20 @@ La acción `POST /Notificacion/Edit` mantiene la fecha original en modo de solo 
 
 La acción `POST /Notificacion/Delete` obtiene primero el registro para validar la propiedad de su evento y, si la validación es satisfactoria, lo elimina. La interfaz advierte que esta acción no se puede deshacer.
 
+## Visualización pública
+
+Las notificaciones de un evento publicado se muestran en su página pública (`/eventos/{slug}`) mediante un botón con una campana. El control se presenta únicamente cuando el evento tiene notificaciones.
+
+Al seleccionar la campana, se despliega un panel que contiene:
+
+- La cantidad total de notificaciones.
+- El mensaje de cada notificación.
+- La fecha y hora de creación, en formato `dd/MM/yyyy HH:mm`.
+
+Las notificaciones se ordenan de la más reciente a la más antigua. El panel admite desplazamiento vertical cuando supera su altura máxima, evitando que afecte la navegación de la página.
+
+Para no exponer datos de administración, la vista pública utiliza `NotificacionPublicaVM`, que solo contiene el mensaje y la fecha de cada registro.
+
 ## Arquitectura
 
 | Capa | Componente | Responsabilidad |
@@ -67,6 +81,7 @@ La acción `POST /Notificacion/Delete` obtiene primero el registro para validar 
 | Controlador | `NotificacionController` | Recibe las solicitudes HTTP, muestra errores de validación y redirige al listado correspondiente. |
 | Servicio | `NotificacionService` | Aplica las reglas de negocio y autorización mediante `IUsuarioActualService` e `IEventoRepository`. |
 | Persistencia | `NotificacionRepository` | Ejecuta las operaciones CRUD con `AppDbContext`. |
+| Vista pública | `EventoRepository`, `EventoService`, `EventoPublicoVM` y `_NotificacionesEvento.cshtml` | Carga, prepara y presenta las notificaciones asociadas a un evento público. |
 
 Las respuestas entre capas utilizan `ResultadoOperacion` y `ResultadoOperacion<T>`, permitiendo devolver tanto el resultado de la operación como un mensaje apto para la interfaz.
 
