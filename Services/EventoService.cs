@@ -160,6 +160,15 @@ namespace InffoEventos.Services
                         DatosComplementarios = a.datosComplementarios,
                         Imagen = a.imagen
                     })
+                    .ToList(),
+
+                Notificaciones = evento.Notificaciones
+                    .OrderByDescending(n => n.fecha)
+                    .Select(n => new NotificacionPublicaVM
+                    {
+                        Mensaje = n.mensaje,
+                        Fecha = n.fecha
+                    })
                     .ToList()
             };
             

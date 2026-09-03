@@ -74,11 +74,11 @@
                 @foreach (var Notificacion in Model.Notificaciones)
                 {
                     <tr>
-                        <td>
+                        <td> 
                             @Notificacion.idNotificacion
                         </td>
                        <td>
-                            @Notificacion.mensaje
+                           <div class="texto-acomodado small"> @Notificacion.mensaje</div>
                         </td>
                         <td>
                             @Notificacion.fecha

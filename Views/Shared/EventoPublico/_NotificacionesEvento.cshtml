@@ -1,0 +1,46 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@if (Model.Notificaciones.Any())
+{
+    <div class="d-flex justify-content-end mb-4">
+        <div class="dropdown">
+            <button class="btn btn-light border shadow-sm position-relative rounded-circle"
+                    type="button"
+                    id="notificacionesDropdown"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    aria-label="Ver notificaciones">
+                <i class="bi bi-bell-fill fs-5 text-primary"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    @Model.Notificaciones.Count
+                    <span class="visually-hidden">notificaciones</span>
+                </span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0"
+                 aria-labelledby="notificacionesDropdown"
+                 style="width: min(360px, calc(100vw - 2rem)); max-height: 420px; overflow-y: auto;">
+                <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-light">
+                    <span class="fw-semibold">
+                        <i class="bi bi-bell me-2 text-primary"></i>
+                        Notificaciones
+                    </span>
+                    <span class="badge text-bg-primary rounded-pill">
+                        @Model.Notificaciones.Count
+                    </span>
+                </div>
+
+                @foreach (var notificacion in Model.Notificaciones)
+                {
+                    <div class="px-3 py-3 border-bottom">
+                        <div class="texto-acomodado small">@notificacion.Mensaje</div>
+                        <small class="text-muted d-block mt-2">
+                            <i class="bi bi-clock me-1"></i>
+                            @notificacion.Fecha.ToString("dd/MM/yyyy HH:mm")
+                        </small>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
