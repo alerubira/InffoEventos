@@ -1,0 +1,59 @@
+@model InffoEventos.ViewModels.ConfirmarSuscripcionVM
+
+@{
+    ViewData["Title"] = "Confirmar inscripción";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-check fs-1 text-primary"></i>
+                        <h1 class="h3 fw-bold mt-2">Confirmá tu email</h1>
+                        <p class="text-muted mb-0">
+                            Enviamos un código de 6 dígitos a <strong>@Model.Email</strong>.
+                        </p>
+                    </div>
+
+                    @if (TempData["Exito"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["Exito"]</div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">@TempData["Error"]</div>
+                    }
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <form asp-action="ConfirmarCodigo" method="post">
+                        <input asp-for="Email" type="hidden" />
+
+                        <div class="mb-4">
+                            <label asp-for="Codigo" class="form-label fw-semibold">Código de verificación</label>
+                            <input asp-for="Codigo"
+                                   class="form-control form-control-lg text-center"
+                                   inputmode="numeric"
+                                   autocomplete="one-time-code"
+                                   maxlength="6"
+                                   placeholder="000000" />
+                            <span asp-validation-for="Codigo" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Confirmar inscripción</button>
+                    </form>
+
+                    <form asp-action="ReenviarCodigo" method="post" class="text-center mt-3">
+                        <button type="submit" class="btn btn-link">Reenviar código</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

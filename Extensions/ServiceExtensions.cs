@@ -100,6 +100,10 @@ public static class ServiceExtensions
             INotificacionService,
             NotificacionService>();      
 
+        services.AddScoped<
+            ISuscripcionEventoService,
+            SuscripcionEventoService>();
+
        services.AddHostedService<
             VencimientoEventoBackgroundService>();                 
     

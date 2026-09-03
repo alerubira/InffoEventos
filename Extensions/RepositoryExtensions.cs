@@ -68,6 +68,10 @@ public static class RepositoryExtensions
             INotificacionRepository,
             NotificacionRepository>();               
 
+        services.AddScoped<
+            ISuscripcionEventoRepository,
+            SuscripcionEventoRepository>();
+
         return services;
     }
 }
