@@ -54,5 +54,14 @@ namespace InffoEventos.Repositories
                 throw;
             }
         }
+
+        public async Task<List<string>> ObtenerEmailsPorEventoAsync(int idEvento)
+        {
+            return await _context.SuscriptorEvento
+                .Where(se => se.idEvento == idEvento)
+                .Select(se => se.Suscriptor!.email)
+                .Distinct()
+                .ToListAsync();
+        }
     }
 }

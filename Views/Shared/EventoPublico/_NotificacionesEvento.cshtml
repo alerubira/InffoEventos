@@ -1,8 +1,9 @@
 @model InffoEventos.ViewModels.EventoPublicoVM
 
-@if (Model.Notificaciones.Any())
-{
-    <div class="d-flex justify-content-end mb-4">
+<div id="notificacionesEvento"
+     class="d-flex justify-content-end mb-4"
+     data-evento-id="@Model.IdEvento"
+     aria-live="polite">
         <div class="dropdown">
             <button class="btn btn-light border shadow-sm position-relative rounded-circle"
                     type="button"
@@ -11,7 +12,8 @@
                     aria-expanded="false"
                     aria-label="Ver notificaciones">
                 <i class="bi bi-bell-fill fs-5 text-primary"></i>
-                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                <span id="contadorNotificaciones"
+                      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger @(Model.Notificaciones.Any() ? "" : "d-none")">
                     @Model.Notificaciones.Count
                     <span class="visually-hidden">notificaciones</span>
                 </span>
@@ -25,22 +27,30 @@
                         <i class="bi bi-bell me-2 text-primary"></i>
                         Notificaciones
                     </span>
-                    <span class="badge text-bg-primary rounded-pill">
+                    <span id="contadorNotificacionesMenu" class="badge text-bg-primary rounded-pill">
                         @Model.Notificaciones.Count
                     </span>
                 </div>
 
-                @foreach (var notificacion in Model.Notificaciones)
-                {
-                    <div class="px-3 py-3 border-bottom">
+                <div id="listaNotificaciones">
+                    @if (!Model.Notificaciones.Any())
+                    {
+                        <div id="sinNotificaciones" class="px-3 py-4 text-center text-muted small">
+                            Todavía no hay notificaciones para este evento.
+                        </div>
+                    }
+
+                    @foreach (var notificacion in Model.Notificaciones)
+                    {
+                        <div class="notificacion-item px-3 py-3 border-bottom">
                         <div class="texto-acomodado small">@notificacion.Mensaje</div>
                         <small class="text-muted d-block mt-2">
                             <i class="bi bi-clock me-1"></i>
                             @notificacion.Fecha.ToString("dd/MM/yyyy HH:mm")
                         </small>
                     </div>
-                }
+                    }
+                </div>
             </div>
         </div>
-    </div>
-}
+</div>

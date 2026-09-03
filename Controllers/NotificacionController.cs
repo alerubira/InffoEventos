@@ -53,6 +53,7 @@ namespace InffoEventos.Controllers
                 return View(model);
             }
 
+            TempData["Exito"] = resultado.Mensaje;
             return RedirectToAction(nameof(Index), new { idEvento = model.idEvento });
         }
          [HttpGet]

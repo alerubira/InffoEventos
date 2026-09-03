@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddSignalR();
 
 builder.Services.AddDatabaseConfiguration(
     builder.Configuration);
@@ -45,6 +46,7 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<InffoEventos.Hubs.NotificacionHub>("/hubs/notificaciones");
 
 app.MapStaticAssets();
 

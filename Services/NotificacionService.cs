@@ -13,14 +13,17 @@ namespace InffoEventos.Services
         private readonly INotificacionRepository _notificacionRepository;
         private readonly IUsuarioActualService _usuarioActual;
         private readonly  IEventoRepository _eventoRepository;
+        private readonly IEnviarNotificacionSuscriptoresService _enviarNotificacionSuscriptores;
 
         public NotificacionService(INotificacionRepository notificacionRepository,
         IUsuarioActualService usuarioActualService,
-        IEventoRepository eventoRepository)
+        IEventoRepository eventoRepository,
+        IEnviarNotificacionSuscriptoresService enviarNotificacionSuscriptores)
         {
             _notificacionRepository = notificacionRepository;
             _usuarioActual = usuarioActualService;
             _eventoRepository = eventoRepository;
+            _enviarNotificacionSuscriptores = enviarNotificacionSuscriptores;
         }
         public async Task<ResultadoOperacion<Notificacion>> CrearNotificacion(Notificacion model)
         {
@@ -31,8 +34,20 @@ namespace InffoEventos.Services
             var result = await _notificacionRepository.CrearNotificacion(model);
             if(result == null)
                 return ResultadoOperacion<Notificacion>.Fail(MensajesSistema.ErrorAlGuardar);
-                   
-            return ResultadoOperacion<Notificacion>.Ok(model,MensajesSistema.EXITO);
+
+            var envio = await _enviarNotificacionSuscriptores
+                .EnviarAsync(autorizado.Datos!, model);
+
+            if (!envio.Exito)
+            {
+                return ResultadoOperacion<Notificacion>.Ok(
+                    model,
+                    "Notificación creada, pero " + envio.Mensaje);
+            }
+
+            return ResultadoOperacion<Notificacion>.Ok(
+                model,
+                "Notificación creada y enviada a los suscriptores.");
         }
         public async Task<ResultadoOperacion<Notificacion>> ModificarNotificacion(Notificacion model)
         {

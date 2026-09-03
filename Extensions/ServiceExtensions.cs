@@ -101,6 +101,10 @@ public static class ServiceExtensions
             NotificacionService>();      
 
         services.AddScoped<
+            IEnviarNotificacionSuscriptoresService,
+            EnviarNotificacionSuscriptoresService>();
+
+        services.AddScoped<
             ISuscripcionEventoService,
             SuscripcionEventoService>();
 
