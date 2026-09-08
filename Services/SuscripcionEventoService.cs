@@ -57,7 +57,7 @@ namespace InffoEventos.Services
 
             try
             {
-                await _suscripcionRepository.VincularSuscriptorAsync(email, suscripcion.IdEvento);
+                await _suscripcionRepository.VincularSuscriptorAsync(suscripcion);
                 return ResultadoOperacion.Ok("Te inscribiste al evento correctamente.");
             }
             catch

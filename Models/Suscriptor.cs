@@ -16,5 +16,7 @@ namespace InffoEventos.Models
 
         public ICollection<SuscriptorEvento> Suscripciones { get; set; }
             = new List<SuscriptorEvento>();
+        public ICollection<SuscripcionPush> SuscripcionesPush { get; set; }
+            = new List<SuscripcionPush>();    
     }
 }

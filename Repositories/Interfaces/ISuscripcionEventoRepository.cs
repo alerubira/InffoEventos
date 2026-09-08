@@ -1,8 +1,9 @@
+using InffoEventos.ViewModels;
 namespace InffoEventos.Repositories.Interfaces
 {
     public interface ISuscripcionEventoRepository
     {
-        Task VincularSuscriptorAsync(string email, int idEvento);
+        Task VincularSuscriptorAsync(SuscripcionEventoVM suscripcion);
         Task<List<string>> ObtenerEmailsPorEventoAsync(int idEvento);
     }
 }

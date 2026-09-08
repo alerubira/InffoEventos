@@ -1,52 +1,90 @@
 @model InffoEventos.ViewModels.SuscripcionEventoVM
 
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+
 @{
     ViewData["Title"] = "Inscribirme al evento";
 }
+
+<meta name="vapid-public-key"
+      content="@Configuration["Vapid:PublicKey"]" />
 
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
             <div class="card border-0 shadow-sm">
                 <div class="card-body p-4 p-md-5">
+
                     <div class="text-center mb-4">
                         <i class="bi bi-envelope-check fs-1 text-primary"></i>
-                        <h1 class="h3 fw-bold mt-2">Inscribirme al evento</h1>
+
+                        <h1 class="h3 fw-bold mt-2">
+                            Inscribirme al evento
+                        </h1>
+
                         <p class="text-muted mb-0">
                             Recibí novedades de <strong>@Model.NombreEvento</strong>.
                         </p>
                     </div>
 
-                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger"
+                         role="alert"></div>
 
-                    <form asp-action="Crear" method="post">
+                    <form asp-action="Crear" method="post" id="formSuscripcion">
+
                         <input asp-for="IdEvento" type="hidden" />
                         <input asp-for="NombreEvento" type="hidden" />
                         <input asp-for="SlugEvento" type="hidden" />
+                        <input asp-for="Endpoint" type="hidden" />
+                        <input asp-for="P256dh" type="hidden" />
+                        <input asp-for="Auth" type="hidden" />
 
                         <div class="mb-4">
-                            <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold">
+                                Email
+                            </label>
+
                             <input asp-for="Email"
                                    class="form-control"
                                    type="email"
                                    autocomplete="email"
                                    placeholder="nombre@ejemplo.com" />
-                            <span asp-validation-for="Email" class="text-danger small"></span>
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger small"></span>
+
                             <div class="form-text">
                                 Te enviaremos un código numérico para verificar tu email.
                             </div>
                         </div>
 
+                        <div id="mensajeNotificaciones"
+                             class="alert alert-warning d-none"
+                             role="alert">
+                        </div>
+
                         <div class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+
                             <a asp-controller="Evento"
                                asp-action="Ver"
                                asp-route-slug="@Model.SlugEvento"
-                               class="btn btn-outline-secondary">Cancelar</a>
-                            <button type="submit" class="btn btn-primary">
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit"
+                                    id="btnEnviarCodigo"
+                                    class="btn btn-primary">
                                 Enviar código
                             </button>
+
                         </div>
+
                     </form>
+
                 </div>
             </div>
         </div>
@@ -55,4 +93,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/push-notifications.js"></script>
 }
