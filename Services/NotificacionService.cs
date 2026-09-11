@@ -36,7 +36,7 @@ namespace InffoEventos.Services
                 return ResultadoOperacion<Notificacion>.Fail(MensajesSistema.ErrorAlGuardar);
 
             var envio = await _enviarNotificacionSuscriptores
-                .EnviarAsync(autorizado.Datos!, model);
+                .EnviarAsync(autorizado.Datos!, model,SituacionNotificacion.Crear);
 
             if (!envio.Exito)
             {
@@ -57,6 +57,16 @@ namespace InffoEventos.Services
             var result = await _notificacionRepository.EditarNotificacion(model);
             if(result == null)
                 return ResultadoOperacion<Notificacion>.Fail(MensajesSistema.ErrorAlGuardar);
+            var envio = await _enviarNotificacionSuscriptores
+                .EnviarAsync(autorizado.Datos!, model,SituacionNotificacion.Editar);
+
+            if (!envio.Exito)
+            {
+                return ResultadoOperacion<Notificacion>.Ok(
+                    model,
+                    "Notificación editada, pero " + envio.Mensaje);
+            }
+    
             return ResultadoOperacion<Notificacion>.Ok(model,MensajesSistema.EXITO);
         }
         public async Task<ResultadoOperacion> EliminarNotificacion(int idNotificacion)
@@ -67,9 +77,19 @@ namespace InffoEventos.Services
               var autorizado= await ValidarNotificacion(notificacion.idEvento);
             if (!autorizado.Exito)
                  return ResultadoOperacion<Notificacion>.Fail(MensajesSistema.NoAutorizado);
+
             var result = await _notificacionRepository.EliminarNotificacion(idNotificacion);
             if(!result)
                 return ResultadoOperacion<Notificacion>.Fail(MensajesSistema.ErrorAlGuardar);
+             var envio = await _enviarNotificacionSuscriptores
+                .EnviarAsync(autorizado.Datos!, notificacion,SituacionNotificacion.Eliminar);
+
+            if (!envio.Exito)
+            {
+                return ResultadoOperacion<Notificacion>.Ok(
+                    notificacion,
+                    "Notificación eliminada, pero " + envio.Mensaje);
+            }
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         
         }

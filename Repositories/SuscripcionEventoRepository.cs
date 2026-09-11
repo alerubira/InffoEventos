@@ -94,5 +94,13 @@ namespace InffoEventos.Repositories
                 .Distinct()
                 .ToListAsync();
         }
+        public async Task<List<SuscripcionPush>> ObtenerSuscripcionesPushPorEventoAsync(
+            int idEvento)
+        {
+            return await _context.SuscriptorEvento
+                .Where(se => se.idEvento == idEvento)
+                .SelectMany(se => se.Suscriptor!.SuscripcionesPush)
+                .ToListAsync();
+        }
     }
 }

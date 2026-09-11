@@ -30,7 +30,7 @@ Si una condición deja de cumplirse, el visitante es redirigido a la página pú
 4. La solicitud pendiente (email, evento y *slug*) se guarda temporalmente en sesión.
 5. El visitante ingresa el código en `Views/SuscripcionEvento/ConfirmarCodigo.cshtml`.
 6. El código se valida y se marca como usado.
-7. El suscriptor se crea o recupera y se vincula al evento.
+7. El suscriptor se crea o recupera, se vincula al evento y se registra la suscripción Web Push.
 8. La sesión pendiente se elimina y el visitante vuelve a la página pública con un mensaje de éxito.
 
 La pantalla de confirmación permite reenviar el código mientras la sesión siga vigente.

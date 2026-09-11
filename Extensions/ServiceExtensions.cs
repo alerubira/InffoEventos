@@ -108,6 +108,10 @@ public static class ServiceExtensions
             ISuscripcionEventoService,
             SuscripcionEventoService>();
 
+        services.AddScoped<
+            IWebPushService,
+            WebPushService>();    
+
        services.AddHostedService<
             VencimientoEventoBackgroundService>();                 
     

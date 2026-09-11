@@ -61,6 +61,12 @@
                 mensaje.className = "texto-acomodado small";
                 mensaje.textContent = notificacion.mensaje ?? notificacion.Mensaje;
 
+                if(notificacion.titulo) {
+                    const titulo = document.createElement("strong");
+                    titulo.textContent = notificacion.titulo;
+                     item.append(titulo);
+                }
+
                 const fechaTexto = document.createElement("small");
                 fechaTexto.className = "text-muted d-block mt-2";
                 fechaTexto.innerHTML = '<i class="bi bi-clock me-1"></i>' +

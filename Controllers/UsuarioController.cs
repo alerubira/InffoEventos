@@ -68,7 +68,7 @@ namespace InffoEventos.Controllers
             return RedirectToAction(nameof(Detalle));
         }
         [HttpGet]
-        public async Task<IActionResult> EditPassword()
+        public IActionResult EditPassword()
         { 
              int? idUsuario = _usuarioActual.IdUsuario;
             if (idUsuario == null)
