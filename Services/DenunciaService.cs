@@ -18,9 +18,19 @@ namespace InffoEventos.Services
         {
             _denunciaRepository = denunciaRepository;
         }
-        public async Task<ResultadoOperacion<List<Denuncia>>> ObtenerDenuncias()
+        public async Task<ResultadoOperacion<List<Denuncia>>> ObtenerDenuncias(bool? activa)
         {
-            var denuncias = await _denunciaRepository.ObtenerDenuncias();
+            List<Denuncia>? denuncias;
+            if (activa.HasValue)
+            {
+                denuncias = activa.Value ? await _denunciaRepository.ObtenerDenunciasActivas() 
+                                         : await _denunciaRepository.ObtenerDenunciasInactivas();
+            }
+            else
+            {
+                denuncias = await _denunciaRepository.ObtenerDenuncias();
+            }
+
             if (denuncias == null||denuncias.Count == 0)
                 return ResultadoOperacion<List<Denuncia>>.Fail(MensajesSistema.ObjetoNoEncontrado);
             

@@ -13,13 +13,32 @@ namespace InffoEventos.Repositories
         {
             _context = context;
         }
-         public async Task<List<Denuncia>?> ObtenerDenuncias()
+      public async Task<List<Denuncia>?> ObtenerDenuncias()
         {
-            return await _context.Denuncia
-            .Include(d => d.TipoDenuncia)
-            .Include(d => d.Evento)
-                 .ThenInclude(e => e!.Usuario)
-            .ToListAsync();
+            return await ObtenerConsultaBase()
+                .ToListAsync();
+        }
+
+        public async Task<List<Denuncia>?> ObtenerDenunciasActivas()
+        {
+            return await ObtenerConsultaBase()
+                .Where(d => d.activa)
+                .ToListAsync();
+        }
+
+        public async Task<List<Denuncia>?> ObtenerDenunciasInactivas()
+        {
+            return await ObtenerConsultaBase()
+                .Where(d => !d.activa)
+                .ToListAsync();
+        }
+
+        private IQueryable<Denuncia> ObtenerConsultaBase()
+        {
+            return _context.Denuncia
+                .Include(d => d.TipoDenuncia)
+                .Include(d => d.Evento)
+                    .ThenInclude(e => e!.Usuario);
         }
         public async Task<Denuncia?> ObtenerDenunciaPorId(int id)
         {

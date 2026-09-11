@@ -35,7 +35,7 @@ namespace InffoEventos.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var denuncias = await _denunciaService.ObtenerDenuncias();
+            var denuncias = await _denunciaService.ObtenerDenuncias(null);
             if (!denuncias.Exito || denuncias.Datos == null)
             {
                 ModelState.AddModelError(
@@ -45,6 +45,23 @@ namespace InffoEventos.Controllers
                 return View();
             }
             return View(denuncias.Datos);
+        }
+        [HttpGet]
+        public async Task<IActionResult> Filtrar(bool? activa)
+        {
+            var denuncias = await _denunciaService.ObtenerDenuncias(activa);
+
+            if (!denuncias.Exito || denuncias.Datos == null)
+            {
+                ModelState.AddModelError(
+                    "",
+                    denuncias.Mensaje!
+                );
+
+                return PartialView("Denuncia/_TablaDenuncias", new List<Denuncia>());
+            }
+
+            return PartialView("Denuncia/_TablaDenuncias", denuncias.Datos);
         }
         [HttpGet]
         public async Task<IActionResult> Get(int idDenuncia)

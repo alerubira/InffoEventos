@@ -1,0 +1,80 @@
+@model IEnumerable<InffoEventos.Models.Denuncia>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Todavía no hay denuncias configuradas.
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-center">
+        <table class="table mt-3 w-auto table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.idDenuncia)</th>
+                    <th>Evento</th>
+                    <th>Tipo Denuncia</th>
+                    <th>@Html.DisplayNameFor(model => model.fecha)</th>
+                    <th>@Html.DisplayNameFor(model => model.emailDenunciante)</th>
+                    <th>@Html.DisplayNameFor(model => model.activa)</th>
+                    <th>Acceder</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var denuncia in Model)
+                {
+                    <tr>
+                        <td>
+                            @denuncia.idDenuncia
+                        </td>
+
+                        <td>
+                            @(denuncia.Evento?.titulo ?? "Evento no disponible")
+                        </td>
+
+                        <td>
+                            @(denuncia.TipoDenuncia?.nombre ?? "Tipo de denuncia no disponible")
+                        </td>
+
+                        <td>
+                            @denuncia.fecha
+                        </td>
+
+                        <td>
+                            @denuncia.emailDenunciante
+                        </td>
+
+                        <td>
+                            @if (denuncia.activa)
+                            {
+                                <span class="badge bg-success">
+                                    Sí
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    No
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a class="btn btn-secondary"
+                                   asp-controller="Denuncia"
+                                   asp-action="Get"
+                                   asp-route-idDenuncia="@denuncia.idDenuncia"
+                                   title="Vista de la Denuncia">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
