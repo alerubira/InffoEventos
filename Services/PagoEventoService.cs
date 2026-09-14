@@ -101,7 +101,7 @@ namespace InffoEventos.Services
                 pagos = await _pagoEventoRepository.ObtenerTodosPagosEventos();
             }
 
-            if (pagos.Count == 0 || pagos == null)
+            if (pagos == null ||pagos.Count == 0)
                 return ResultadoOperacion<List<PagoEvento>>.Fail(MensajesSistema.ObjetoNoEncontrado);
 
             return ResultadoOperacion<List<PagoEvento>>.Ok(pagos);
