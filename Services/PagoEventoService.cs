@@ -73,10 +73,35 @@ namespace InffoEventos.Services
 
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
-        public async Task<ResultadoOperacion<List<PagoEvento>>> ObtenerTodosPagosEvento()
+        public async Task<ResultadoOperacion<List<PagoEvento>>> ObtenerTodosPagosEvento(bool? factura,
+        
+        bool? facturaEntregada , EstadoPago? estado)
         {
-            var pagos = await _pagoEventoRepository.ObtenerTodosPagosEventos();
-            if (pagos.Count == 0||pagos == null)
+            List<PagoEvento> pagos;
+            if (factura.HasValue)
+            {
+                if (factura.Value)
+                    pagos = await _pagoEventoRepository.ObtenerRequiereFacturacion();
+                else
+                    pagos = await _pagoEventoRepository.ObtenerNoRequiereFacturacion();
+            }
+            else if(facturaEntregada.HasValue)
+            {
+                if (facturaEntregada.Value)
+                    pagos = await _pagoEventoRepository.ObtenerFacturaEntregada();
+                else
+                    pagos = await _pagoEventoRepository.ObtenerFacturaNoEntregada();
+            }
+            else if(estado.HasValue)
+            {
+                pagos = await _pagoEventoRepository.ObtenerPorEstadoFactura(estado.Value);
+            }
+            else
+            {
+                pagos = await _pagoEventoRepository.ObtenerTodosPagosEventos();
+            }
+
+            if (pagos.Count == 0 || pagos == null)
                 return ResultadoOperacion<List<PagoEvento>>.Fail(MensajesSistema.ObjetoNoEncontrado);
 
             return ResultadoOperacion<List<PagoEvento>>.Ok(pagos);

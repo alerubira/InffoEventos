@@ -2,6 +2,7 @@ using InffoEventos.Data;
 using InffoEventos.Models;
 using InffoEventos.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using InffoEventos.Enums;
 
 namespace InffoEventos.Repositories
 {
@@ -22,11 +23,45 @@ namespace InffoEventos.Repositories
         }
        public async Task<List<PagoEvento>> ObtenerTodosPagosEventos()
         {
-            return await _context.PagoEvento
-                .Include(p => p.Evento)
-                .Include(p => p.TipoPagoEvento)
-                .Include(p => p.Promocion)
+            return await ObtenerConsultaBase()
                 .ToListAsync();
+        }
+        public async Task<List<PagoEvento>> ObtenerRequiereFacturacion()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.factura)
+                .ToListAsync();
+        }
+        public async Task<List<PagoEvento>> ObtenerNoRequiereFacturacion()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => !p.factura)
+                .ToListAsync();
+        }
+        public async Task<List<PagoEvento>> ObtenerFacturaEntregada()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.facturaEntregada)
+                .ToListAsync();
+        }
+        public async Task<List<PagoEvento>> ObtenerFacturaNoEntregada()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.factura && !p.facturaEntregada)
+                .ToListAsync();
+        }
+        public async Task<List<PagoEvento>> ObtenerPorEstadoFactura(EstadoPago estado)
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.estadoPago == estado)
+                .ToListAsync();
+        }
+        private IQueryable<PagoEvento> ObtenerConsultaBase()
+        {
+            return _context.PagoEvento
+                .Include(p => p.TipoPagoEvento)
+                .Include(p => p.Evento)
+                .Include(p => p.Promocion);
         }
         public async Task<PagoEvento?> ObtenerPagoEventoPorId(int idPago)
         {
