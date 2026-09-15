@@ -1,5 +1,5 @@
 @model IEnumerable<InffoEventos.Models.Evento>
-
+@using InffoEventos.Enums;
 @{
     ViewData["Title"] = "Mis Eventos";
 }
@@ -80,13 +80,17 @@
                                     title="Vista Previa">
                                     <i class="fa-solid fa-eye"></i>
                             </a>
-                           <a class="btn btn-outline-primary"
+                        @if(evento.estadoEvento == EstadoEvento.Publicado) 
+                        {
+                             <a class="btn btn-outline-primary"
                                 asp-controller="Notificacion"
                                 asp-action="Index"
                                 asp-route-idEvento="@evento.idEvento"
                                 title="Gestionar notificaciones">
                                 <i class="fa-solid fa-bell"></i>
                             </a>
+                        }   
+                          
                            
                             
                             
