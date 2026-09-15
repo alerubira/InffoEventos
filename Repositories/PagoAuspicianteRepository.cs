@@ -31,12 +31,47 @@ namespace InffoEventos.Repositories
         }
          public async Task<List<PagoAuspiciante>> ObtenerTodosPagosAuspiciante()
         {
-            return await _context.PagoAuspiciante
-                .Include(p => p.Evento)
-                .Include(p => p.TipoPagoAuspiciante)
-                .Include(p => p.Promocion)
+            return await ObtenerConsultaBase()
                 .ToListAsync();
         }
+        public async Task<List<PagoAuspiciante>> ObtenerRequiereFacturacion()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.factura)
+                .ToListAsync();
+        }
+        public async Task<List<PagoAuspiciante>> ObtenerNoRequiereFacturacion()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => !p.factura)
+                .ToListAsync();
+        }
+        public async Task<List<PagoAuspiciante>> ObtenerFacturaEntregada()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.facturaEntregada)
+                .ToListAsync();
+        }
+        public async Task<List<PagoAuspiciante>> ObtenerFacturaNoEntregada()
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.factura && !p.facturaEntregada)
+                .ToListAsync();
+        }
+        public async Task<List<PagoAuspiciante>> ObtenerPorEstadoFactura(EstadoPago estado)
+        {
+            return await ObtenerConsultaBase()
+                .Where(p => p.estadoPago == estado)
+                .ToListAsync();
+        }
+        private IQueryable<PagoAuspiciante> ObtenerConsultaBase()
+        {
+            return _context.PagoAuspiciante
+                .Include(p => p.TipoPagoAuspiciante)
+                .Include(p => p.Evento)
+                .Include(p => p.Promocion);
+        }
+
         public async Task<PagoAuspiciante?> ObtenerPagoAuspiciantePorId(int idPago)
         {
             return await _context.PagoAuspiciante

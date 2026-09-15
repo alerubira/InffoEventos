@@ -81,10 +81,37 @@ namespace InffoEventos.Services
             var cantidadAuspiciantes =await _pagoAuspicianteRepository.ObtenerCapacidadAuspiciantesAsync(idEvento);
             return ResultadoOperacion<int>.Ok(cantidadAuspiciantes);  
         }
-        public async Task<ResultadoOperacion<List<PagoAuspiciante>>> ObtenerTodosPagosAuspiciantes()
+        public async Task<ResultadoOperacion<List<PagoAuspiciante>>> ObtenerTodosPagosAuspiciantes(
+            bool? factura,
+            bool? facturaEntregada,
+            EstadoPago? estado 
+        )
         {
-            var pagos = await _pagoAuspicianteRepository.ObtenerTodosPagosAuspiciante();
-            if (!pagos.Any()||pagos == null)
+             List<PagoAuspiciante> pagos;
+            if (factura.HasValue)
+            {
+                if (factura.Value)
+                    pagos = await _pagoAuspicianteRepository.ObtenerRequiereFacturacion();
+                else
+                    pagos = await _pagoAuspicianteRepository.ObtenerNoRequiereFacturacion();
+            }
+            else if(facturaEntregada.HasValue)
+            {
+                if (facturaEntregada.Value)
+                    pagos = await _pagoAuspicianteRepository.ObtenerFacturaEntregada();
+                else
+                    pagos = await _pagoAuspicianteRepository.ObtenerFacturaNoEntregada();
+            }
+            else if(estado.HasValue)
+            {
+                pagos = await _pagoAuspicianteRepository.ObtenerPorEstadoFactura(estado.Value);
+            }
+            else
+            {
+                pagos = await _pagoAuspicianteRepository.ObtenerTodosPagosAuspiciante();
+            }
+
+            if (pagos == null ||pagos.Count == 0)
                 return ResultadoOperacion<List<PagoAuspiciante>>.Fail(MensajesSistema.ObjetoNoEncontrado);
 
             return ResultadoOperacion<List<PagoAuspiciante>>.Ok(pagos);

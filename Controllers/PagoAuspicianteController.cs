@@ -31,13 +31,33 @@ namespace InffoEventos.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         { 
-           var pagosAuspiciantes =await _pagoAuspicianteService.ObtenerTodosPagosAuspiciantes();
+           var pagosAuspiciantes =await _pagoAuspicianteService.ObtenerTodosPagosAuspiciantes(
+            null,null,null
+           );
             if (!pagosAuspiciantes.Exito)
             {
                 ModelState.AddModelError("", pagosAuspiciantes.Mensaje ?? "Error interno.");
                 return View();
             }
             return View(pagosAuspiciantes.Datos);
+        }
+        [Authorize(Policy = "Administrador")]
+         [HttpGet]
+        public async Task<IActionResult> Filtrar(bool? factura,bool? facturaEntregada, EstadoPago? estado)
+        {
+            var pagosAuspiciantes = await _pagoAuspicianteService.ObtenerTodosPagosAuspiciantes(factura,facturaEntregada,estado);
+
+            if (!pagosAuspiciantes.Exito || pagosAuspiciantes.Datos == null)
+            {
+                ModelState.AddModelError(
+                    "",
+                    pagosAuspiciantes.Mensaje!
+                );
+
+                return PartialView("PagoAuspiciante/_TablaPagosAuspiciante", new List<PagoAuspiciante>());
+            }
+
+            return PartialView("PagoAuspiciante/_TablaPagosAuspiciante", pagosAuspiciantes.Datos);
         }
           [Authorize(Policy = "Administrador")]
         [HttpGet]

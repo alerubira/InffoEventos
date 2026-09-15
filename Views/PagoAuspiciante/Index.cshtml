@@ -1,5 +1,5 @@
 @model IEnumerable<InffoEventos.Models.PagoAuspiciante>
-
+@using InffoEventos.Enums;
 @{
     ViewData["Title"] = "Pagos de Auspiciantes";
 }
@@ -17,90 +17,62 @@
         }
     </div>
 }
-  @if (!Model.Any())
-        {
-            <div class="alert alert-info">
-                Todavía no hay Pagos de Auspiciantes configurados.
-            </div>
-        }
+<!-- Filtros -->
+<div class="row g-3 justify-content-center mt-3">
 
-<div class="d-flex justify-content-center">
-    <table class="table mt-3 w-auto table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.idPagoAuspiciante)</th>
-                <th>Evento</th>
-                <th>@Html.DisplayNameFor(model => model.fechaPago)</th>
-                <th>@Html.DisplayNameFor(model => model.importeFinal)</th>
-                <th>@Html.DisplayNameFor(model => model.factura)</th>
-                <th>@Html.DisplayNameFor(model => model.facturaEntregada)</th>
-                <th>@Html.DisplayNameFor(model => model.estadoPago)</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-            <tbody>
-                @foreach (var PagoEvento in Model)
+    <!-- Requiere factura -->
+    <div class="col-12 col-md-4">
+        <div class="border rounded p-3 h-100">
+            <label for="filtroPagoAuspicianteFactura" class="form-label fw-bold">
+                Requiere Factura
+            </label>
+
+            <select id="filtroPagoAuspicianteFactura" class="form-select">
+                <option value="">Todas</option>
+                <option value="true">Requieren Factura</option>
+                <option value="false">No Requieren Factura</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Factura entregada -->
+    <div class="col-12 col-md-4">
+        <div class="border rounded p-3 h-100">
+            <label for="filtroPagoAuspicianteFacturaEntregada" class="form-label fw-bold">
+                Factura Entregada
+            </label>
+
+            <select id="filtroPagoAuspicianteFacturaEntregada" class="form-select">
+                <option value="">Todas</option>
+                <option value="true">Factura Entregada</option>
+                <option value="false">Factura No Entregada</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Estado -->
+    <div class="col-12 col-md-4">
+        <div class="border rounded p-3 h-100">
+            <label for="filtroPagoAuspicianteEstado" class="form-label fw-bold">
+                Estado
+            </label>
+
+            <select id="filtroPagoAuspicianteEstado" class="form-select">
+                <option value="">Todos</option>
+
+                @foreach (EstadoPago estado in Enum.GetValues<EstadoPago>())
                 {
-                    <tr>
-                        <td>
-                            @PagoEvento.idPagoAuspiciante
-                        </td>
-                       <td>
-                            @(PagoEvento.Evento?.titulo ?? "Evento no disponible")
-                        </td>
-                        <td>
-                            @PagoEvento.fechaPago
-                        </td>
-                        <td>
-                            @PagoEvento.importeFinal
-                        </td>
-                        <td>
-                             @if (PagoEvento.factura)
-                            {
-                                <span class="badge bg-success">
-                                    Sí
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-secondary">
-                                    No
-                                </span>
-                            }
-            
-                        </td>
-                        <td>
-                             @if (PagoEvento.facturaEntregada)
-                            {
-                                <span class="badge bg-success">
-                                    Sí
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-secondary">
-                                    No
-                                </span>
-                            }
-                        </td>
-                        <td>
-                            @PagoEvento.estadoPago
-                        </td>
-                        <td>
-                            <div class="btn-group" role="group">
-                            
-                                 <a class="btn btn-secondary" asp-controller="PagoAuspiciante" asp-action="Get" 
-                                    asp-route-idPago="@PagoEvento.idPagoAuspiciante" 
-                                    title="Vista del Pago de Auspiciante">
-                                    <i class="fa-solid fa-eye"></i>
-                                </a>
-                                
-                                
-                            </div>
-                        </td>
-                    </tr>    
+                    <option value="@((int)estado)">@estado</option>
                 }
-            </tbody>
-        
-    </table>
+            </select>
+        </div>
+    </div>
+
 </div>
+</div>
+<div id="tablaPagosAuspiciantes">
+    @await Html.PartialAsync("PagoAuspiciante/_TablaPagosAuspiciante", Model)
+</div> 
+@section Scripts {
+    <script src="~/js/PagoAuspiciante/filtrarPagosAuspiciante.js"></script>
+}
