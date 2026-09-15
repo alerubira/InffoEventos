@@ -1,21 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const filtroPagoEventoFactura = document.getElementById("filtroPagoEventoFactura");
     const tablaPagosEventos = document.getElementById("tablaPagosEventos");
 
-    filtroPagoEventoFactura.addEventListener("change", async () => {
+    async function filtrarPagosEvento(parametro, valor, mensajeError) {
 
-        const factura = filtroPagoEventoFactura.value;
-
-        const url = factura === ""
+        const url = valor === ""
             ? "/PagoEvento/Filtrar"
-            : `/PagoEvento/Filtrar?factura=${factura}`;
+            : `/PagoEvento/Filtrar?${parametro}=${valor}`;
 
         try {
             const respuesta = await fetch(url);
 
             if (!respuesta.ok) {
-                throw new Error("No se pudo obtener los pagos de eventos que requierenfactura.");
+                throw new Error(mensajeError);
             }
 
             const html = await respuesta.text();
@@ -27,69 +24,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
             tablaPagosEventos.innerHTML = `
                 <div class="alert alert-danger mt-3">
-                    No se pudieron cargar los pagos de eventos que requieren factura.
+                    ${mensajeError}
                 </div>
             `;
         }
+    }
+
+
+    // Filtro: Requiere factura
+    const filtroPagoEventoFactura =
+        document.getElementById("filtroPagoEventoFactura");
+
+    filtroPagoEventoFactura.addEventListener("change", () => {
+
+        filtrarPagosEvento(
+            "factura",
+            filtroPagoEventoFactura.value,
+            "No se pudieron cargar los pagos de eventos que requieren factura."
+        );
     });
-    const filtroPagoEventoFacturaEntregada = document.getElementById("filtroPagoEventoFacturaEntregada");
-    filtroPagoEventoFacturaEntregada.addEventListener("change", async () => {
 
-        const facturaEntregada = filtroPagoEventoFacturaEntregada.value;
 
-        const url = facturaEntregada === ""
-            ? "/PagoEvento/Filtrar"
-            : `/PagoEvento/Filtrar?facturaEntregada=${facturaEntregada}`;
+    // Filtro: Factura entregada
+    const filtroPagoEventoFacturaEntregada =
+        document.getElementById("filtroPagoEventoFacturaEntregada");
 
-        try {
-            const respuesta = await fetch(url);
+    filtroPagoEventoFacturaEntregada.addEventListener("change", () => {
 
-            if (!respuesta.ok) {
-                throw new Error("No se pudo obtener los pagos de eventos que con facturacion Entregada.");
-            }
-
-            const html = await respuesta.text();
-
-            tablaPagosEventos.innerHTML = html;
-        }
-        catch (error) {
-            console.error(error);
-
-            tablaPagosEventos.innerHTML = `
-                <div class="alert alert-danger mt-3">
-                    No se pudieron cargar los pagos de eventos con factura entregada.
-                </div>
-            `;
-        }
+        filtrarPagosEvento(
+            "facturaEntregada",
+            filtroPagoEventoFacturaEntregada.value,
+            "No se pudieron cargar los pagos de eventos según el estado de la factura."
+        );
     });
-     const filtroPagoEventoEstado = document.getElementById("filtroPagoEventoEstado");
-    filtroPagoEventoEstado.addEventListener("change", async () => {
 
-        const estado = filtroPagoEventoEstado.value;
 
-        const url = estado === ""
-            ? "/PagoEvento/Filtrar"
-            : `/PagoEvento/Filtrar?estado=${estado}`;
+    // Filtro: Estado
+    const filtroPagoEventoEstado =
+        document.getElementById("filtroPagoEventoEstado");
 
-        try {
-            const respuesta = await fetch(url);
+    filtroPagoEventoEstado.addEventListener("change", () => {
 
-            if (!respuesta.ok) {
-                throw new Error("No se pudo obtener los pagos de eventos por su estado.");
-            }
-
-            const html = await respuesta.text();
-
-            tablaPagosEventos.innerHTML = html;
-        }
-        catch (error) {
-            console.error(error);
-
-            tablaPagosEventos.innerHTML = `
-                <div class="alert alert-danger mt-3">
-                    No se pudieron cargar los pagos de eventos por su estado.
-                </div>
-            `;
-        }
+        filtrarPagosEvento(
+            "estado",
+            filtroPagoEventoEstado.value,
+            "No se pudieron cargar los pagos de eventos por su estado."
+        );
     });
+
 });
