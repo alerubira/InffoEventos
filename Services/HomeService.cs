@@ -12,16 +12,78 @@ namespace InffoEventos.Services
     public class HomeService : IHomeService
     {
         private readonly IEventoRepository _eventoRepository;
+        private readonly ITipoEventoRepository _tipoEventoRepository;
+        private readonly IGeorefService _georefService;
 
 
         public HomeService(
-            IEventoRepository eventoRepository)
+            IEventoRepository eventoRepository,
+            ITipoEventoRepository tipoEventoRepository,
+            IGeorefService georefService)
         {
              _eventoRepository = eventoRepository;
+             _tipoEventoRepository = tipoEventoRepository;
+             _georefService = georefService;
         }
-        public async Task<ResultadoOperacion<HomeIndexVM>> ObtenerEventosPublicadosAsync()
+        public async Task<ResultadoOperacion<HomeIndexVM>> ObtenerEventosPublicadosAsync(
+            int? idTipoEvento,
+            string? provincia,
+            string? localidad
+        )
         {
-            var eventos = await _eventoRepository.ObtenerEventosPublicadosAsync();
+            var provincias = await _georefService.ObtenerProvinciasAsync();
+            List<Evento> eventos;
+            if (!string.IsNullOrWhiteSpace(localidad))
+            {
+                eventos = await _eventoRepository
+                    .ObtenerEventosPublicadosPorLocalidadAsync(localidad);
+            }
+            else if (!string.IsNullOrWhiteSpace(provincia))
+            {
+                eventos = await _eventoRepository
+                    .ObtenerEventosPublicadosPorProvinciaAsync(provincia);
+            }
+            else if (idTipoEvento == null)
+            {
+                eventos = await _eventoRepository
+                    .ObtenerEventosPublicadosAsync();
+            }
+            else
+            {
+                eventos = await _eventoRepository
+                    .ObtenerEventosPublicadosPorTipoAsync(idTipoEvento.Value);
+            }
+            var tiposEventos = await _tipoEventoRepository.ObtenerTiposEventoConCantidadAsync();
+             
+             string mensajeEventos;
+
+            if (!eventos.Any())
+            {
+                if(!string.IsNullOrWhiteSpace(localidad))
+                {
+                    mensajeEventos =
+                        $"Todavía no hay eventos publicados en {localidad}.";
+                }
+                else if (!string.IsNullOrWhiteSpace(provincia))
+                {
+                    mensajeEventos =
+                        $"Todavía no hay eventos publicados en {provincia}.";
+                }
+                else if (idTipoEvento.HasValue)
+                {
+                    mensajeEventos =
+                        "Todavía no hay eventos publicados de esta categoría.";
+                }
+                else
+                {
+                    mensajeEventos =
+                        "Todavía no hay eventos publicados. Pronto encontrarás aquí los próximos eventos.";
+                }
+            }
+            else
+            {
+                mensajeEventos = string.Empty;
+            }
 
             var vm = new HomeIndexVM
             {
@@ -35,7 +97,10 @@ namespace InffoEventos.Services
                             PrecioEntrada = e.precioEntrada,
                             TipoEvento = e.TipoEvento?.nombre ?? string.Empty,
                             Ubicacion = e.Ubicacion?.nombreLugar ?? string.Empty
-                        }).ToList()
+                        }).ToList(),
+                         TiposEvento = tiposEventos ?? new List<TipoEventoFiltroVM>(),
+                         Provincias = provincias ?? new List<ProvinciaDTO>(),
+                         MensajeEventos = mensajeEventos
             } ; 
             return ResultadoOperacion<HomeIndexVM>.Ok(vm);;
         }

@@ -58,6 +58,37 @@ namespace InffoEventos.Repositories
                 .OrderBy(e => e.fechaEvento)
                 .ToListAsync();
         }
+        public async Task<List<Evento>> ObtenerEventosPublicadosPorTipoAsync(int idTipoEvento)
+        {
+            return await EventosPublicados()
+                .Include(e => e.TipoEvento)
+                .Include(e => e.Ubicacion)
+                .Where(e => e.idTipoEvento == idTipoEvento)
+                .OrderBy(e => e.fechaEvento)
+                .ToListAsync();
+        }
+        public async Task<List<Evento>> ObtenerEventosPublicadosPorProvinciaAsync(
+            string provincia)
+        {
+            return await EventosPublicados()
+                .Include(e => e.TipoEvento)
+                .Include(e => e.Ubicacion)
+                .Where(e => e.Ubicacion != null &&
+                            e.Ubicacion.provincia == provincia)
+                .OrderBy(e => e.fechaEvento)
+                .ToListAsync();
+        }
+        public async Task<List<Evento>> ObtenerEventosPublicadosPorLocalidadAsync(
+            string localidad)
+        {
+            return await EventosPublicados()
+                .Include(e => e.TipoEvento)
+                .Include(e => e.Ubicacion)
+                .Where(e => e.Ubicacion != null &&
+                            e.Ubicacion.ciudad == localidad)
+                .OrderBy(e => e.fechaEvento)
+                .ToListAsync();
+        }
 
         public async Task<Evento?> ObtenerPorSlugAsync(string slug)
         {

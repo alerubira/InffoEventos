@@ -29,76 +29,86 @@
         </button>
     </div>
 }
-
-@if (!Model.Eventos.Any())
-{
-    <div class="alert alert-info text-center mt-4">
-        <h5 class="mb-1">Todavía no hay eventos publicados.</h5>
-        <p class="mb-0">Pronto encontrarás aquí los próximos eventos.</p>
-    </div>
-}
-else
-{
-    <div class="row row-cols-1 row-cols-lg-4 g-4">
-
-        @foreach (var evento in Model.Eventos)
+<!-- Filtros -->
+ <div class="row g-3 justify-content-center mt-3">
+        @if (Model.TiposEvento.Any())
         {
-            <div class="col">
+        
 
-                <div class="card h-100 shadow-sm card-evento"
-                     onclick="location.href='@Url.Action("Ver", "Evento", new { slug = evento.Slug })'">
+                <!-- Por tipo de evento -->
+                <div class="col-12 col-md-4">
+                    <div class="border rounded p-3 h-100">
 
-                    @if (!string.IsNullOrWhiteSpace(evento.ImagenPrincipal))
-                    {
-                       <div class="ratio ratio-16x9">
-                            <img src="@evento.ImagenPrincipal"
-                                class="w-100 h-100"
-                                alt="@evento.Titulo"
-                                style="object-fit:contain;">
-                        </div>
-                    }
+                        <label for="filtroTipoEvento" class="form-label fw-bold">
+                            Tipo de Evento
+                        </label>
 
-                    <div class="card-body">
+                        <select id="filtroTipoEvento" class="form-select">
 
-                        <span class="badge bg-primary mb-2">
-                            @evento.TipoEvento
-                        </span>
+                            <option value="">Todos</option>
 
-                        <h5 class="card-title">
-                            @evento.Titulo
-                        </h5>
+                            @foreach (var tipo in Model.TiposEvento)
+                            {
+                                 <option value="@tipo.IdTipoEvento">
+                                    @tipo.Nombre (@tipo.CantidadEventos)
+                                </option>
+                            }
 
-                        <p class="card-text mb-1">
-                            <i class="bi bi-calendar-event"></i>
-                            @evento.FechaEvento.ToString("dd/MM/yyyy")
-                        </p>
-
-                        <p class="card-text mb-2">
-                            <i class="bi bi-geo-alt"></i>
-                            @evento.Ubicacion
-                        </p>
-
-                        @if (evento.PrecioEntrada.HasValue)
-                        {
-                            <h5 class="text-success">
-                                $ @evento.PrecioEntrada.Value.ToString("N0")
-                            </h5>
-                        }
-                        else
-                        {
-                            <h5 class="text-success">
-                                Gratis
-                            </h5>
-                        }
+                        </select>
 
                     </div>
+                </div>
+        }
+        @if (Model.Provincias.Any())
+        {
+            <!-- Por provincia -->
+            <div class="col-12 col-md-4">
+                <div class="border rounded p-3 h-100">
+
+                    <label for="filtroProvincia" class="form-label fw-bold">
+                        Provincia
+                    </label>
+
+                    <select id="filtroProvincia" class="form-select">
+
+                        <option value="">Todas</option>
+
+                        @foreach (var provincia in Model.Provincias)
+                        {
+                            <option value="@provincia.nombre">
+                                @provincia.nombre
+                            </option>
+                        }
+
+                    </select>
 
                 </div>
+            </div>
+            <!-- Por localidad -->
+        <div class="col-12 col-md-4">
+            <div class="border rounded p-3 h-100">
+
+                <label for="filtroLocalidad" class="form-label fw-bold">
+                    Localidad
+                </label>
+
+                <select id="filtroLocalidad" class="form-select" disabled>
+
+                    <option value="">
+                        Seleccione una provincia
+                    </option>
+
+                </select>
 
             </div>
+        </div>
         }
+</div>
 
-    </div>
+<div id="tablaEventos">
+    @await Html.PartialAsync("Home/_TablaEventos", Model)
+</div> 
+@section Scripts {
+    <script src="~/js/Home/filtrarEventos.js "asp-append-version="true"></script>
 }
-
 

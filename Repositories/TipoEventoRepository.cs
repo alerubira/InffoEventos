@@ -1,5 +1,7 @@
 using InffoEventos.Data;
 using InffoEventos.Models;
+using InffoEventos.ViewModels;
+using InffoEventos.Enums;
 using InffoEventos.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -54,6 +56,23 @@ namespace InffoEventos.Repositories
         public async Task<Boolean> existeNombre(string nombre)
         {
             return await _context.TipoEvento.AnyAsync(te => te.nombre == nombre);
+        }
+      public async Task<List<TipoEventoFiltroVM>> ObtenerTiposEventoConCantidadAsync()
+        {
+            var tiposEvento = await _context.TipoEvento
+                .Select(te => new TipoEventoFiltroVM
+                {
+                    IdTipoEvento = te.idTipoEvento,
+                    Nombre = te.nombre,
+
+                    CantidadEventos = _context.Evento.Count(e =>
+                        e.idTipoEvento == te.idTipoEvento &&
+                        e.estadoEvento == EstadoEvento.Publicado
+                    )
+                })
+                .ToListAsync();
+
+            return tiposEvento;
         }
 
     }

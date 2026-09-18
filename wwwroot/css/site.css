@@ -130,3 +130,8 @@ body {
     text-overflow: ellipsis;
     min-height: 4.5em;
 }
+.texto-una-linea {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
