@@ -135,3 +135,44 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+/* Presentación de InffoEventos */
+
+.presentacion-inffoeventos {
+    position: relative;
+    padding: 80px 20px;
+    color: white;
+
+    background-image: url('/img_defaults/img_fondo_principal.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.presentacion-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.presentacion-info {
+    max-width: 700px;
+    margin: 0 auto;
+
+    padding: 25px;
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 576px) {
+
+    .presentacion-inffoeventos {
+        padding: 55px 15px;
+    }
+
+    .presentacion-info {
+        padding: 20px;
+    }
+
+}

@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Eventos";
 }
+ @await Html.PartialAsync("Home/_PresentacionInffoEventos")
 @if (TempData["Exito"] != null)
 {
     <div class="alert alert-success alert-dismissible fade show" role="alert">
