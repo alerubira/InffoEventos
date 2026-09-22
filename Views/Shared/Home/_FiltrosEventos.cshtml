@@ -1,0 +1,67 @@
+
+@model InffoEventos.ViewModels.HomeIndexVM
+
+<!-- Filtros -->
+<div class="filtros-eventos-wrapper mt-3">
+
+    <div class="filtros-eventos">
+
+        @if (Model.TiposEvento.Any())
+        {
+            <!-- Por tipo de evento -->
+            <div class="filtro-item">
+                <label for="filtroTipoEvento" class="filtro-label">
+                    Tipo de evento
+                </label>
+
+                <select id="filtroTipoEvento" class="form-select filtro-select">
+                    <option value="">Todos</option>
+
+                    @foreach (var tipo in Model.TiposEvento)
+                    {
+                        <option value="@tipo.IdTipoEvento">
+                            @tipo.Nombre (@tipo.CantidadEventos)
+                        </option>
+                    }
+                </select>
+            </div>
+        }
+
+        @if (Model.Provincias.Any())
+        {
+            <!-- Por provincia -->
+            <div class="filtro-item">
+                <label for="filtroProvincia" class="filtro-label">
+                    Provincia
+                </label>
+
+                <select id="filtroProvincia" class="form-select filtro-select">
+                    <option value="">Todas</option>
+
+                    @foreach (var provincia in Model.Provincias)
+                    {
+                        <option value="@provincia.nombre">
+                            @provincia.nombre
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <!-- Por localidad -->
+            <div class="filtro-item">
+                <label for="filtroLocalidad" class="filtro-label">
+                    Localidad
+                </label>
+
+                <select id="filtroLocalidad" class="form-select filtro-select" disabled>
+                    <option value="">
+                        Seleccione una provincia
+                    </option>
+                </select>
+            </div>
+        }
+
+    </div>
+
+</div>
+

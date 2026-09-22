@@ -176,3 +176,100 @@ body {
     }
 
 }
+
+/* Contenedor general de filtros */
+.filtros-eventos-wrapper {
+    width: 100%;
+}
+
+/* Fila de filtros */
+.filtros-eventos {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Cada filtro */
+.filtro-item {
+    flex: 1 1 0;
+    max-width: 360px;
+    min-width: 240px;
+}
+
+/* Texto superior */
+.filtro-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    padding-left: 0.25rem;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #6c757d;
+    letter-spacing: 0.02em;
+}
+
+/* Select */
+.filtro-select {
+    height: 46px;
+    border: 1px solid #e2e5e8;
+    border-radius: 12px;
+
+    background-color: #fff;
+
+    font-size: 0.95rem;
+    color: #343a40;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Cuando el usuario interactúa */
+.filtro-select:focus {
+    border-color: #adb5bd;
+    box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.10);
+}
+
+/* Filtro deshabilitado */
+.filtro-select:disabled {
+    background-color: #f8f9fa;
+    color: #adb5bd;
+    cursor: not-allowed;
+}
+
+/* ----------------------------- */
+/* Pantallas pequeñas             */
+/* ----------------------------- */
+
+@media (max-width: 767.98px) {
+
+    .filtros-eventos {
+        justify-content: flex-start;
+
+        overflow-x: auto;
+        flex-wrap: nowrap;
+
+        padding: 0.25rem 0.5rem 0.75rem;
+
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filtros-eventos::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filtro-item {
+        flex: 0 0 78%;
+        max-width: none;
+        min-width: 78%;
+    }
+
+    .filtro-select {
+        height: 44px;
+    }
+}
+

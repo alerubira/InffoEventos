@@ -30,83 +30,9 @@
         </button>
     </div>
 }
-<!-- Filtros -->
- <div class="row g-3 justify-content-center mt-3">
-        @if (Model.TiposEvento.Any())
-        {
-        
 
-                <!-- Por tipo de evento -->
-                <div class="col-12 col-md-4">
-                    <div class="border rounded p-3 h-100">
-
-                        <label for="filtroTipoEvento" class="form-label fw-bold">
-                            Tipo de Evento
-                        </label>
-
-                        <select id="filtroTipoEvento" class="form-select">
-
-                            <option value="">Todos</option>
-
-                            @foreach (var tipo in Model.TiposEvento)
-                            {
-                                 <option value="@tipo.IdTipoEvento">
-                                    @tipo.Nombre (@tipo.CantidadEventos)
-                                </option>
-                            }
-
-                        </select>
-
-                    </div>
-                </div>
-        }
-        @if (Model.Provincias.Any())
-        {
-            <!-- Por provincia -->
-            <div class="col-12 col-md-4">
-                <div class="border rounded p-3 h-100">
-
-                    <label for="filtroProvincia" class="form-label fw-bold">
-                        Provincia
-                    </label>
-
-                    <select id="filtroProvincia" class="form-select">
-
-                        <option value="">Todas</option>
-
-                        @foreach (var provincia in Model.Provincias)
-                        {
-                            <option value="@provincia.nombre">
-                                @provincia.nombre
-                            </option>
-                        }
-
-                    </select>
-
-                </div>
-            </div>
-            <!-- Por localidad -->
-        <div class="col-12 col-md-4">
-            <div class="border rounded p-3 h-100">
-
-                <label for="filtroLocalidad" class="form-label fw-bold">
-                    Localidad
-                </label>
-
-                <select id="filtroLocalidad" class="form-select" disabled>
-
-                    <option value="">
-                        Seleccione una provincia
-                    </option>
-
-                </select>
-
-            </div>
-        </div>
-        }
-</div>
-
-<div id="tablaEventos">
+@await Html.PartialAsync("Home/_FiltrosEventos", Model)
+<div id="tablaEventos" class="mt-3">
     @await Html.PartialAsync("Home/_TablaEventos", Model)
 </div> 
 @section Scripts {
