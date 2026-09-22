@@ -31,8 +31,21 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseHsts();
 }
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        var extension = Path.GetExtension(ctx.File.Name);
 
-app.UseStaticFiles();
+        if (extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase) ||
+            extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase) ||
+            extension.Equals(".png", StringComparison.OrdinalIgnoreCase) ||
+            extension.Equals(".webp", StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Context.Response.Headers["Cache-Control"] = "no-cache";
+        }
+    }
+});
 
 app.UseMiddleware<ExceptionMiddleware>();
 

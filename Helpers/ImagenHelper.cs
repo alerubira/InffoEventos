@@ -1,6 +1,7 @@
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.Processing;
+using SixLabors.ImageSharp.PixelFormats;
 using InffoEventos.Constants;
 using InffoEventos.Models;
 using InffoEventos.Enums;
@@ -17,70 +18,109 @@ public static class ImagenHelper
 {
     private const long TAMANIO_MAXIMO = 2 * 1024 * 1024; // 2 MB
 
-    public static async Task<ResultadoOperacion<string>> GuardarImagenAsync(
-        IFormFile? archivo,
-        string carpetaRelativa,
-        string nombreBase,
-        TipoImagen tipoImagen)
+   public static async Task<ResultadoOperacion<string>> GuardarImagenAsync(
+    IFormFile? archivo,
+    string carpetaRelativa,
+    string nombreBase,
+    TipoImagen tipoImagen)
+{
+    if (archivo == null || archivo.Length == 0)
+        return ResultadoOperacion<string>.Fail("No se recibió ninguna imagen.");
+
+    var validacion = ValidarImagen(archivo);
+
+    if (!validacion.Exito)
+        return ResultadoOperacion<string>.Fail(validacion.Mensaje!);
+
+    try
     {
-        if (archivo == null || archivo.Length == 0)
-            return ResultadoOperacion<string>.Fail("No se recibió ninguna imagen.");
+        ObtenerConfiguracion(
+            tipoImagen,
+            out int ancho,
+            out int alto,
+            out int calidad);
 
-        var validacion = ValidarImagen(archivo);
+        var carpeta = Path.Combine(
+            Directory.GetCurrentDirectory(),
+            "wwwroot",
+            carpetaRelativa);
 
-        if (!validacion.Exito)
-            return ResultadoOperacion<string>.Fail(validacion.Mensaje!);
+        if (!Directory.Exists(carpeta))
+            Directory.CreateDirectory(carpeta);
 
-        try
+        var nombreArchivo = $"{nombreBase}.jpg";
+
+        var rutaCompleta = Path.Combine(
+            carpeta,
+            nombreArchivo);
+
+        using var stream = archivo.OpenReadStream();
+        using var image = await Image.LoadAsync(stream);
+
+        // -----------------------------------------
+        // FONDO
+        // -----------------------------------------
+
+        using var fondo = image.CloneAs<Rgba32>();
+
+        fondo.Mutate(x =>
         {
-            ObtenerConfiguracion(
-                tipoImagen,
-                out int ancho,
-                out int alto,
-                out int calidad);
+            x.Resize(new ResizeOptions
+            {
+                Size = new Size(ancho, alto),
+                Mode = ResizeMode.Crop
+            });
 
-            var carpeta = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "wwwroot",
-                carpetaRelativa);
+            x.GaussianBlur(20);
+            x.Brightness(1.15f);
+        });
 
-            if (!Directory.Exists(carpeta))
-                Directory.CreateDirectory(carpeta);
+        // -----------------------------------------
+        // IMAGEN PRINCIPAL
+        // -----------------------------------------
 
-            var nombreArchivo = $"{nombreBase}.jpg";
+        using var principal = image.CloneAs<Rgba32>();
 
-            var rutaCompleta = Path.Combine(
-                carpeta,
-                nombreArchivo);
-
-            using var stream = archivo.OpenReadStream();
-            using var image = await Image.LoadAsync(stream);
-
-            image.Mutate(x =>
-                x.Resize(new ResizeOptions
-                {
-                    Size = new Size(ancho, alto),
-                    Mode = ResizeMode.Pad,
-                    PadColor = Color.Black
-                }));
-
-            await image.SaveAsync(
-                rutaCompleta,
-                new JpegEncoder
-                {
-                    Quality = calidad
-                });
-
-            return ResultadoOperacion<string>.Ok(
-                $"/{carpetaRelativa}/{nombreArchivo}");
-        }
-        catch
+        principal.Mutate(x =>
         {
-            return ResultadoOperacion<string>.Fail(
-                "Ocurrió un error al guardar la imagen.");
-        }
+            x.Resize(new ResizeOptions
+            {
+                Size = new Size(ancho, alto),
+                Mode = ResizeMode.Pad,
+                PadColor = Color.Transparent
+            });
+        });
+
+        // -----------------------------------------
+        // COLOCAR IMAGEN PRINCIPAL
+        // SOBRE EL FONDO
+        // -----------------------------------------
+
+        fondo.Mutate(x =>
+        {
+            x.DrawImage(principal, 1f);
+        });
+
+        // -----------------------------------------
+        // GUARDAR
+        // -----------------------------------------
+
+        await fondo.SaveAsync(
+            rutaCompleta,
+            new JpegEncoder
+            {
+                Quality = calidad
+            });
+
+        return ResultadoOperacion<string>.Ok(
+            $"/{carpetaRelativa}/{nombreArchivo}");
     }
-
+    catch
+    {
+        return ResultadoOperacion<string>.Fail(
+            "Ocurrió un error al guardar la imagen.");
+    }
+}
     public static ResultadoOperacion EliminarImagen(string? ruta)
     {
         try
