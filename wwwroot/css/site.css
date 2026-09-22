@@ -274,3 +274,24 @@ body {
     }
 }
 
+#carouselSponsors .carousel-item {
+    transition: transform 1.2s ease-in-out;
+}
+
+@media (max-width: 767.98px) {
+
+    #carouselSponsors .carousel-item .row {
+        display: block;
+    }
+
+    #carouselSponsors .carousel-item .col {
+        width: 100%;
+    }
+
+    #carouselSponsors .carousel-item .col:not(:first-child) {
+        display: none;
+    }
+
+}
+
+
