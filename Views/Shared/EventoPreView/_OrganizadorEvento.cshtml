@@ -2,7 +2,7 @@
 @using InffoEventos.Enums;
 @{
     var bannerOrganizador = string.IsNullOrWhiteSpace(Model.Usuario?.banner)
-        ? Url.Content($"/Rutas.IMG_BANNER_PRODUCTORA_DEFAULT")
+        ? Url.Content($"/{Rutas.IMG_BANNER_PRODUCTORA_DEFAULT}")
         : Url.Content(Model.Usuario.banner);
 
   

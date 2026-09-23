@@ -93,6 +93,7 @@ namespace InffoEventos.Repositories
         public async Task<Evento?> ObtenerPorSlugAsync(string slug)
         {
             return await EventosPublicados()
+                .Include(e => e.Usuario)
                 .Include(e => e.TipoEvento)
                 .Include(e => e.Ubicacion)
                 .Include(e => e.Auspiciantes)

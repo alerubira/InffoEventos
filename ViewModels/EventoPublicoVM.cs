@@ -31,9 +31,9 @@ namespace InffoEventos.ViewModels
         public string? SitioWeb { get; set; }
 
         public string TipoEvento { get; set; } = string.Empty;
-
+        public UsuarioDetalleVM Usuario { get; set; } = new();
         public UbicacionPublicaVM Ubicacion { get; set; } = new();
-
+        
         public List<AuspiciantePublicoVM> Auspiciantes { get; set; } = new();
 
         public List<NotificacionPublicaVM> Notificaciones { get; set; } = new();

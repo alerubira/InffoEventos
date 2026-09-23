@@ -1,5 +1,6 @@
 @using InffoEventos.Enums
 @model InffoEventos.Models.Evento
+
 @{
     var bannerEvento = string.IsNullOrWhiteSpace(Model.imagenPrincipal)
         ? Url.Content($"/{Rutas.IMG_BANNER_EVENTO_DEFAULT}")

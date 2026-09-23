@@ -1,5 +1,9 @@
 @model InffoEventos.ViewModels.HomeIndexVM
+@{
+    var bannerEventoDefault = Url.Content($"/{Rutas.IMG_BANNER_EVENTO_DEFAULT}");
 
+  
+}
 @if (!Model.Eventos.Any())
 {
     <div class="alert alert-info text-center mt-4">
@@ -24,6 +28,15 @@ else
                     {
                        <div class="ratio ratio-16x9">
                             <img src="@evento.ImagenPrincipal"
+                                class="w-100 h-100"
+                                alt="@evento.Titulo"
+                                style="object-fit:cover;">
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ratio ratio-16x9">
+                            <img src="@bannerEventoDefault"
                                 class="w-100 h-100"
                                 alt="@evento.Titulo"
                                 style="object-fit:cover;">

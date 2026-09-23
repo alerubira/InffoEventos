@@ -1,0 +1,82 @@
+@model InffoEventos.ViewModels.EventoPublicoVM
+
+@{
+    var bannerOrganizador = string.IsNullOrWhiteSpace(Model.Usuario?.Banner)
+        ? Url.Content($"/{Rutas.IMG_BANNER_PRODUCTORA_DEFAULT}")
+        : Url.Content(Model.Usuario.Banner);
+
+  
+}
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+        <h5 class="mb-0">Organizador</h5>
+         @if (!string.IsNullOrWhiteSpace(Model.Usuario?.NombreOrganizacion))
+            {
+                 <h3 class="mb-0">@Model.Usuario.NombreOrganizacion</h3>
+            }
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 col-md-8 col-lg-6">
+                <img src="@bannerOrganizador"
+                      asp-append-version="true"
+                     class="img-fluid rounded shadow-sm"
+                     alt="Banner del organizador" />
+            </div>
+        </div>
+
+        <div class="text-center">
+
+         @{
+                var nombreOrganizacion = Model.Usuario?.NombreOrganizacion;
+                var nombre = Model.Usuario?.Nombre;
+
+                var nombreMostrar = !string.IsNullOrWhiteSpace(nombreOrganizacion)
+                    ? nombreOrganizacion
+                    : !string.IsNullOrWhiteSpace(nombre)
+                        ? nombre
+                        : "?";
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.Usuario?.Logo))
+            {
+                <img src="@Model.Usuario.Logo"
+                    asp-append-version="true"
+                    class="rounded-circle mb-3"
+                    style="width:120px;height:120px;object-fit:cover;"
+                    alt="Perfil del organizador" />
+            }
+            else
+            {
+                <div class="bg-secondary rounded-circle d-inline-flex justify-content-center align-items-center text-white mb-3"
+                    style="width:120px;height:120px;font-size:40px;font-weight:600;">
+                    @nombreMostrar[0]
+                </div>
+            }
+
+            <h4 class="mb-2">
+                @($"{Model.Usuario?.Nombre} {Model.Usuario?.Apellido}")
+            </h4>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Usuario?.Email))
+            {
+                <p class="mb-1 text-muted">
+                    @Model.Usuario.Email
+                </p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.Usuario?.Telefono))
+            {
+                <p class="mb-0 text-muted">
+                    @Model.Usuario.Telefono
+                </p>
+            }
+
+        </div>
+       
+    </div>
+</div>

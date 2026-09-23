@@ -152,6 +152,16 @@ namespace InffoEventos.Services
                     Latitud = evento.Ubicacion?.latitud,
                     Longitud = evento.Ubicacion?.longitud
                 },
+                Usuario = new UsuarioDetalleVM
+                {
+                    Nombre = evento.Usuario?.nombre ?? string.Empty,
+                    Apellido= evento.Usuario?.apellido ?? string.Empty,
+                    Email = evento.Usuario?.email ?? string.Empty,
+                    Telefono=evento.Usuario?.telefono ?? string.Empty,
+                    Banner = evento.Usuario?.banner ?? string.Empty,
+                    Logo = evento.Usuario?.logo ?? string.Empty,
+                    NombreOrganizacion = evento.Usuario?.nombreOrganizacion ?? string.Empty
+                },
 
                 Auspiciantes = evento.Auspiciantes
                     .Select(a => new AuspiciantePublicoVM
