@@ -3,18 +3,7 @@
 @{
     ViewData["Title"] = "Mi Perfil";
 }
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Success"]
-    </div>
-}
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["Error"]
-    </div>
-}
+@await Html.PartialAsync("_MostrarMensajes")
 
 <div class="container mt-4">
 

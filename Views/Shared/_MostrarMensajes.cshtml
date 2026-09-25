@@ -1,0 +1,58 @@
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1100">
+
+    <div id="toastMensaje"
+         class="toast align-items-center border-0"
+         role="alert"
+         aria-live="assertive"
+         aria-atomic="true">
+
+        <div class="d-flex">
+
+            <div id="toastTexto" class="toast-body"></div>
+
+            <button type="button"
+                    class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function mostrarToast(mensaje, exito = true) {
+
+        const toast = document.getElementById("toastMensaje");
+        const texto = document.getElementById("toastTexto");
+
+        texto.textContent = mensaje;
+
+        toast.classList.remove("bg-success", "bg-danger");
+
+        toast.classList.add(exito ? "bg-success" : "bg-danger");
+        toast.classList.add("text-white");
+
+        bootstrap.Toast.getOrCreateInstance(toast).show();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        @if (TempData["Exito"] != null)
+        {
+            <text>
+                mostrarToast(@Html.Raw(Json.Serialize(TempData["Exito"])), true);
+            </text>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <text>
+                mostrarToast(@Html.Raw(Json.Serialize(TempData["Error"])), false);
+            </text>
+        }
+
+    });
+</script>

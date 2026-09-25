@@ -17,14 +17,7 @@
                         </p>
                     </div>
 
-                    @if (TempData["Exito"] != null)
-                    {
-                        <div class="alert alert-success">@TempData["Exito"]</div>
-                    }
-                    @if (TempData["Error"] != null)
-                    {
-                        <div class="alert alert-danger">@TempData["Error"]</div>
-                    }
+                    @await Html.PartialAsync("_MostrarMensajes")
 
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 

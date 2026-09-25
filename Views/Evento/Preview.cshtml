@@ -3,55 +3,8 @@
 @using System.Security.Claims
 @using InffoEventos.Enums
 
-<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1100">
 
-    <div id="toastMensaje"
-         class="toast align-items-center border-0"
-         role="alert"
-         aria-live="assertive"
-         aria-atomic="true">
-
-        <div class="d-flex">
-
-            <div id="toastTexto" class="toast-body"></div>
-
-            <button type="button"
-                    class="btn-close btn-close-white me-2 m-auto"
-                    data-bs-dismiss="toast">
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-@if (TempData["Exito"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="bi bi-check-circle-fill"></i>
-        @TempData["Exito"]
-
-        <button type="button"
-                class="btn-close"
-                data-bs-dismiss="alert"
-                aria-label="Cerrar">
-        </button>
-    </div>
-}
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <i class="bi bi-exclamation-triangle-fill"></i>
-        @TempData["Error"]
-
-        <button type="button"
-                class="btn-close"
-                data-bs-dismiss="alert"
-                aria-label="Cerrar">
-        </button>
-    </div>
-}
-@await Html.PartialAsync("_Mensajes")
+@await Html.PartialAsync("_MostrarMensajes")
 @await Html.PartialAsync("EventoPreView/_HeaderPreView", Model)
 @await Html.PartialAsync("EventoPreView/_BannerEvento", Model)
 @await Html.PartialAsync("EventoPreView/_DatosGeneralesEvento", Model)
@@ -75,21 +28,5 @@
     <script src="~/js/preViewActualizar.js" asp-append-version="true"></script>
     <script src="~/js/ActualizarContadoresTxA.js" asp-append-version="true"></script>
 }
-<script>
-    function mostrarToast(mensaje, exito = true) {
 
-    const toast = document.getElementById("toastMensaje");
-    const texto = document.getElementById("toastTexto");
-
-    texto.textContent = mensaje;
-
-    toast.classList.remove("bg-success", "bg-danger");
-
-    toast.classList.add(exito ? "bg-success" : "bg-danger");
-
-    toast.classList.add("text-white");
-
-    bootstrap.Toast.getOrCreateInstance(toast).show();
-}
-</script>
 

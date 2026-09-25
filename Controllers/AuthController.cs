@@ -140,7 +140,7 @@ namespace InffoEventos.Controllers
             // -----------------------
             // 5. REDIRECCIÓN FINAL
             // -----------------------
-            TempData["Success"] =
+            TempData["Exito"] =
                 resultado.Mensaje ?? Constants.MensajesSistema.EXITO;
 
             return RedirectToAction("Login");
@@ -237,7 +237,7 @@ namespace InffoEventos.Controllers
                 Request.Scheme
             );
 
-            TempData["Success"] =
+            TempData["Exito"] =
                 Constants.MensajesSistema.ExisteEmaiInstrucciones;
 
             return RedirectToAction(nameof(ForgotPassword));
@@ -294,7 +294,7 @@ namespace InffoEventos.Controllers
                 return View(model);
             }
 
-            TempData["Success"] =
+            TempData["Exito"] =
                 resultado.Mensaje
                 ?? Constants.MensajesSistema.EXITO;
 

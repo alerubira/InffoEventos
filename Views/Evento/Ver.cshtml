@@ -3,23 +3,7 @@
 @{
     ViewData["Title"] = Model.Titulo;
 }
-    @if (TempData["Exito"] != null)
-        {
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="bi bi-check-circle-fill me-2"></i>
-                @TempData["Exito"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-            </div>
-        }
-
-        @if (TempData["Error"] != null)
-        {
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                @TempData["Error"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-            </div>
-        }
+   @await Html.PartialAsync("_MostrarMensajes")
 @await Html.PartialAsync("EventoPublico/_HeaderEvento", Model)
 
 @await Html.PartialAsync("EventoPublico/_BannerEvento", Model)

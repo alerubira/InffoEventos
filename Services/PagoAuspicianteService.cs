@@ -63,9 +63,12 @@ namespace InffoEventos.Services
 
                 _context.DatosFacturacion.Add(model.DatosFacturacion);
             }
-            
-
-            _context.PagoAuspiciante.Add(model);
+            else
+            {
+                model.DatosFacturacion = null;
+                model.idDatosFacturacion = null;
+            }
+           _context.PagoAuspiciante.Add(model);
 
             await _context.SaveChangesAsync();
 

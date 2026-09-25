@@ -62,7 +62,7 @@ namespace InffoEventos.Controllers
             }
            
 
-                    TempData["Success"] =
+                    TempData["Exito"] =
                 resultado.Mensaje ?? "Perfil editado exitosamente.";
 
             return RedirectToAction(nameof(Detalle));
@@ -95,7 +95,7 @@ namespace InffoEventos.Controllers
             }
            
 
-                TempData["Success"] =
+                TempData["Exito"] =
                 resultado.Mensaje ?? "Contraseña editada exitosamente.";
 
          
@@ -117,7 +117,7 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = resultado.Mensaje ?? "Error al actualizar el logo.";
                 return RedirectToAction(nameof(Detalle));
             }
-            TempData["Success"] = "Logo actualizado correctamente.";
+            TempData["Exito"] = "Logo actualizado correctamente.";
 
             return RedirectToAction(nameof(Detalle));
         }
@@ -136,7 +136,7 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = resultado.Mensaje ?? "Error al actualizar el banner.";
                 return RedirectToAction(nameof(Detalle));
             }
-            TempData["Success"] = "Banner actualizado correctamente.";
+            TempData["Exito"] = "Banner actualizado correctamente.";
 
             return RedirectToAction(nameof(Detalle));
         }

@@ -138,7 +138,7 @@ namespace InffoEventos.Controllers
                 TempData["Error"] = resultado.Mensaje ?? "Error al actualizar el banner.";
                 return RedirectToAction(nameof(Preview), new { id = idEvento });
             }
-            TempData["Success"] = "Banner actualizado correctamente.";
+            TempData["Exito"] = "Banner actualizado correctamente.";
 
             return RedirectToAction(nameof(Preview), new { id = idEvento });
         } 

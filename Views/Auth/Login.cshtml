@@ -17,12 +17,7 @@
                     <h2 class="mb-4 text-center">
                         Ingresar a tu cuenta
                     </h2>
-                            @if (TempData["Error"] != null)
-                            {
-                                <div class="alert alert-danger">
-                                    @TempData["Error"]
-                                </div>
-                            }
+                            @await Html.PartialAsync("_MostrarMensajes")
                             <div asp-validation-summary="All" class="text-danger"></div>
                             <form asp-controller="Auth" asp-action="Login" method="post">
 
