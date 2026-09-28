@@ -12,7 +12,7 @@ public class InformacionEntradasVM
     [Display(Name = "lugar de venta")]
     [StringLength(1000)]
      public string lugarVenta { get; set; } = string.Empty;
-     [Required]
+     [Required (ErrorMessage =  "El precio de la entrada es obligatorio.")]
     [Range(0, double.MaxValue, ErrorMessage = "El precio debe ser un valor positivo.")]
      public decimal? precioEntrada { get; set; }
 }
