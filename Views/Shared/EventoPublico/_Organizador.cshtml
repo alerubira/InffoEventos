@@ -65,14 +65,14 @@
             @if (!string.IsNullOrWhiteSpace(Model.Usuario?.Email))
             {
                 <p class="mb-1 text-muted">
-                    @Model.Usuario.Email
+                    @($"Email: {Model.Usuario.Email}")
                 </p>
             }
 
             @if (!string.IsNullOrWhiteSpace(Model.Usuario?.Telefono))
             {
                 <p class="mb-0 text-muted">
-                    @Model.Usuario.Telefono
+                    @($"Teléfono: {Model.Usuario.Telefono}")
                 </p>
             }
 

@@ -22,6 +22,7 @@ public class DatosGeneralesEventoVM
     public DateTime fechaEvento { get; set; }
 
      [Required (ErrorMessage =  "La hora del evento es obligatoria.")]
+    [Display(Name = "Hora del evento")]
     public TimeSpan? horaEvento { get; set; }
     
     [Range(0, double.MaxValue, ErrorMessage = "El precio debe ser un valor positivo.")]
