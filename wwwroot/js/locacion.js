@@ -1,28 +1,47 @@
 document
-.getElementById("provincia")
-.addEventListener("change", async function () {
+    .getElementById("provincia")
+    .addEventListener("change", async function () {
 
-    const provincia = this.value;
+        const provincia = this.value;
 
-    const response =
-        await fetch(`/Evento/ObtenerLocalidades?provincia=${encodeURIComponent(provincia)}`);
+        const select = document.getElementById("ciudad");
 
-    const localidades =
-        await response.json();
+        select.innerHTML = "";
 
-    const select =
-        document.getElementById("ciudad");
+        if (!provincia) {
+            return;
+        }
 
-    select.innerHTML = "";
+        try {
 
-    localidades.forEach(localidad => {
+            const response =
+                await fetch(
+                    `/Evento/ObtenerLocalidades?provincia=${encodeURIComponent(provincia)}`
+                );
 
-        const option =
-            document.createElement("option");
+            if (!response.ok) {
+                throw new Error();
+            }
 
-        option.value = localidad.nombre;
-        option.textContent = localidad.nombre;
+            const localidades =
+                await response.json();
 
-        select.appendChild(option);
+            localidades.forEach(localidad => {
+
+                const option =
+                    document.createElement("option");
+
+                option.value = localidad.nombre;
+                option.textContent = localidad.nombre;
+
+                select.appendChild(option);
+            });
+
+        } catch (error) {
+
+            mostrarToast(
+                "No se pudieron cargar las localidades. Intente nuevamente.",
+                false
+            );
+        }
     });
-});
