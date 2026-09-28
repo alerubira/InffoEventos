@@ -34,8 +34,8 @@
                                 @foreach (var sponsor in auspiciantesMostrar)
                                 {
                                     var imagen = string.IsNullOrWhiteSpace(sponsor.imagen)
-                                        ? Url.Content($"~/img_defaults/banner-default.png")
-                                        : Url.Content(sponsor.imagen);
+                                    ? Url.Content($"/{Rutas.IMG_BANNER_AUSPICIANTE_DEFAULT}")
+                                    : Url.Content(sponsor.imagen);
 
                                     <div class="carousel-item @(primero ? "active" : "")">
 
