@@ -39,38 +39,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     filtroTipoEvento.addEventListener("change", () => {
         limpiarSeleccionesMenosActual(filtroTipoEvento);
-        filtrarEventos(
-            "idTipoEvento",
-            filtroTipoEvento.value,
-            "No se pudieron cargar los eventos por tipo."
-        );
+        if (filtroTipoEvento.value !== "0") 
+        {
+            filtrarEventos(
+                "idTipoEvento",
+                filtroTipoEvento.value,
+                "No se pudieron cargar los eventos por tipo."
+            );
+        }
     });
      // Filtro: provincia
-    const filtroProvincia =
-        document.getElementById("filtroProvincia");
+    filtroProvincia.addEventListener("change", async () => {
 
-        filtroProvincia.addEventListener("change", async () => {
-         limpiarSeleccionesMenosActual(filtroProvincia);
-        const hayEventos =await filtrarEventos(
-            "provincia",
-            filtroProvincia.value,
-            "No se pudieron cargar los eventos por provincia."
-        );
+        limpiarSeleccionesMenosActual(filtroProvincia);
+            if (filtroProvincia.value !== "0") 
+            {
+                const hayEventos = await filtrarEventos(
+                    "provincia",
+                    filtroProvincia.value,
+                    "No se pudieron cargar los eventos por provincia."
+                );
 
-        if (hayEventos) {
-            await cargarLocalidades(filtroProvincia.value);
-        }
-        else {
-            const filtroLocalidad =
-                document.getElementById("filtroLocalidad");
+                if (filtroProvincia.value !== "" && hayEventos) {
 
-            filtroLocalidad.disabled = true;
+                    await cargarLocalidades(filtroProvincia.value);
 
-            filtroLocalidad.innerHTML = `
-                <option value="">
-                    No hay localidades disponibles
-                </option>
-            `;
+                } else {
+
+                    filtroLocalidad.disabled = true;
+
+                    filtroLocalidad.innerHTML = `
+                        <option value="">
+                            Seleccione una provincia
+                        </option>
+                    `;
+                }
         }
     });
       // Filtro: tipo de evento
@@ -150,14 +153,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     function limpiarSeleccionesMenosActual(filtro) {
         if (filtro !== filtroTipoEvento) {
-            filtroTipoEvento.value = "";
+            filtroTipoEvento.value = 0;
         }
         if (filtro !== filtroProvincia) {
-            filtroProvincia.value = "";
+            filtroProvincia.value = 0;
         }
         if (filtro !== filtroLocalidad) {
-            filtroLocalidad.value = "";
-        }
+
+        filtroLocalidad.disabled = true;
+
+        filtroLocalidad.innerHTML = `
+            <option value="">
+                Seleccione una provincia
+            </option>
+        `;
+    }
     }
 
 });

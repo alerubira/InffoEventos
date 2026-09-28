@@ -15,6 +15,7 @@
                 </label>
 
                 <select id="filtroTipoEvento" class="form-select filtro-select">
+                    <option value="0">Filtrar...</option>
                     <option value="">Todos</option>
 
                     @foreach (var tipo in Model.TiposEvento)
@@ -36,7 +37,8 @@
                 </label>
 
                 <select id="filtroProvincia" class="form-select filtro-select">
-                    <option value="">Todas</option>
+                    <option value="0">Filtrar...</option>
+                    <option value="">Todos</option>
 
                     @foreach (var provincia in Model.Provincias)
                     {
