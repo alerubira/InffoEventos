@@ -39,6 +39,16 @@ namespace InffoEventos.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Crear(SuscripcionEventoVM model)
         {
+             if (model.Endpoint == null ||
+                model.P256dh == null ||
+                model.Auth == null)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "La suscripción a las notificaciones no está disponible. Debes autorizar las notificaciones para continuar."
+                );
+            }
+
             if (!ModelState.IsValid)
                 return View(model);
 
