@@ -8,6 +8,7 @@ using InffoEventos.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using InffoEventos.Services.Interfaces;
+using InffoEventos.Enums;
 
 namespace InffoEventos.Controllers
 {
@@ -37,13 +38,28 @@ namespace InffoEventos.Controllers
          [Authorize(Policy = "Administrador")]
         public async Task<IActionResult> Index()
         { 
-           var eventosResult=await _eventoService.ObtenerEventos();
+           var eventosResult=await _eventoService.ObtenerEventos(null);
             if (!eventosResult.Exito)
             {
                  ModelState.AddModelError("", eventosResult.Mensaje ?? "Sin Eventos");
                   return View();
             }
             return View(eventosResult.Datos);
+        }
+         [HttpGet]
+         [Authorize(Policy = "Administrador")]
+        public async Task<IActionResult> Filtrar(EstadoEvento? estadoEvento)
+        {
+            var resultado = await _eventoService.ObtenerEventos(estadoEvento);
+
+            if (resultado.Datos == null ||!resultado.Exito )
+            {
+               ModelState.AddModelError("", resultado.Mensaje ?? "Sin Eventos");
+
+                return PartialView("Evento/_TablaEventos", new Evento());
+            }
+
+            return PartialView("Evento/_TablaEventos", resultado.Datos);
         }
         [HttpGet]
         public async Task<IActionResult> IndexPersonal()

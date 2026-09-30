@@ -221,14 +221,28 @@ namespace InffoEventos.Services
             }
             return ResultadoOperacion<Evento>.Ok(evento);
         }
-        public async Task<ResultadoOperacion<List<Evento>>> ObtenerEventos()
+        public async Task<ResultadoOperacion<List<Evento>>> ObtenerEventos(EstadoEvento? estado)
         {
-            var eventos = await  _eventoRepository.ObtenerEventosAsync();
-            if(eventos==null|| eventos.Count==0 )
+             List<Evento> eventos;
+            if(estado == null)
             {
-                 return ResultadoOperacion<List<Evento>>.Fail(
-                    MensajesSistema.ObjetoNoEncontrado);
+                eventos = await  _eventoRepository.ObtenerEventosAsync();
+                if(eventos==null|| eventos.Count==0 )
+                {
+                    return ResultadoOperacion<List<Evento>>.Fail(
+                        MensajesSistema.ObjetoNoEncontrado);
+                }
             }
+            else
+            {
+                 eventos = await  _eventoRepository.ObtenerEventosPorEstadoAsync((EstadoEvento)estado);
+                if(eventos==null|| eventos.Count==0 )
+                {
+                    return ResultadoOperacion<List<Evento>>.Fail(
+                        MensajesSistema.ObjetoNoEncontrado);
+                }
+            }
+            
 
             return ResultadoOperacion<List<Evento>>.Ok(eventos);
         }

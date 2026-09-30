@@ -1,4 +1,5 @@
 using InffoEventos.Models;
+using InffoEventos.Enums;
 
 
     public interface IEventoRepository
@@ -18,6 +19,7 @@ using InffoEventos.Models;
 
         Task<Evento?> ObtenerPorSlugAsync(string slug);
         Task<List<Evento>> ObtenerEventosAsync ();
+        Task<List<Evento>> ObtenerEventosPorEstadoAsync (EstadoEvento estado);
         Task<List<Evento>> ObtenerEventosPublicadosVencidosPorFechaEventoAsync();
 
         Task<List<Evento>> ObtenerEventosPublicadosVencidosPorFinPublicacionAsync();

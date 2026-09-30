@@ -1,0 +1,28 @@
+@model IEnumerable<InffoEventos.Models.Evento>
+@using InffoEventos.Enums    
+    <!-- Filtros -->
+<div class="filtros-eventos-wrapper mt-3">
+
+    <div class="filtros-eventos">
+
+            <!-- Por estado de evento -->
+            <div class="filtro-item">
+                <label for="filtroEstadoEvento" class="filtro-label">
+                    Estado de evento
+                </label>
+
+                <select id="filtroEstadoEvento" class="form-select filtro-select">
+                    <option value="0">Filtrar...</option>
+                    <option value="">Todos</option>
+
+                    @foreach (var estado in Enum.GetValues<EstadoEvento>())
+                    {
+                        <option value="@((int)estado)">
+                            @estado
+                        </option>
+                    }
+                </select>
+            </div>
+        
+    </div>
+</div>    

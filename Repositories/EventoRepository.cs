@@ -104,6 +104,12 @@ namespace InffoEventos.Repositories
         {
              return await _context.Evento.ToListAsync();
         }
+        public async Task<List<Evento>> ObtenerEventosPorEstadoAsync(EstadoEvento estado)
+        {
+            return await _context.Evento
+                .Where(e => e.estadoEvento == estado)
+                .ToListAsync();
+        }
       private IQueryable<Evento> EventosPublicados()
         {
             var ahora = DateTime.Now;

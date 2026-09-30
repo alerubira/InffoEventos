@@ -1,6 +1,6 @@
 using InffoEventos.ViewModels;
 using InffoEventos.Models;
-
+using InffoEventos.Enums;
 
 namespace InffoEventos.Services.Interfaces
 {
@@ -11,7 +11,7 @@ namespace InffoEventos.Services.Interfaces
         Task<ResultadoOperacion<List<Evento>>> ObtenerEventosPorOrganizador();
         Task<ResultadoOperacion<Evento>> ObtenerEventoCompleto(int idEvento);
         Task<ResultadoOperacion<EventoPublicoVM>> ObtenerEventoPublico(string slug);
-        Task<ResultadoOperacion<List<Evento>>> ObtenerEventos();
+        Task<ResultadoOperacion<List<Evento>>> ObtenerEventos(EstadoEvento? estado);
         Task<ResultadoOperacion> ActualizarBanner(
             int idUsuario,
             IFormFile banner
