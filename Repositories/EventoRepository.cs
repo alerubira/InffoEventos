@@ -104,9 +104,10 @@ namespace InffoEventos.Repositories
         {
              return await _context.Evento.ToListAsync();
         }
-        private IQueryable<Evento> EventosPublicados()
+      private IQueryable<Evento> EventosPublicados()
         {
             var ahora = DateTime.Now;
+            var hoy = ahora.Date;
 
             return _context.Evento
                 .AsNoTracking()
@@ -115,7 +116,8 @@ namespace InffoEventos.Repositories
                     e.fechaInicioPublicacion.HasValue &&
                     e.fechaFinPublicacion.HasValue &&
                     e.fechaInicioPublicacion.Value <= ahora &&
-                    e.fechaFinPublicacion.Value >= ahora);
+                    e.fechaFinPublicacion.Value >= ahora &&
+                    e.fechaEvento.Date >= hoy);
         }
 
         public async Task<List<Evento>> ObtenerEventosPublicadosVencidosPorFechaEventoAsync()
