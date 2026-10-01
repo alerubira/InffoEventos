@@ -1,0 +1,52 @@
+@model List<InffoEventos.ViewModels.ImagenPorDefectoItemVM>
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Imágenes por defecto</h2>
+    </div>
+
+    <div class="mb-4">
+        <a asp-controller="ImagenPorDefecto"
+           asp-action="Create"
+           class="btn btn-success w-100 admin-btn">
+            Crear
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var imagen in Model)
+        {
+            <div class="col-12 col-md-6">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-header">
+                        <strong>@imagen.Nombre</strong>
+                    </div>
+
+                    <div class="card-body text-center">
+
+                        <img src="~/@imagen.Ruta"
+                             alt="@imagen.Nombre"
+                             class="img-fluid rounded mb-3"
+                             style="max-height: 250px; object-fit: contain;">
+
+                        <a asp-controller="ImagenPorDefecto"
+                           asp-action="Edit"
+                           asp-route-tipoImagen="@imagen.TipoImagen"
+                           class="btn btn-primary w-100">
+                            Editar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

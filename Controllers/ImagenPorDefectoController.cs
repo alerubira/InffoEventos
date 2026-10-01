@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using InffoEventos.ViewModels;
+using InffoEventos.ClasesCentralizada;
+using InffoEventos.Enums;
 
 namespace InffoEventos.Controllers
 {
@@ -13,10 +15,15 @@ namespace InffoEventos.Controllers
         {
             _imagenPorDefectoService = imagenPorDefectoService;
         }
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View(ImagenesPorDefecto.Lista);
+        }
          [HttpGet]
         public IActionResult Create()
         {
-             
+             ViewBag.EsEdicion = false;
             return View();
         }
         [HttpPost]
@@ -24,6 +31,7 @@ namespace InffoEventos.Controllers
         {
             if (!ModelState.IsValid)
             {
+                 ViewBag.EsEdicion = false;
                 return View(model);
             }
 
@@ -31,9 +39,29 @@ namespace InffoEventos.Controllers
             if (!resultado.Exito)
             {
                  ModelState.AddModelError("", resultado.Mensaje ?? "Error al subir imagen.");
+                  ViewBag.EsEdicion = false;
                 return View(model);
             }
-            return RedirectToAction("Index","Evento");
+            return RedirectToAction("Index");
+        }
+        [HttpGet]
+        public IActionResult Edit(TipoImagen tipoImagen)
+        {
+            ViewBag.EsEdicion = true;
+
+            var model = new ImagenPorDefectoViewModel
+            {
+                TipoImagen = tipoImagen,
+                RutaActual = ObtenerRutaImagen(tipoImagen)
+            };
+
+            return View("Create", model);
+        }
+        private string? ObtenerRutaImagen(TipoImagen tipoImagen)
+        {
+            return ImagenesPorDefecto.Lista
+                .FirstOrDefault(x => x.TipoImagen == tipoImagen)
+                ?.Ruta;
         }
     }
 }
