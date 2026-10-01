@@ -70,7 +70,7 @@ public class HomeController : Controller
     {
         return View();
     }
-    public IActionResult ComoFunsiona()
+    public IActionResult ComoFunciona()
     {
         return View();
     }
