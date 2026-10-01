@@ -14,6 +14,8 @@
                 <th>@Html.DisplayNameFor(model => model.idEvento)</th>
                 <th>@Html.DisplayNameFor(model => model.titulo)</th>
                 <th>@Html.DisplayNameFor(model => model.estadoEvento)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaEvento)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaFinPublicacion)</th>
                 <th>Acceder</th>
             </tr>
         </thead>
@@ -29,6 +31,12 @@
                         </td>
                         <td>
                             @evento?.estadoEvento
+                        </td>
+                         <td>
+                            @evento?.fechaEvento
+                        </td>
+                         <td>
+                            @evento?.fechaFinPublicacion
                         </td>
                         
                         <td>
