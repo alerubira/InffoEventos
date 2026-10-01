@@ -1,0 +1,92 @@
+
+@{
+    ViewData["Title"] = "Acciones del Administrador";
+}
+
+<div class="container py-4">
+
+    <h1 class="mb-4">Acciones del Administrador</h1>
+
+    <div class="row g-3">
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="Rol" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Roles
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="TipoEvento" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Tipo Eventos
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="TipoDenuncia" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Tipo Denuncias
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="Denuncia" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Denuncias
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="Promocion" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Promociones
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="TipoPagoEvento" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Tipos de Pago Evento
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="TipoPagoAuspiciante" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Tipos de Pago Auspiciante
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="ImagenPorDefecto" asp-action="Create"
+               class="btn btn-success w-100 admin-btn">
+                Imágenes por Defecto
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="PagoEvento" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Pagos de Eventos
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="PagoAuspiciante" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Pagos de Auspiciantes
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <a asp-controller="Evento" asp-action="Index"
+               class="btn btn-success w-100 admin-btn">
+                Eventos
+            </a>
+        </div>
+
+    </div>
+</div>
+
+

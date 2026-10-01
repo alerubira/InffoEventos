@@ -140,5 +140,11 @@ namespace InffoEventos.Controllers
 
             return RedirectToAction(nameof(Detalle));
         }
+        [HttpGet]
+        [Authorize(Policy = "Administrador")]
+        public IActionResult AccionesAdministrador()
+        {
+            return View();
+        }
     }
 }

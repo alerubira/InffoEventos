@@ -293,5 +293,22 @@ body {
     }
 
 }
+.admin-btn {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        white-space: normal;
+        font-weight: 500;
+        border-radius: 10px;
+        transition: background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.admin-btn:hover {
+    background-color: #157347;
+    transform: translateY(-2px);
+}
 
 
