@@ -221,26 +221,49 @@ namespace InffoEventos.Services
             }
             return ResultadoOperacion<Evento>.Ok(evento);
         }
-        public async Task<ResultadoOperacion<List<Evento>>> ObtenerEventos(EstadoEvento? estado)
+        public async Task<ResultadoOperacion<List<Evento>>> ObtenerEventos(EstadoEvento? estado
+        ,bool? vencidosEliminables)
         {
              List<Evento> eventos;
-            if(estado == null)
+            if(estado != null)
             {
-                eventos = await  _eventoRepository.ObtenerEventosAsync();
-                if(eventos==null|| eventos.Count==0 )
+                eventos = await  _eventoRepository.ObtenerEventosPorEstadoAsync((EstadoEvento)estado);
+                if(eventos==null )
                 {
                     return ResultadoOperacion<List<Evento>>.Fail(
                         MensajesSistema.ObjetoNoEncontrado);
+                }
+                if (eventos.Count == 0)
+                {
+                    return ResultadoOperacion<List<Evento>>.Ok(new List<Evento>());
+                }
+            }
+            else if(vencidosEliminables == true)
+            {
+                 eventos = await  _eventoRepository.ObtenerEventosVencidosEliminablesAsync();
+                if(eventos==null )
+                {
+                    return ResultadoOperacion<List<Evento>>.Fail(
+                        MensajesSistema.ObjetoNoEncontrado);
+                }
+                 if (eventos.Count == 0)
+                {
+                    return ResultadoOperacion<List<Evento>>.Ok(new List<Evento>());
                 }
             }
             else
             {
-                 eventos = await  _eventoRepository.ObtenerEventosPorEstadoAsync((EstadoEvento)estado);
-                if(eventos==null|| eventos.Count==0 )
+                 eventos = await  _eventoRepository.ObtenerEventosAsync();
+                if(eventos==null )
                 {
                     return ResultadoOperacion<List<Evento>>.Fail(
                         MensajesSistema.ObjetoNoEncontrado);
                 }
+                 if (eventos.Count == 0)
+                {
+                    return ResultadoOperacion<List<Evento>>.Ok(new List<Evento>());
+                }
+                
             }
             
 

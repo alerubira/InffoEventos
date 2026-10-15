@@ -38,7 +38,7 @@ namespace InffoEventos.Controllers
          [Authorize(Policy = "Administrador")]
         public async Task<IActionResult> Index()
         { 
-           var eventosResult=await _eventoService.ObtenerEventos(null);
+           var eventosResult=await _eventoService.ObtenerEventos(null,null);
             if (!eventosResult.Exito)
             {
                  ModelState.AddModelError("", eventosResult.Mensaje ?? "Sin Eventos");
@@ -48,15 +48,16 @@ namespace InffoEventos.Controllers
         }
          [HttpGet]
          [Authorize(Policy = "Administrador")]
-        public async Task<IActionResult> Filtrar(EstadoEvento? estadoEvento)
+        public async Task<IActionResult> Filtrar(EstadoEvento? estadoEvento,
+        bool? vencidosEliminables)
         {
-            var resultado = await _eventoService.ObtenerEventos(estadoEvento);
+            var resultado = await _eventoService.ObtenerEventos(estadoEvento,vencidosEliminables);
 
             if (resultado.Datos == null ||!resultado.Exito )
             {
                ModelState.AddModelError("", resultado.Mensaje ?? "Sin Eventos");
 
-                return PartialView("Evento/_TablaEventos", new Evento());
+                return PartialView("Evento/_TablaEventos", new List<Evento>());
             }
 
             return PartialView("Evento/_TablaEventos", resultado.Datos);

@@ -3,6 +3,7 @@ using InffoEventos.Models;
 using InffoEventos.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using InffoEventos.Enums;
+using InffoEventos.Constants;
 
 namespace InffoEventos.Repositories
 {
@@ -108,6 +109,22 @@ namespace InffoEventos.Repositories
         {
             return await _context.Evento
                 .Where(e => e.estadoEvento == estado)
+                .ToListAsync();
+        }
+        public async Task<List<Evento>> ObtenerEventosVencidosEliminablesAsync()
+        {
+            var fechaActual = DateTime.Now.Date;
+            var fechaLimite = fechaActual.AddDays(-CantidadDias.DiasEliminable);
+
+            return await _context.Evento
+                .Where(e =>
+                    e.estadoEvento == EstadoEvento.Vencido &&
+                    (
+                        (e.fechaFinPublicacion.HasValue &&
+                        e.fechaFinPublicacion.Value.Date < fechaLimite)
+                        ||
+                        e.fechaEvento.Date < fechaLimite
+                    ))
                 .ToListAsync();
         }
       private IQueryable<Evento> EventosPublicados()

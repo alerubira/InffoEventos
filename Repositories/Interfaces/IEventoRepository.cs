@@ -23,4 +23,5 @@ using InffoEventos.Enums;
         Task<List<Evento>> ObtenerEventosPublicadosVencidosPorFechaEventoAsync();
 
         Task<List<Evento>> ObtenerEventosPublicadosVencidosPorFinPublicacionAsync();
+        Task<List<Evento>> ObtenerEventosVencidosEliminablesAsync();
     }

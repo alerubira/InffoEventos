@@ -1,5 +1,6 @@
 @model IEnumerable<InffoEventos.Models.Evento>
-@using InffoEventos.Enums    
+@using InffoEventos.Enums 
+@using InffoEventos.Constants   
     <!-- Filtros -->
 <div class="filtros-eventos-wrapper mt-3">
 
@@ -21,6 +22,17 @@
                             @estado
                         </option>
                     }
+                </select>
+            </div>
+            <!-- Por eventos vencidos más de 90 días -->
+            <div class="filtro-item">
+                <label for="filtroVencidosEliminables" class="filtro-label">
+                    Eliminables mas de @CantidadDias.DiasEliminable Dias
+                </label>
+
+                <select id="filtroVencidosEliminables" class="form-select filtro-select">
+                    <option value="false">No Eliminables</option>
+                    <option value="true">Sí Eliminables</option>
                 </select>
             </div>
         

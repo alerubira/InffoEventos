@@ -11,7 +11,8 @@ namespace InffoEventos.Services.Interfaces
         Task<ResultadoOperacion<List<Evento>>> ObtenerEventosPorOrganizador();
         Task<ResultadoOperacion<Evento>> ObtenerEventoCompleto(int idEvento);
         Task<ResultadoOperacion<EventoPublicoVM>> ObtenerEventoPublico(string slug);
-        Task<ResultadoOperacion<List<Evento>>> ObtenerEventos(EstadoEvento? estado);
+        Task<ResultadoOperacion<List<Evento>>> ObtenerEventos(EstadoEvento? estado,
+        bool? vencidosEliminables);
         Task<ResultadoOperacion> ActualizarBanner(
             int idUsuario,
             IFormFile banner

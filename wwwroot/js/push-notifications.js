@@ -40,8 +40,7 @@ if (formSuscripcion) {
 
     formSuscripcion.addEventListener('submit', async function (event) {
 
-        event.preventDefault();
-
+        event.preventDefault()
         // Comprobar soporte del navegador
         if (!('Notification' in window) ||
             !('serviceWorker' in navigator) ||

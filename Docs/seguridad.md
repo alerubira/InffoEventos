@@ -48,4 +48,4 @@ Este documento describe las medidas de seguridad implementadas en InffoEventos p
 
 - No exponer información sensible en respuestas HTTP.
 - Usar HTTPS en producción.
-- Mantener dependencias actualizadas.
+- Mantener dependencias actualizadas
