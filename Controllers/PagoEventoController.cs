@@ -88,7 +88,20 @@ namespace InffoEventos.Controllers
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(PagoEvento model)
         {
-            if (model.factura && model.DatosFacturacion == null)
+           if (!model.factura)
+            {
+                var claves = ModelState.Keys
+                    .Where(k => k.StartsWith(
+                        "DatosFacturacion.",
+                        StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                foreach (var clave in claves)
+                {
+                    ModelState.Remove(clave);
+                }
+            }
+            else if (model.DatosFacturacion == null)
             {
                 ModelState.AddModelError(
                     "DatosFacturacion",

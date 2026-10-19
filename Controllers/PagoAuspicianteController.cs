@@ -87,8 +87,44 @@ namespace InffoEventos.Controllers
             return View(cargarDatos(idEvento));
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PagoAuspiciante model)
         {
+            if (!model.factura)
+            {
+                var claves = ModelState.Keys
+                    .Where(k => k.StartsWith(
+                        "DatosFacturacion.",
+                        StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                foreach (var clave in claves)
+                {
+                    ModelState.Remove(clave);
+                }
+            }
+            else if (model.DatosFacturacion == null)
+            {
+                ModelState.AddModelError(
+                    "DatosFacturacion",
+                    "Debe completar los datos de facturación.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+               var tiposPagoAuspiciante = await _tipoPagoAuspicianteService.ObtenerTiposPagoAuspiciante();
+                if (!tiposPagoAuspiciante.Exito)
+                {
+                    ModelState.AddModelError("", tiposPagoAuspiciante.Mensaje ?? "Error interno.");
+                    ViewBag.TiposPagoAuspiciante = tiposPagoAuspiciante.Datos;
+                    return View(cargarDatos(model.idEvento));
+        
+                }
+
+                ViewBag.TiposPagoAuspiciante = tiposPagoAuspiciante.Datos;
+
+                return View(cargarDatos(model.idEvento));
+            }
             var result= await _pagoAuspicianteService.CrearPagoAuspiciante(model);
             if (!result.Exito)
             {

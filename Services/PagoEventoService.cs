@@ -62,6 +62,11 @@ namespace InffoEventos.Services
 
                 _context.DatosFacturacion.Add(model.DatosFacturacion);
             }
+             else
+            {
+                model.DatosFacturacion = null;
+                model.idDatosFacturacion = null;
+            }
 
             ActualizarEvento(resultadoEvento.Datos!, resultadoTipoPago.Datos!);
 
