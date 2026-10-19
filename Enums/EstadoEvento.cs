@@ -9,6 +9,7 @@ namespace InffoEventos.Enums
         Vencido = 5,
         Cancelado = 6,
         Suspendido_Momentaneamente = 7,
-        Eliminado =8
+        Eliminado =8,
+        VencidoNotificadoPreEliminacion= 9
     }
 }

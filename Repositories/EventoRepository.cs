@@ -127,6 +127,23 @@ namespace InffoEventos.Repositories
                     ))
                 .ToListAsync();
         }
+       public async Task<Evento?> ObtenerEventoVencidoEliminableAsync(int idEvento)
+        {
+            var fechaActual = DateTime.Now.Date;
+            var fechaLimite = fechaActual.AddDays(-CantidadDias.DiasEliminable);
+            return await _context.Evento
+                .Include(e => e.Usuario)
+                .Where(e =>
+                    e.idEvento == idEvento &&
+                    e.estadoEvento == EstadoEvento.Vencido &&
+                    (
+                        (e.fechaFinPublicacion.HasValue &&
+                        e.fechaFinPublicacion.Value.Date < fechaLimite)
+                        ||
+                        e.fechaEvento.Date < fechaLimite
+                    ))
+                .FirstOrDefaultAsync(e => e.idEvento == idEvento);
+        } 
       private IQueryable<Evento> EventosPublicados()
         {
             var ahora = DateTime.Now;

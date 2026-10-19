@@ -17,6 +17,7 @@
         }
     </div>
 }
+@await Html.PartialAsync("_MostrarMensajes")
 @await Html.PartialAsync("Evento/_FiltrosEventos", Model)
 <div id="tablaEventos" class="mt-3">
     @await Html.PartialAsync("Evento/_TablaEventos", Model)

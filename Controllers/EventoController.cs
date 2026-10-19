@@ -555,7 +555,7 @@ namespace InffoEventos.Controllers
                 return RedirectToAction(nameof(Preview), new { id = idEvento });
             }
 
-            TempData["Success"] = resultado.Mensaje ?? "Evento publicado correctamente.";
+            TempData["Exito"] = resultado.Mensaje ?? "Evento publicado correctamente.";
             return RedirectToAction(nameof(Preview), new { id = idEvento });
         }
         [AllowAnonymous]

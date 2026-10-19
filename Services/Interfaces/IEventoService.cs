@@ -26,6 +26,6 @@ namespace InffoEventos.Services.Interfaces
         Task<ResultadoOperacion<UbicacionActualizdaDTO>> ActualizarUbicacionEvento(UbicacionVM vm);
 
         Task<ResultadoOperacion> ActualizarEstadoEvento(EventoModificarEstadoVM vm);
-        Task<ResultadoOperacion> PublicarEvento(int idEvento);    
+        Task<ResultadoOperacion> PublicarEvento(int idEvento);     
         }
 }

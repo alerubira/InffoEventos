@@ -151,6 +151,25 @@ namespace InffoEventos.Services
                         colorBorde = "#ffeeba";
 
                         break;
+                    case EstadoEvento.VencidoNotificadoPreEliminacion:
+
+                        asunto = $"Aviso de Posible eliminacion del evento - {titulo}";
+
+                        mensaje = $@"
+                            Le informamos que el evento <strong>{titulo}</strong>
+                            lleva <strong>{CantidadDias.DiasEliminable} días</strong> vencido";
+
+                        detalle = @"
+                            Si desea continuar publicando el evento, 
+                            por favor actualice su información y 
+                            notifique al Equipo de InffoEventos.
+                            De lo contrario, el evento será eliminado de la plataforma";
+
+                        colorFondo = "#fff3cd";
+                        colorBorde = "#ffeeba";
+
+                        break;
+    
 
                     default:
 
@@ -261,6 +280,7 @@ namespace InffoEventos.Services
                     EstadoEvento.Vencido => "Vencido",
                     EstadoEvento.Cancelado => "Cancelado",
                     EstadoEvento.Suspendido_Momentaneamente => "Suspendido momentáneamente",
+                    EstadoEvento.VencidoNotificadoPreEliminacion => "Vencido (notificado antes de eliminación)",
                     _ => estado.ToString()
                 };
             }
