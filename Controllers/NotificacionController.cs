@@ -4,7 +4,7 @@ using InffoEventos.Models;
 
 namespace InffoEventos.Controllers
 {
-    [Authorize(Policy = "Organizador")]
+    [Authorize(Policy = "OrganizadorOAdministrador")]
     public class NotificacionController : Controller
     {
         private readonly INotificacionService _notificacionService;

@@ -38,6 +38,7 @@ namespace InffoEventos.Repositories
                 .Include(e => e.TipoEvento)
                 .Include(e => e.Ubicacion)
                 .Include(e => e.Auspiciantes)
+                .Include(e => e.Notificaciones)
                 .FirstOrDefaultAsync(e => e.idEvento == idEvento);
         }
         public async Task<bool> ActualizarEventoAsync(Evento evento)

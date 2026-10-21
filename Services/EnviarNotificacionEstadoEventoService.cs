@@ -67,56 +67,56 @@ namespace InffoEventos.Services
 
                     case EstadoEvento.Vencido:
 
-                    asunto = $"Su evento ha vencido - {titulo}";
+                        asunto = $"Su evento ha vencido - {titulo}";
 
-                    switch (motivoVencimiento)
-                    {
-                        case MotivoVencimientoEvento.FechaEvento:
+                        switch (motivoVencimiento)
+                        {
+                            case MotivoVencimientoEvento.FechaEvento:
 
-                            mensaje = $@"
-                                Le informamos que el evento <strong>{titulo}</strong>
-                                ha pasado al estado <strong>Vencido</strong> debido a que
-                                la fecha programada para su realización ya ha finalizado.";
+                                mensaje = $@"
+                                    Le informamos que el evento <strong>{titulo}</strong>
+                                    ha pasado al estado <strong>Vencido</strong> debido a que
+                                    la fecha programada para su realización ya ha finalizado.";
 
-                            detalle = @"
-                                La fecha del evento ya ha pasado y, por este motivo,
-                                el evento dejará de considerarse vigente en la plataforma.";
+                                detalle = @"
+                                    La fecha del evento ya ha pasado y, por este motivo,
+                                    el evento dejará de considerarse vigente en la plataforma.";
 
-                            break;
+                                break;
 
-                        case MotivoVencimientoEvento.FinPublicacion:
+                            case MotivoVencimientoEvento.FinPublicacion:
 
-                            mensaje = $@"
-                                Le informamos que el evento <strong>{titulo}</strong>
-                                ha pasado al estado <strong>Vencido</strong> debido a que
-                                ha finalizado el período de publicación contratado.";
+                                mensaje = $@"
+                                    Le informamos que el evento <strong>{titulo}</strong>
+                                    ha pasado al estado <strong>Vencido</strong> debido a que
+                                    ha finalizado el período de publicación contratado.";
 
-                            detalle = @"
-                                El período durante el cual el evento podía permanecer
-                                publicado en la plataforma ha finalizado.";
+                                detalle = @"
+                                    El período durante el cual el evento podía permanecer
+                                    publicado en la plataforma ha finalizado.";
 
-                            break;
+                                break;
 
-                        default:
+                            default:
 
-                            mensaje = $@"
-                                Le informamos que el evento <strong>{titulo}</strong>
-                                ha pasado al estado <strong>Vencido</strong>.";
+                                mensaje = $@"
+                                    Le informamos que el evento <strong>{titulo}</strong>
+                                    ha pasado al estado <strong>Vencido</strong>.";
 
-                            detalle = @"
-                                El evento ya no se encuentra vigente en la plataforma.";
+                                detalle = @"
+                                    El evento ya no se encuentra vigente en la plataforma.";
 
-                            break;
-                    }
+                                break;
+                        }
 
-                    colorFondo = "#e2e3e5";
-                    colorBorde = "#d6d8db";
+                        colorFondo = "#e2e3e5";
+                        colorBorde = "#d6d8db";
 
                     break;
 
                     case EstadoEvento.Cancelado:
 
-                        asunto = $"Su evento ha sido cancelado - {titulo}";
+                        asunto = $"Su evento - {titulo}- ha sido cancelado ";
 
                         mensaje = $@"
                             Le informamos que el evento <strong>{titulo}</strong>
@@ -169,6 +169,23 @@ namespace InffoEventos.Services
                         colorBorde = "#ffeeba";
 
                         break;
+                    case EstadoEvento.Eliminado:
+
+                        asunto = $"Su evento  - {titulo}- ha sido Borrado";
+
+                        mensaje = $@"
+                            Le informamos que el evento <strong>{titulo}</strong>
+                            ha sido Borrado por un administrador
+                            de InffoEventos.";
+
+                        detalle = @"
+                            El evento ya no se encuentra disponible en la plataforma y toda su información ha sido eliminada
+                            de la plataforma.";
+
+                        colorFondo = "#f8d7da";
+                        colorBorde = "#f5c6cb";
+
+                        break;    
     
 
                     default:
@@ -281,6 +298,7 @@ namespace InffoEventos.Services
                     EstadoEvento.Cancelado => "Cancelado",
                     EstadoEvento.Suspendido_Momentaneamente => "Suspendido momentáneamente",
                     EstadoEvento.VencidoNotificadoPreEliminacion => "Vencido (notificado antes de eliminación)",
+                    EstadoEvento.Eliminado => "Eliminado (Se borro toda la información del evento)",
                     _ => estado.ToString()
                 };
             }

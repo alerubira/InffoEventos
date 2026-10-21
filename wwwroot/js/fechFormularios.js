@@ -1,10 +1,35 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+const formEstadoEvento = document.getElementById("formEstadoEvento");
+const elementoModal = document.getElementById("modalConfirmarEliminacion");
+const botonConfirmar = document.getElementById("confirmarEliminacion");
+
+let eliminacionConfirmada = false;
+
+const modalConfirmacion = elementoModal
+    ? bootstrap.Modal.getOrCreateInstance(elementoModal)
+    : null;    
  const forms = document.querySelectorAll("form[data-fetch='true']");
     forms.forEach(form => {
         
         form.addEventListener("submit", async function (e) {
              console.log("Submit interceptado:", this.id);
+              // Confirmar antes de eliminar el evento
+            if (
+                this.id === "formEstadoEvento" &&
+                this.querySelector("[name='estadoEvento']").value === "Eliminado" &&
+                !eliminacionConfirmada
+            ) {
+                e.preventDefault();
+                modalConfirmacion.show();
+                return;
+            }
+
+            // La confirmación ya fue aceptada
+            if (this.id === "formEstadoEvento") {
+                eliminacionConfirmada = false;
+            }
+
             e.preventDefault();
 
             limpiarErrores(this);
@@ -49,6 +74,19 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     });
+    if (formEstadoEvento && botonConfirmar && modalConfirmacion) {
+
+            botonConfirmar.addEventListener("click", function () {
+                eliminacionConfirmada = true;
+                modalConfirmacion.hide();
+            });
+
+            elementoModal.addEventListener("hidden.bs.modal", function () {
+                if (eliminacionConfirmada) {
+                    formEstadoEvento.requestSubmit();
+                }
+            });
+        }
 
 });
 

@@ -589,12 +589,27 @@ namespace InffoEventos.Services
             {
                 return ResultadoOperacion.Fail(MensajesSistema.ObjetoNoEncontrado);
             }
-            evento.estadoEvento=vm.estadoEvento;
-            var edit=await _eventoRepository.ActualizarEventoAsync(evento);
-            if (!edit)
+            if(vm.estadoEvento == EstadoEvento.Eliminado && evento.estadoEvento == EstadoEvento.VencidoNotificadoPreEliminacion)
             {
-                 return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
+                var eliminar = await EliminarEvento(evento);
+                if (!eliminar.Exito)
+                {
+                    return ResultadoOperacion.Fail(eliminar.Mensaje!);
+                }
+            }else if (vm.estadoEvento == EstadoEvento.Eliminado)
+            {
+                return ResultadoOperacion.Fail("No se puede eliminar un evento que no ha sido notificado");
             }
+            else
+            {
+                 evento.estadoEvento=vm.estadoEvento;
+                var edit=await _eventoRepository.ActualizarEventoAsync(evento);
+                if (!edit)
+                {
+                    return ResultadoOperacion.Fail(MensajesSistema.ErrorAlGuardar);
+                }
+            }
+           
             
             var enviarEmail= await _enviarNotificacionEstado.EnviarNotificacionOrganizadorAsync(
                 evento.titulo,evento.estadoEvento,evento.Usuario.email,vm.motivoVencimiento);
@@ -603,6 +618,7 @@ namespace InffoEventos.Services
                  return ResultadoOperacion.Fail("El estado del evento se modificó correctamente, " +
             "pero no fue posible enviar la notificación al organizador.");
             }
+
             return ResultadoOperacion.Ok(MensajesSistema.EXITO);
         }
         public async Task<ResultadoOperacion> PublicarEvento(int idEvento)
@@ -644,7 +660,8 @@ namespace InffoEventos.Services
             }
             if( evento.estadoEvento == EstadoEvento.Cancelado|| 
              (!permitirVencido && evento.estadoEvento == EstadoEvento.Vencido)
-            ||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente)
+            ||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente ||
+              evento.estadoEvento == EstadoEvento.Eliminado)
             {
                 return ResultadoOperacion<Evento>.Fail("El Estado Actual de su Evento le impide Actualizar");
             }
@@ -655,6 +672,70 @@ namespace InffoEventos.Services
             }
             return ResultadoOperacion<Evento>.Ok(evento);
 
+        }
+        private async Task<ResultadoOperacion> EliminarEvento(Evento evento)
+        {
+              // Eliminar imagen principal del evento
+            var eliminarImagen = ImagenHelper.EliminarImagen(evento.imagenPrincipal);
+
+            if (!eliminarImagen.Exito)
+            {
+                return eliminarImagen;
+            }
+
+            // Eliminar imágenes de los auspiciantes
+            foreach (var auspiciante in evento.Auspiciantes)
+            {
+                var eliminarImagenAuspiciante =
+                    ImagenHelper.EliminarImagen(auspiciante.imagen);
+
+                if (!eliminarImagenAuspiciante.Exito)
+                {
+                    return eliminarImagenAuspiciante;
+                }
+            }
+            // 3. Transacción para modificar la base de datos
+            await using var transaccion =
+                await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                // Limpiar los campos innecesarios
+                evento.precioEntrada = null;
+                evento.lugarVenta = null;
+                evento.descripcion = null;
+                evento.imagenPrincipal = null;
+                evento.reglasIngreso = null;
+                evento.accesibilidad = null;
+                evento.informacionContacto = null;
+                evento.redesSociales = null;
+                evento.sitioWeb = null;
+                evento.horaEvento = null;
+                evento.fechaInicioPublicacion = null;
+                evento.fechaFinPublicacion = null;
+
+                // Cambiar el estado
+                evento.estadoEvento = EstadoEvento.Eliminado;
+
+                // Eliminar los auspiciantes de la base de datos
+                _context.Auspiciante.RemoveRange(evento.Auspiciantes);
+                // Eliminar las notificaciones del evento
+                _context.Notificacion.RemoveRange(evento.Notificaciones);
+
+                // Guardar todos los cambios
+                await _context.SaveChangesAsync();
+
+                // Confirmar la transacción
+                await transaccion.CommitAsync();
+
+                return ResultadoOperacion.Ok(MensajesSistema.EXITO);
+            }
+            catch
+            {
+                await transaccion.RollbackAsync();
+
+                return ResultadoOperacion.Fail(MensajesSistema.ErrorAlEliminar);
+            }
         }
 
     }
