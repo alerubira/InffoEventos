@@ -25,7 +25,16 @@ namespace InffoEventos.Repositories
         public async Task<Notificacion?> EditarNotificacion(Notificacion model)
         {
 
-            _context.Notificacion.Update(model);
+            var notificacionExistente = await _context.Notificacion
+            .FindAsync(model.idNotificacion);
+
+            if (notificacionExistente == null)
+            {
+                return null;
+            }
+
+            notificacionExistente.mensaje = model.mensaje;
+
             await _context.SaveChangesAsync();
             return model;
         }
