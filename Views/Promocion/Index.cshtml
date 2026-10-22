@@ -1,88 +1,180 @@
-@model IEnumerable<InffoEventos.Models.Promocion>
+ @model IEnumerable<InffoEventos.Models.Promocion>
 
 @{
     ViewData["Title"] = "Promociones";
 }
 
-<div class="d-flex justify-content-center">
-     <h2>Promociones</h2>
+<div class="container-fluid py-3">
 
-    <a asp-controller="Promocion" asp-action="Create"  class="btn btn-primary">
-        Nueva Promocion
-    </a>
-</div>
+    @* Encabezado *@
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-3">Promociones</h2>
 
+        <a asp-controller="Promocion"
+           asp-action="Create"
+           class="btn btn-primary rounded-pill px-4 py-2 shadow-sm">
+            <i class="fa-solid fa-plus me-2"></i>
+            Nueva promoción
+        </a>
+    </div>
 
-<div class="d-flex justify-content-center">
-    <table class="table mt-3 w-auto table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.IdPromocion)</th>
-                <th>@Html.DisplayNameFor(model => model.Codigo)</th>
-                <th>@Html.DisplayNameFor(model => model.Descripcion)</th>
-                <th>@Html.DisplayNameFor(model => model.PorcentajeDescuento)</th>
-                <th>@Html.DisplayNameFor(model => model.FechaInicio)</th>
-                <th>@Html.DisplayNameFor(model => model.FechaFin)</th>
-                <th>@Html.DisplayNameFor(model => model.CantidadMaximaUsos)</th>
-                <th>@Html.DisplayNameFor(model => model.CantidadUsos)</th>
-                <th>@Html.DisplayNameFor(model => model.Activa)</th>
-                 <th>@Html.DisplayNameFor(model => model.FechaCreacion)</th>
+    @* Tabla para pantallas medianas y grandes *@
+    <div class="d-none d-md-block">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-hover table-bordered align-middle mb-0 w-100">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.IdPromocion)</th>
+                            <th>@Html.DisplayNameFor(model => model.Codigo)</th>
+                            <th>@Html.DisplayNameFor(model => model.Descripcion)</th>
+                            <th>@Html.DisplayNameFor(model => model.PorcentajeDescuento)</th>
+                            <th>@Html.DisplayNameFor(model => model.FechaInicio)</th>
+                            <th>@Html.DisplayNameFor(model => model.FechaFin)</th>
+                            <th>@Html.DisplayNameFor(model => model.CantidadMaximaUsos)</th>
+                            <th>@Html.DisplayNameFor(model => model.CantidadUsos)</th>
+                            <th>@Html.DisplayNameFor(model => model.Activa)</th>
+                            <th>@Html.DisplayNameFor(model => model.FechaCreacion)</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var promocion in Model)
+                        {
+                            <tr>
+                                <td>@promocion.IdPromocion</td>
+                                <td class="fw-semibold text-break">@promocion.Codigo</td>
+                                <td class="text-break">@promocion.Descripcion</td>
+                                <td>@promocion.PorcentajeDescuento%</td>
+                                <td>@promocion.FechaInicio.ToString("dd/MM/yyyy")</td>
+                                <td>@promocion.FechaFin.ToString("dd/MM/yyyy")</td>
+                                <td>@promocion.CantidadMaximaUsos</td>
+                                <td>@promocion.CantidadUsos</td>
+                                <td>
+                                    @if (promocion.Activa)
+                                    {
+                                        <span class="badge bg-success">Activa</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Inactiva</span>
+                                    }
+                                </td>
+                                <td>@promocion.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           asp-controller="Promocion"
+                                           asp-action="Edit"
+                                           asp-route-id="@promocion.IdPromocion"
+                                           title="Editar"
+                                           aria-label="Editar promoción">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
 
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var promocion in Model)
-            {
-                <tr>
-                    <td>
-                        @promocion.IdPromocion
-                    </td>
-                    <td>
-                        @promocion.Codigo
-                    </td>
-                    <td>
-                        @promocion.Descripcion
-                    </td>
-                    <td>
-                        @promocion.PorcentajeDescuento
-                    </td>
-                    <td>
-                        @promocion.FechaInicio
-                    </td>
-                    <td>
-                        @promocion.FechaFin
-                    </td>
-                    <td>
-                        @promocion.CantidadMaximaUsos
-                    </td>
-                    <td>
-                        @promocion.CantidadUsos
-                    </td>
-                    <td>
-                        @promocion.Activa
-                    </td>
-                    <td>
-                        @promocion.FechaCreacion
-                    </td>
-                    <td>
-                        <div class="btn-group" role="group">
-                        
-                            <a class="btn btn-primary" asp-controller="Promocion" asp-action="Edit"
-                            asp-route-id="@promocion.IdPromocion" title="Editar">
-                                <i class="fa-solid fa-pen"></i>
-                            </a>
-                            <a class="btn btn-danger" asp-controller="Promocion" asp-action="Delete" 
-                            asp-route-id="@promocion.IdPromocion" 
-                            title="Eliminar">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </a>
-                            
-                            
+                                        <a class="btn btn-sm btn-outline-danger"
+                                           asp-controller="Promocion"
+                                           asp-action="Delete"
+                                           asp-route-id="@promocion.IdPromocion"
+                                           title="Eliminar"
+                                           aria-label="Eliminar promoción">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Tarjetas para celulares *@
+    <div class="d-md-none">
+        @foreach (var promocion in Model)
+        {
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <div class="min-w-0">
+                            <h5 class="fw-bold mb-1 text-break">@promocion.Codigo</h5>
+                            <small class="text-muted">
+                                Promoción #@promocion.IdPromocion
+                            </small>
                         </div>
-                    </td>
-                </tr>    
-            }
-        </tbody>
-    </table>
+
+                        @if (promocion.Activa)
+                        {
+                            <span class="badge bg-success flex-shrink-0">Activa</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary flex-shrink-0">Inactiva</span>
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(promocion.Descripcion))
+                    {
+                        <p class="text-muted text-break mb-3">@promocion.Descripcion</p>
+                    }
+
+                    <div class="rounded bg-light p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-muted">Descuento</span>
+                            <span class="fw-bold fs-5 text-primary">
+                                @promocion.PorcentajeDescuento%
+                            </span>
+                        </div>
+
+                        <hr class="my-2" />
+
+                        <div class="d-flex justify-content-between gap-2 mb-2">
+                            <span class="text-muted">Desde</span>
+                            <span class="text-end">@promocion.FechaInicio.ToString("dd/MM/yyyy")</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-2 mb-2">
+                            <span class="text-muted">Hasta</span>
+                            <span class="text-end">@promocion.FechaFin.ToString("dd/MM/yyyy")</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-2 mb-2">
+                            <span class="text-muted">Usos</span>
+                            <span class="text-end">
+                                @promocion.CantidadUsos /
+                                @(promocion.CantidadMaximaUsos?.ToString() ?? "Sin límite")
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="text-muted">Creación</span>
+                            <span class="text-end">@promocion.FechaCreacion.ToString("dd/MM/yyyy")</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-primary flex-fill"
+                           asp-controller="Promocion"
+                           asp-action="Edit"
+                           asp-route-id="@promocion.IdPromocion">
+                            <i class="fa-solid fa-pen me-1"></i>
+                            Editar
+                        </a>
+
+                        <a class="btn btn-outline-danger flex-fill"
+                           asp-controller="Promocion"
+                           asp-action="Delete"
+                           asp-route-id="@promocion.IdPromocion">
+                            <i class="fa-solid fa-trash-can me-1"></i>
+                            Eliminar
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+
 </div>
