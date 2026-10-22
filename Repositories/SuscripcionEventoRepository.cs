@@ -102,5 +102,16 @@ namespace InffoEventos.Repositories
                 .SelectMany(se => se.Suscriptor!.SuscripcionesPush)
                 .ToListAsync();
         }
+        public async Task EliminarSuscripcionPushAsync(int idSuscripcionPush)
+        {
+            var suscripcion = await _context.SuscripcionPush
+                .FindAsync(idSuscripcionPush);
+
+            if (suscripcion != null)
+            {
+                _context.SuscripcionPush.Remove(suscripcion);
+                await _context.SaveChangesAsync();
+            }
+        }
     }
 }

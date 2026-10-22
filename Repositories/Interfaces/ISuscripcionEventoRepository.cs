@@ -7,5 +7,6 @@ namespace InffoEventos.Repositories.Interfaces
         Task VincularSuscriptorAsync(SuscripcionEventoVM suscripcion);
         Task<List<string>> ObtenerEmailsPorEventoAsync(int idEvento);
         Task<List<SuscripcionPush>> ObtenerSuscripcionesPushPorEventoAsync(int idEvento);
+        Task EliminarSuscripcionPushAsync(int idSuscripcionPush);
     }
 }

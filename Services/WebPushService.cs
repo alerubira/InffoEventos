@@ -5,6 +5,7 @@ using InffoEventos.Constants;
 using InffoEventos.DTOs;
 using System.Text.Json;
 using WebPush;
+using System.Net;
 
 namespace InffoEventos.Services
 {
@@ -71,19 +72,35 @@ namespace InffoEventos.Services
                 var payload = JsonSerializer.Serialize(notificacionPush);
 
                 foreach (var suscripcion in suscripciones)
+            {
+                var pushSubscription = new PushSubscription
                 {
-                    var pushSubscription = new PushSubscription
-                    {
-                        Endpoint = suscripcion.endpoint,
-                        P256DH = suscripcion.p256dh,
-                        Auth = suscripcion.auth
-                    };
+                    Endpoint = suscripcion.endpoint,
+                    P256DH = suscripcion.p256dh,
+                    Auth = suscripcion.auth
+                };
 
+                try
+                {
                     await webPushClient.SendNotificationAsync(
                         pushSubscription,
                         payload,
                         vapidDetails);
                 }
+                catch (WebPushException ex)
+                    when (ex.StatusCode == HttpStatusCode.Gone ||
+                        ex.StatusCode == HttpStatusCode.NotFound)
+                {
+                    _logger.LogWarning(
+                        "La suscripción Push {IdSuscripcionPush} dejó de ser válida. " +
+                        "Se eliminará de la base de datos.",
+                        suscripcion.idSuscripcionPush);
+
+                    await _suscripcionEventoRepository
+                        .EliminarSuscripcionPushAsync(
+                            suscripcion.idSuscripcionPush);
+                }
+            }
 
                 return ResultadoOperacion.Ok(MensajesSistema.EXITO);
             }

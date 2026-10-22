@@ -64,7 +64,7 @@ namespace InffoEventos.Services
                         Fecha = notificacion.fecha
                     });
                  var resultadoPush = await _webPushService
-                        .EnviarAsync(evento, notificacion,titulo);
+                        .EnviarAsync(evento, notificacion,titulo);  
 
                     if (!resultadoPush.Exito)
                     {
