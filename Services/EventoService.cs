@@ -659,8 +659,7 @@ namespace InffoEventos.Services
                 return ResultadoOperacion<Evento>.Fail(MensajesSistema.ObjetoNoEncontrado);
             }
             if( evento.estadoEvento == EstadoEvento.Cancelado|| 
-             (!permitirVencido && evento.estadoEvento == EstadoEvento.Vencido)
-            ||evento.estadoEvento == EstadoEvento.Suspendido_Momentaneamente ||
+             (!permitirVencido && evento.estadoEvento == EstadoEvento.Vencido)||
               evento.estadoEvento == EstadoEvento.Eliminado)
             {
                 return ResultadoOperacion<Evento>.Fail("El Estado Actual de su Evento le impide Actualizar");
