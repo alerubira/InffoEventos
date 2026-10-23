@@ -47,7 +47,7 @@ namespace InffoEventos.Controllers
                  ViewBag.EsEdicion = false;
                 return View(model);
             }
-
+             TempData["Exito"] = resultado.Mensaje ?? "Tipo de denuncia creado correctamente.";
             return RedirectToAction(nameof(Index));
         }
          [HttpGet]
@@ -80,7 +80,7 @@ namespace InffoEventos.Controllers
                  ModelState.AddModelError("", resultado.Mensaje ?? "Error al Editar el tipo de denuncia.");
                  return View("Create");
             }
-
+             TempData["Exito"] = resultado.Mensaje ?? "Tipo de denuncia actualizado correctamente.";
 
             return RedirectToAction(nameof(Index));
         }
@@ -112,7 +112,7 @@ namespace InffoEventos.Controllers
                 ModelState.AddModelError("", resultado.Mensaje ?? "Error al eliminar el tipo de denuncia.");
                 return View(model);
             }
-
+                TempData["Exito"] = resultado.Mensaje ?? "Tipo de denuncia eliminado correctamente.";
             return RedirectToAction(nameof(Index));
         }
     }

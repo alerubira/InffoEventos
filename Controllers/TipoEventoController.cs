@@ -46,7 +46,7 @@ namespace InffoEventos.Controllers
                  ViewBag.EsEdicion = false;
                 return View(model);
             }
-
+             TempData["Exito"] = resultado.Mensaje ?? "Tipo de evento creado correctamente.";
             return RedirectToAction(nameof(Index));
         }
          [HttpGet]
@@ -79,7 +79,7 @@ namespace InffoEventos.Controllers
                  return View("Create");
             }
 
-
+             TempData["Exito"] = resultado.Mensaje ?? "Tipo de evento actualizado correctamente.";
             return RedirectToAction(nameof(Index));
         }
         [HttpGet]
@@ -109,7 +109,7 @@ namespace InffoEventos.Controllers
                 ModelState.AddModelError("", resultado.Mensaje ?? "Error al eliminar el tipo de evento.");
                 return View(model);
             }
-
+             TempData["Exito"] = resultado.Mensaje ?? "Tipo de evento eliminado correctamente.";
             return RedirectToAction(nameof(Index));
         }
     }

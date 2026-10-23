@@ -53,7 +53,7 @@ namespace InffoEventos.Controllers
                  ViewBag.EsEdicion = false;
                 return View(model);
             }
-           
+            TempData["Exito"] = resultado.Mensaje ?? "Promoción creada exitosamente.";
             return RedirectToAction(nameof(Index));
         }
         [HttpGet]
@@ -84,7 +84,7 @@ namespace InffoEventos.Controllers
                  ViewBag.EsEdicion = true;
                 return View("Create",model);
             }
-           
+           TempData["Exito"] = resultado.Mensaje ?? "Promoción editada exitosamente.";
             return RedirectToAction(nameof(Index));
         } 
         [HttpGet]
@@ -113,6 +113,7 @@ namespace InffoEventos.Controllers
                 return View(model);
             }
 
+            TempData["Exito"] = resultado.Mensaje ?? "Promoción eliminada exitosamente.";
             return RedirectToAction(nameof(Index));
         }
     }

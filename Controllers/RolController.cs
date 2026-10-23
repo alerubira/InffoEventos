@@ -46,7 +46,7 @@ namespace InffoEventos.Controllers
                  ViewBag.EsEdicion = false;
                 return View(model);
             }
-
+            TempData["Exito"] = resultado.Mensaje ?? "Rol creado correctamente.";
             return RedirectToAction(nameof(Index));
         }
          [HttpGet]
@@ -79,7 +79,7 @@ namespace InffoEventos.Controllers
                  return View("Create");
             }
 
-
+            TempData["Exito"] = resultado.Mensaje ?? "Rol actualizado correctamente.";
             return RedirectToAction(nameof(Index));
         }
         [HttpGet]
@@ -109,7 +109,7 @@ namespace InffoEventos.Controllers
                 ModelState.AddModelError("", resultado.Mensaje ?? "Error al eliminar el rol.");
                 return View(model);
             }
-
+            TempData["Exito"] = resultado.Mensaje ?? "Rol eliminado correctamente.";
             return RedirectToAction(nameof(Index));
         }
     }

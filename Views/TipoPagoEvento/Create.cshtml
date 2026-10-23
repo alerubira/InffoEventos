@@ -5,52 +5,59 @@
 @{
     var esEdicion = ViewBag.EsEdicion == true;
 }
-<div class="d-flex justify-content-center">
-        <h2>
-            @(esEdicion ? "Editar Tipo de Pago" : "Nuevo Tipo de Pago")
-        </h2>
-</div>        
-<div class="d-flex justify-content-center">
-        
-            <form asp-action="@(esEdicion ? "Edit" : "Create")"
-               asp-controller="TipoPagoEvento"
-                method="post">
-                    @if (esEdicion)
-                {
-                    <input type="hidden" asp-for="Id" />
-                }
-                <div class="form-group">
-                    <label asp-for="CantidadMeses"></label>
-                    <input asp-for="CantidadMeses" class="form-control" />
-                    <span asp-validation-for="CantidadMeses" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="Precio"></label>
-                     <input asp-for="Precio"
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        class="form-control" />
-                    <span asp-validation-for="Precio" class="text-danger"></span>
-                </div>
-                 <div class="form-check mb-3">
-                    <input asp-for="Activo" class="form-check-input" />
-                    <label asp-for="Activo" class="form-check-label">
-                        Tipo Pago activo
-                    </label>
-                </div>
-                <div asp-validation-summary="All" class="text-danger"></div>
-               <br />
-                <button type="submit" class="btn btn-primary">
-                @(esEdicion ? "Actualizar" : "Crear")
-                </button>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0 rounded-4"> 
+                        <div class="d-flex justify-content-center">
+                                <h2>
+                                    @(esEdicion ? "Editar Tipo de Pago" : "Nuevo Tipo de Pago")
+                                </h2>
+                        </div>        
+                        <div class="d-flex justify-content-center">
+                                
+                                    <form asp-action="@(esEdicion ? "Edit" : "Create")"
+                                    asp-controller="TipoPagoEvento"
+                                        method="post">
+                                            @if (esEdicion)
+                                        {
+                                            <input type="hidden" asp-for="Id" />
+                                        }
+                                        <div class="form-group">
+                                            <label asp-for="CantidadMeses"></label>
+                                            <input asp-for="CantidadMeses" class="form-control" />
+                                            <span asp-validation-for="CantidadMeses" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label asp-for="Precio"></label>
+                                            <input asp-for="Precio"
+                                                type="number"
+                                                step="0.01"
+                                                min="0"
+                                                class="form-control" />
+                                            <span asp-validation-for="Precio" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-check mb-3">
+                                            <input asp-for="Activo" class="form-check-input" />
+                                            <label asp-for="Activo" class="form-check-label">
+                                                Tipo Pago activo
+                                            </label>
+                                        </div>
+                                        <div asp-validation-summary="All" class="text-danger"></div>
+                                    <br />
+                                        <button type="submit" class="btn btn-primary">
+                                        @(esEdicion ? "Actualizar" : "Crear")
+                                        </button>
 
-                <a asp-action="Index"  class="btn btn-secondary">
-                    Volver
-                </a>
-            </form>
-</div>
-        
+                                        <a asp-action="Index"  class="btn btn-secondary">
+                                            Volver
+                                        </a>
+                                    </form>
+                        </div>
+              </div>
+        </div>
+    </div>
+</div>       
 
     
 

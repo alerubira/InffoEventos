@@ -4,13 +4,18 @@
     ViewData["Title"] = "Tipos de Denuncia";
 }
 
-<div class="d-flex justify-content-center">
-     <h2>Tipos de Denuncia</h2>
+@* Encabezado *@
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-3">Tipos de Denuncia</h2>
 
-    <a asp-controller="TipoDenuncia" asp-action="Create"  class="btn btn-primary">
-        Nuevo Tipo de Denuncia
-    </a>
-</div>
+        <a asp-controller="TipoDenuncia"
+           asp-action="Create"
+           class="btn btn-primary rounded-pill px-4 py-2 shadow-sm">
+            <i class="fa-solid fa-plus me-2"></i>
+            Nuevo Tipo de Denuncia
+        </a>
+    </div>
+@await Html.PartialAsync("_MostrarMensajes")
 
 
 <div class="d-flex justify-content-center">

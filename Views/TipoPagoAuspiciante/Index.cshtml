@@ -4,13 +4,19 @@
     ViewData["Title"] = "Tipos de Pago para Auspiciantes";
 }
 
-<div class="d-flex justify-content-center">
-     <h2>Tipos de Pago para Auspiciantes</h2>
+@* Encabezado *@
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-3">Tipos de Pago para Auspiciantes</h2>
 
-    <a asp-controller="TipoPagoAuspiciante" asp-action="Create"  class="btn btn-primary">
-        Nuevo Tipo de Pago
-    </a>
-</div>
+        <a asp-controller="TipoPagoAuspiciante"
+           asp-action="Create"
+           class="btn btn-primary rounded-pill px-4 py-2 shadow-sm">
+            <i class="fa-solid fa-plus me-2"></i>
+            Nuevo Tipo de Pago
+        </a>
+    </div>
+@await Html.PartialAsync("_MostrarMensajes")
+
   @if (!Model.Any())
         {
             <div class="alert alert-info">

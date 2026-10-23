@@ -51,7 +51,7 @@ namespace InffoEventos.Controllers
                  ViewBag.EsEdicion = false;
                 return View(model);
             }
-
+            TempData["Exito"] = resultado.Mensaje ?? "Tipo de pago para el auspiciante creado correctamente.";
             return RedirectToAction(nameof(Index));
         }
          [HttpGet]
@@ -84,7 +84,7 @@ namespace InffoEventos.Controllers
                  return View("Create");
             }
 
-
+            TempData["Exito"] = resultado.Mensaje ?? "Tipo de pago para el auspiciante actualizado correctamente.";
             return RedirectToAction(nameof(Index));
         }
         [HttpGet]
@@ -114,7 +114,7 @@ namespace InffoEventos.Controllers
                 ModelState.AddModelError("", resultado.Mensaje ?? "Error al eliminar el tipo de pago para el auspiciante.");
                 return View(model);
             }
-
+            TempData["Exito"] = resultado.Mensaje ?? "Tipo de pago para el auspiciante eliminado correctamente.";
             return RedirectToAction(nameof(Index));
         }
     }

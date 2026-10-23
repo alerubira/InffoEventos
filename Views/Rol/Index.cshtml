@@ -4,14 +4,18 @@
     ViewData["Title"] = "Roles del sistema";
 }
 
-<div class="d-flex justify-content-center">
-     <h2>Rol del sistema</h2>
+ @* Encabezado *@
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-3">ROL DEL SISTEMA</h2>
 
-    <a asp-controller="Rol" asp-action="Create"  class="btn btn-primary">
-        Nuevo Rol
-    </a>
-</div>
-
+        <a asp-controller="Rol"
+           asp-action="Create"
+           class="btn btn-primary rounded-pill px-4 py-2 shadow-sm">
+            <i class="fa-solid fa-plus me-2"></i>
+            Nuevo Rol
+        </a>
+    </div>
+@await Html.PartialAsync("_MostrarMensajes")
 
 <div class="d-flex justify-content-center">
     <table class="table mt-3 w-auto table-bordered align-middle">

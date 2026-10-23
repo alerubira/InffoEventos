@@ -13,44 +13,52 @@
 
 <hr />
 <div asp-validation-summary="All" class="text-danger"></div>
-<form asp-action="ConfirmarCodigo" method="post">
-    @Html.AntiForgeryToken()
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0 rounded-4"> 
+                        <form asp-action="ConfirmarCodigo" method="post">
+                            @Html.AntiForgeryToken()
 
-    <input type="hidden" asp-for="Email" />
+                            <input type="hidden" asp-for="Email" />
 
-    <div class="form-group">
-        <label asp-for="Codigo">Código de verificación</label>
-        <input asp-for="Codigo"
-               class="form-control"
-               maxlength="6"
-               autocomplete="one-time-code"
-               placeholder="Ingresa el código de 6 dígitos" />
+                            <div class="form-group">
+                                <label asp-for="Codigo">Código de verificación</label>
+                                <input asp-for="Codigo"
+                                    class="form-control"
+                                    maxlength="6"
+                                    autocomplete="one-time-code"
+                                    placeholder="Ingresa el código de 6 dígitos" />
 
-        <span asp-validation-for="Codigo"
-              class="text-danger"></span>
+                                <span asp-validation-for="Codigo"
+                                    class="text-danger"></span>
+                            </div>
+
+                            <br />
+
+                            <button type="submit" class="btn btn-primary">
+                                Confirmar
+                            </button>
+
+                            <a asp-action="Register" class="btn btn-secondary">
+                                Cancelar
+                            </a>
+                        </form>
+
+                        <hr />
+                        <form asp-action="ReenviarCodigo" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="email" value="@Model.Email" />
+
+                            <button type="submit" class="btn btn-link">
+                                Reenviar código
+                            </button>
+                        </form>
+           </div>
+        </div>
     </div>
-
-    <br />
-
-    <button type="submit" class="btn btn-primary">
-        Confirmar
-    </button>
-
-    <a asp-action="Register" class="btn btn-secondary">
-        Cancelar
-    </a>
-</form>
-
-<hr />
-<form asp-action="ReenviarCodigo" method="post">
-    @Html.AntiForgeryToken()
-
-    <input type="hidden" name="email" value="@Model.Email" />
-
-    <button type="submit" class="btn btn-link">
-        Reenviar código
-    </button>
-</form>
+</div>                         
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
