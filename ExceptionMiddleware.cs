@@ -1,10 +1,14 @@
 public class ExceptionMiddleware
 {
     private readonly RequestDelegate _next;
+    private readonly ILogger<ExceptionMiddleware> _logger;
 
-    public ExceptionMiddleware(RequestDelegate next)
+    public ExceptionMiddleware(
+        RequestDelegate next,
+        ILogger<ExceptionMiddleware> logger)
     {
         _next = next;
+        _logger = logger;
     }
 
     public async Task Invoke(HttpContext context)
@@ -15,29 +19,22 @@ public class ExceptionMiddleware
         }
         catch (Exception ex)
         {
-            await HandleException(context, ex);
+           var excepcion = ex;
+
+            while (excepcion != null)
+            {
+                _logger.LogError(
+                    "Excepción interna {TipoError}: {Mensaje}",
+                    excepcion.GetType().Name,
+                    excepcion.Message);
+
+                excepcion = excepcion.InnerException;
+            }
+            if (context.Response.HasStarted)
+                throw;
+
+            context.Response.Clear();
+            context.Response.Redirect("/Home/Error");
         }
-    }
-
-    private static async Task HandleException(HttpContext context, Exception ex)
-    {
-        context.Response.ContentType = "application/json";
-        context.Response.StatusCode = 500;
-
-        var response = new
-        {
-            Exito = false,
-            Mensaje = MapearError(ex)
-        };
-
-        await context.Response.WriteAsJsonAsync(response);
-    }
-
-    private static string MapearError(Exception ex)
-    {
-        if (ex.Message.Contains("UNIQUE"))
-            return "El email ya está registrado.";
-
-        return $"Ocurrió un error inesperado.//{ex.Message}//{ex.StackTrace}";
     }
 }
