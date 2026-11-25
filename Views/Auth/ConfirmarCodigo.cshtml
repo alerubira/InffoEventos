@@ -3,20 +3,21 @@
 @{
     ViewData["Title"] = "Confirmar código";
 }
-
-<h2>Confirmar código de verificación</h2>
-
-<p>
-    Hemos enviado un código de 6 dígitos a:
-    <strong>@Model.Email</strong>
-</p>
-
-<hr />
-<div asp-validation-summary="All" class="text-danger"></div>
-<div class="container py-5">
+<div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-12 col-sm-10 col-md-8 col-lg-6">
-            <div class="card shadow-sm border-0 rounded-4"> 
+            <div class="card shadow-sm border-1 rounded-4 p-4"> 
+
+                    <h2>Confirmar código de verificación</h2>
+
+                    <p>
+                        Hemos enviado un código de 6 dígitos a:
+                        <strong>@Model.Email</strong>
+                    </p>
+
+                    <hr />
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
                         <form asp-action="ConfirmarCodigo" method="post">
                             @Html.AntiForgeryToken()
 
