@@ -76,6 +76,45 @@ namespace InffoEventos.Controllers
                 nameof(ConfirmarCodigo),
                 new { email = model.Email });
         }
+     [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ReenviarCodigo(string email)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            return RedirectToAction(nameof(Register));
+        }
+
+        var existe =
+            await _authService.ValidarEmailDisponible(email);
+
+        if (!existe.Exito)
+        {
+            TempData["Error"] = existe.Mensaje;
+
+            return RedirectToAction(
+                nameof(ConfirmarCodigo),
+                new { email });
+        }
+
+        var resultado =
+            await _emailVerificationService.GenerarCodigo(email);
+
+        if (!resultado.Exito)
+        {
+            TempData["Error"] = resultado.Mensaje;
+
+            return RedirectToAction(
+                nameof(ConfirmarCodigo),
+                new { email });
+        }
+
+        TempData["Exito"] = "Se ha enviado un nuevo código de verificación.";
+
+        return RedirectToAction(
+            nameof(ConfirmarCodigo),
+            new { email });
+    }
         [HttpGet]
         public IActionResult ConfirmarCodigo(string email)
         {
@@ -117,7 +156,9 @@ namespace InffoEventos.Controllers
                 TempData["Error"] =
                     Constants.MensajesSistema.SesionExpirada;
 
-                return RedirectToAction("Register");
+                 return RedirectToAction(
+                        nameof(ConfirmarCodigo),
+                        new { model.Email });
             }
 
             // -----------------------

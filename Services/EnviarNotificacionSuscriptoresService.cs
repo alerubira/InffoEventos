@@ -87,16 +87,120 @@ namespace InffoEventos.Services
             }
         }
 
+       
         private static string ConstruirCuerpoEmail(Evento evento, Notificacion notificacion)
         {
             var titulo = System.Net.WebUtility.HtmlEncode(evento.titulo);
             var mensaje = System.Net.WebUtility.HtmlEncode(notificacion.mensaje);
 
             return $@"
-            <h2>Nueva notificación del evento</h2>
-            <p>El organizador de <strong>{titulo}</strong> publicó una novedad:</p>
-            <p>{mensaje}</p>
-            <p><small>Fecha: {notificacion.fecha:dd/MM/yyyy HH:mm}</small></p>";
+            <!DOCTYPE html>
+            <html lang=""es"">
+            <head>
+                <meta charset=""UTF-8"">
+                <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+            </head>
+            <body style=""margin:0; padding:0; background-color:#eef1f5; font-family:Arial,Helvetica,sans-serif;"">
+
+                <table width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0"" 
+                    style=""background-color:#eef1f5; padding:30px 15px;"">
+                    <tr>
+                        <td align=""center"">
+
+                            <table width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0""
+                                style=""max-width:560px; background-color:#ffffff; border-radius:12px; overflow:hidden;"">
+
+                                <!-- Encabezado -->
+                                <tr>
+                                    <td align=""center"" 
+                                        style=""background-color:#263d70; padding:28px 20px;"">
+
+                                        <h1 style=""margin:0; color:#ffffff; font-size:26px;"">
+                                            InffoEventos
+                                        </h1>
+
+                                        <p style=""margin:8px 0 0; color:#dce5ff; font-size:13px;"">
+                                            Toda la información de los eventos, en un solo lugar.
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                                <!-- Contenido -->
+                                <tr>
+                                    <td style=""padding:30px 28px;"">
+
+                                        <p style=""margin:0 0 15px; color:#315b9a; 
+                                                font-size:12px; font-weight:bold; letter-spacing:1px;"">
+                                            NOVEDAD DEL EVENTO
+                                        </p>
+
+                                        <h2 style=""margin:0 0 15px; color:#263d70; font-size:24px;"">
+                                            ¡Hay novedades!
+                                        </h2>
+
+                                        <p style=""margin:0 0 22px; color:#475569; 
+                                                font-size:15px; line-height:1.6;"">
+                                            El organizador de <strong>{titulo}</strong> 
+                                            publicó una nueva actualización.
+                                        </p>
+
+                                        <!-- Mensaje -->
+                                        <table width=""100%"" cellpadding=""0"" cellspacing=""0""
+                                            style=""background-color:#f3f5f9; border-radius:8px;"">
+                                            <tr>
+                                                <td style=""padding:20px;"">
+
+                                                    <p style=""margin:0 0 12px; color:#263d70; 
+                                                            font-size:15px; font-weight:bold;"">
+                                                        Mensaje del organizador
+                                                    </p>
+
+                                                    <p style=""margin:0; color:#475569; 
+                                                            font-size:14px; line-height:1.7; white-space:pre-line;"">
+                                                        {mensaje}
+                                                    </p>
+
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <p style=""margin:22px 0 0; color:#64748b; font-size:12px;"">
+                                            Fecha de publicación:
+                                            {notificacion.fecha:dd/MM/yyyy HH:mm}
+                                        </p>
+
+                                        <p style=""margin:15px 0 0; color:#64748b; 
+                                                font-size:12px; line-height:1.6;"">
+                                            Te enviamos este correo porque estás interesado
+                                            en este evento.
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                                <!-- Pie -->
+                                <tr>
+                                    <td align=""center"" 
+                                        style=""background-color:#f3f5f9; padding:20px;"">
+
+                                        <p style=""margin:0; color:#64748b; font-size:12px;"">
+                                            © {DateTime.Now.Year} InffoEventos.
+                                            Todos los derechos reservados.
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>
+                </table>
+
+            </body>
+            </html>";
         }
+
     }
 }
