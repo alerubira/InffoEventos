@@ -7,14 +7,24 @@
 <div class="text-center mb-4">
     <h2>Notificaciones</h2>
     <h4 class="text-muted">@Model.nombreEvento</h4>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
 
-    <a class="btn btn-primary mt-3"
-       asp-controller="Notificacion"
-       asp-action="Create"
-       asp-route-idEvento="@Model.idEvento">
-        <i class="fa-solid fa-bell me-2"></i>
-        Nueva notificación
-    </a>
+            <a class="btn btn-outline-secondary mt-3"
+                asp-controller="Evento"
+                asp-action="Preview"
+                asp-route-id="@Model.idEvento">
+                    <i class="bi bi-arrow-left-circle"></i>
+                    Volver al evento
+            </a>
+            <a class="btn btn-outline-primary mt-3"
+                asp-controller="Notificacion"
+                asp-action="Create"
+                asp-route-idEvento="@Model.idEvento">
+                    <i class="fa-solid fa-bell me-2"></i>
+                    Nueva notificación
+            </a>
+    </div>        
+
 </div>
 @await Html.PartialAsync("_MostrarMensajes")
 @if (!ViewData.ModelState.IsValid)
