@@ -31,6 +31,10 @@ namespace InffoEventos.Services
             {
                 return ResultadoOperacion.Fail(MensajesSistema.ObjetoNoEncontrado);
             }
+            if(denuncia.Datos.activa==false)
+            {
+                return ResultadoOperacion.Fail("La denuncia ya fue procesada.");
+            }
             var emailDenunciante = denuncia.Datos.emailDenunciante;
 
             if (string.IsNullOrWhiteSpace(emailDenunciante))
@@ -70,7 +74,10 @@ namespace InffoEventos.Services
             {
                 return ResultadoOperacion.Fail(MensajesSistema.ObjetoNoEncontrado);
             }
-            
+            if(denuncia.Datos.activa==false)
+            {
+                return ResultadoOperacion.Fail("La denuncia ya fue procesada.");
+            }
             var evento= await _eventoService.ObtenerEventoCompleto(denuncia.Datos.idEvento);
             if(!evento.Exito||evento.Datos==null)
             {
