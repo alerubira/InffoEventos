@@ -26,69 +26,87 @@ namespace InffoEventos.Services
                 return provincias!;
             }
 
-            var response =
-                await _httpClient.GetAsync(
-                    "https://apis.datos.gob.ar/georef/api/provincias");
+            try
+            {
+                var response =
+                    await _httpClient.GetAsync(
+                        "https://apis.datos.gob.ar/georef/api/provincias");
 
-            response.EnsureSuccessStatusCode();
+                response.EnsureSuccessStatusCode();
 
-            var json =
-                await response.Content.ReadAsStringAsync();
+                var json =
+                    await response.Content.ReadAsStringAsync();
 
-            var resultado =
-                JsonSerializer.Deserialize<GeorefProvinciaResponse>(
-                    json,
-                    new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
+                var resultado =
+                    JsonSerializer.Deserialize<GeorefProvinciaResponse>(
+                        json,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
 
-            provincias =
-                resultado?.provincias
-                    .Select(p => new ProvinciaDTO
-                    {
-                        nombre = p.nombre
-                    })
-                    .OrderBy(p => p.nombre)
-                    .ToList()
-                ?? [];
+             provincias =
+                    resultado?.provincias
+                        .Select(p => new ProvinciaDTO
+                        {
+                            nombre = p.nombre
+                        })
+                        .OrderBy(p => p.nombre)
+                        .ToList()
+                    ?? [];
 
-            _cache.Set(
-                "provincias_argentina",
-                provincias,
-                TimeSpan.FromHours(24));
+                if (provincias.Count > 0)
+                {
+                    _cache.Set(
+                        "provincias_argentina",
+                        provincias,
+                        TimeSpan.FromDays(30));
+                }
 
-            return provincias;
+                return provincias;
+            }
+            catch (Exception)
+            {
+                return [];
+            }
         }
 
-        public async Task<List<LocalidadDTO>> ObtenerLocalidadesAsync(
+      public async Task<List<LocalidadDTO>> ObtenerLocalidadesAsync(
             string provincia)
         {
-            var response =
-                await _httpClient.GetAsync(
-                    $"https://apis.datos.gob.ar/georef/api/localidades?provincia={Uri.EscapeDataString(provincia)}&max=5000");
+            try
+            {
+                var response =
+                    await _httpClient.GetAsync(
+                        $"https://apis.datos.gob.ar/georef/api/localidades?provincia={Uri.EscapeDataString(provincia)}&max=5000");
 
-            response.EnsureSuccessStatusCode();
+                response.EnsureSuccessStatusCode();
 
-            var json =
-                await response.Content.ReadAsStringAsync();
+                var json =
+                    await response.Content.ReadAsStringAsync();
 
-            var resultado =
-                JsonSerializer.Deserialize<GeorefLocalidadResponse>(
-                    json,
-                    new JsonSerializerOptions
+                var resultado =
+                    JsonSerializer.Deserialize<GeorefLocalidadResponse>(
+                        json,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+
+                return resultado?.localidades
+                    .Select(l => new LocalidadDTO
                     {
-                        PropertyNameCaseInsensitive = true
-                    });
-
-            return resultado?.localidades
-                .Select(l => new LocalidadDTO
-                {
-                    nombre = l.nombre
-                })
-                .OrderBy(l => l.nombre)
-                .ToList()
-                ?? [];
+                        nombre = l.nombre
+                    })
+                    .OrderBy(l => l.nombre)
+                    .ToList()
+                    ?? [];
+            }
+            catch (Exception)
+            {
+                return [];
+            }
         }
     }
+
 }
