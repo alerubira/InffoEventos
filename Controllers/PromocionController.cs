@@ -99,13 +99,13 @@ namespace InffoEventos.Controllers
             return View(resultado.Datos);
          }
           [HttpPost]
-        public IActionResult Delete(Promocion model)
+        public async Task<IActionResult> Delete(Promocion model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
             // Lógica para eliminar roles
-            var resultado = _promocionService.EliminarPromocion(model.IdPromocion).Result;
+            var resultado = await _promocionService.EliminarPromocion(model.IdPromocion);
 
             if (!resultado.Exito)
             {

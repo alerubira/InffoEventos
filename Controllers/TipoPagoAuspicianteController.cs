@@ -100,21 +100,26 @@ namespace InffoEventos.Controllers
             return View(resultado.Datos);
         }
 
-        [HttpPost]
-        public IActionResult Delete(TipoPagoAuspiciante model)
+      [HttpPost]
+        public async Task<IActionResult> Delete(TipoPagoAuspiciante model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Lógica para eliminar roles
-            var resultado = _tipoPagoAuspicianteService.EliminarTipoPagoAuspiciante(model.Id).Result;
+            var resultado =
+                await _tipoPagoAuspicianteService.EliminarTipoPagoAuspiciante(model.Id);
 
             if (!resultado.Exito)
             {
-                ModelState.AddModelError("", resultado.Mensaje ?? "Error al eliminar el tipo de pago para el auspiciante.");
+                ModelState.AddModelError("", resultado.Mensaje ??
+                    "Error al eliminar el tipo de pago para el auspiciante.");
+
                 return View(model);
             }
-            TempData["Exito"] = resultado.Mensaje ?? "Tipo de pago para el auspiciante eliminado correctamente.";
+
+            TempData["Exito"] = resultado.Mensaje ??
+                "Tipo de pago para el auspiciante eliminado correctamente.";
+
             return RedirectToAction(nameof(Index));
         }
     }

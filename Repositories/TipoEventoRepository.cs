@@ -10,10 +10,12 @@ namespace InffoEventos.Repositories
     public class TipoEventoRepository : ITipoEventoRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<TipoEventoRepository> _logger;
 
-        public TipoEventoRepository(AppDbContext context)
+        public TipoEventoRepository(AppDbContext context, ILogger<TipoEventoRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
          public async Task<List<TipoEvento>?> ObtenerTiposEvento()
         {
@@ -50,8 +52,18 @@ namespace InffoEventos.Repositories
             }
 
             _context.TipoEvento.Remove(tipoEventoExistente);
-            await _context.SaveChangesAsync();
-            return true;
+            try
+            {
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                 "Error al eliminar el TipoEvento con ID {Id}", id);
+                return false;
+            }
+           
         }
         public async Task<Boolean> existeNombre(string nombre)
         {

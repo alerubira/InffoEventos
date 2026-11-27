@@ -101,13 +101,13 @@ namespace InffoEventos.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(TipoPagoEvento model)
+        public async Task<IActionResult>  Delete(TipoPagoEvento model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
             // Lógica para eliminar roles
-            var resultado = _tipoPagoEventoService.EliminarTipoPagoEvento(model.Id).Result;
+            var resultado = await _tipoPagoEventoService.EliminarTipoPagoEvento(model.Id);
 
             if (!resultado.Exito)
             {

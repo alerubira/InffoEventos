@@ -8,10 +8,12 @@ namespace InffoEventos.Repositories
     public class RolRepository : IRolRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<RolRepository> _logger;
 
-        public RolRepository(AppDbContext context)
+        public RolRepository(AppDbContext context, ILogger<RolRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
          public async Task<List<Rol>?> ObtenerRoles()
         {
@@ -48,8 +50,17 @@ namespace InffoEventos.Repositories
             }
 
             _context.Rol.Remove(rolExistente);
+            try
+            {
             await _context.SaveChangesAsync();
             return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                 "Error al eliminar el Rol con ID {Id}", id);
+                return false;
+            }
         }
         public async Task<Boolean> existeNombre(string nombre)
         {

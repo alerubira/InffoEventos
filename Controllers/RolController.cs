@@ -96,13 +96,13 @@ namespace InffoEventos.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(Rol model)
+        public async Task<IActionResult> Delete(Rol model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
             // Lógica para eliminar roles
-            var resultado = _rolService.EliminarRol(model.idRol).Result;
+            var resultado = await _rolService.EliminarRol(model.idRol);
 
             if (!resultado.Exito)
             {

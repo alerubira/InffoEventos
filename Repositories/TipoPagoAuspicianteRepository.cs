@@ -8,10 +8,12 @@ namespace InffoEventos.Repositories
     public class TipoPagoAuspicianteRepository : ITipoPagoAuspicianteRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<TipoPagoAuspicianteRepository> _logger;
 
-        public TipoPagoAuspicianteRepository(AppDbContext context)
+        public TipoPagoAuspicianteRepository(AppDbContext context,ILogger<TipoPagoAuspicianteRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
          public async Task<List<TipoPagoAuspiciante>> ObtenerTiposPagoAuspiciante()
         {
@@ -47,10 +49,18 @@ namespace InffoEventos.Repositories
             {
                 return false;
             }
-
             _context.TipoPagoAuspiciante.Remove(tipoPagoAuspicianteExistente);
-            await _context.SaveChangesAsync();
-            return true;
+          try
+            {
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                 "Error al eliminar el TipoPagoAuspiciante con ID {Id}", id);
+                return false;
+            }
         }
         public async Task<Boolean> existeCantidadAuspiciantes(int cantidadAuspiciantes)
         {

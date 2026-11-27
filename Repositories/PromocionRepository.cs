@@ -8,10 +8,12 @@ namespace InffoEventos.Repositories
     public class PromocionRepository : IPromocionRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<PromocionRepository> _logger;
 
-        public PromocionRepository(AppDbContext context)
+        public PromocionRepository(AppDbContext context, ILogger<PromocionRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
          public async Task<List<Promocion>> ObtenerPromociones()
         {
@@ -63,8 +65,18 @@ namespace InffoEventos.Repositories
                 return false;
             }
             _context.Promocion.Remove(promocion);
-            await _context.SaveChangesAsync();
-            return true;
+            try
+            {
+                  await _context.SaveChangesAsync();
+               return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                 "Error al eliminar la Promocion con ID {Id}", id);
+                return false;
+            }
+          
          }
         }
 }

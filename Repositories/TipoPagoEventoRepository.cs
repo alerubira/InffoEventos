@@ -8,10 +8,12 @@ namespace InffoEventos.Repositories
     public class TipoPagoEventoRepository : ITipoPagoEventoRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<TipoPagoEventoRepository> _logger;
 
-        public TipoPagoEventoRepository(AppDbContext context)
+        public TipoPagoEventoRepository(AppDbContext context, ILogger<TipoPagoEventoRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
          public async Task<List<TipoPagoEvento>> ObtenerTiposPagoEvento()
         {
@@ -49,8 +51,18 @@ namespace InffoEventos.Repositories
             }
 
             _context.TipoPagoEvento.Remove(tipoPagoEventoExistente);
-            await _context.SaveChangesAsync();
-            return true;
+            try
+            {
+                 await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                 "Error al eliminar el TipoPagoEvento con ID {Id}", id);
+                return false;
+            }
+           
         }
         public async Task<Boolean> existeCantidadMeses(int cantidadMeses)
         {

@@ -96,13 +96,13 @@ namespace InffoEventos.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(TipoEvento model)
+        public async Task<IActionResult> Delete(TipoEvento model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
             // Lógica para eliminar tipos de evento
-            var resultado = _tipoEventoService.EliminarTipoEvento(model.idTipoEvento).Result;
+            var resultado = await _tipoEventoService.EliminarTipoEvento(model.idTipoEvento);
 
             if (!resultado.Exito)
             {

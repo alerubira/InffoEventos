@@ -99,13 +99,13 @@ namespace InffoEventos.Controllers
 
         [HttpPost]
          [ValidateAntiForgeryToken]
-        public IActionResult Delete(TipoDenuncia model)
+        public async Task<IActionResult> Delete(TipoDenuncia model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
             // Lógica para eliminar tipos de denuncia
-            var resultado = _tipoDenunciaService.EliminarTipoDenuncia(model.idTipoDenuncia).Result;
+            var resultado = await _tipoDenunciaService.EliminarTipoDenuncia(model.idTipoDenuncia);
 
             if (!resultado.Exito)
             {

@@ -8,10 +8,12 @@ namespace InffoEventos.Repositories
     public class TipoDenunciaRepository : ITipoDenunciaRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<TipoDenunciaRepository> _logger;
 
-        public TipoDenunciaRepository(AppDbContext context)
+        public TipoDenunciaRepository(AppDbContext context, ILogger<TipoDenunciaRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
          public async Task<List<TipoDenuncia>?> ObtenerTiposDenuncia()
         {
@@ -48,8 +50,17 @@ namespace InffoEventos.Repositories
             }
 
             _context.TipoDenuncia.Remove(tipoDenunciaExistente);
+            try
+            {
             await _context.SaveChangesAsync();
             return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                 "Error al eliminar el Tipo de Denuncia con ID {Id}", id);
+                return false;
+            }
         }
         public async Task<Boolean> existeNombre(string nombre)
         {
