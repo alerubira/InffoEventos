@@ -92,7 +92,23 @@
                                     <span id="contadorDatosComplementarios">0</span>/150
                                 </small>
                             </div>
-                        </div>   
+                        </div> 
+                        @if (esEdicion && !string.IsNullOrEmpty(Model.Imagen))
+                            {
+                                <div class="mb-3">
+                                    <label class="form-label mb-1">Imagen actual</label>
+                                    <div class="d-flex align-items-center gap-3 p-2 border rounded-3 bg-light">
+                                        <img src="@Model.Imagen"
+                                            alt="Imagen del auspiciante"
+                                            class="rounded"
+                                            style="width: 110px; height: 55px; object-fit: contain; background-color: white;" />
+
+                                        <small class="text-muted">
+                                            Imagen actualmente asociada al auspiciante.
+                                        </small>
+                                    </div>
+                                </div>
+                            }  
                         
                         <div class="mb-3">
                             <label class="form-label" >Imagen del Auspiciante</label>    
