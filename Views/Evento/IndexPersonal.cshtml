@@ -9,70 +9,80 @@
 
 </div>
 @await Html.PartialAsync("_MostrarMensajes")
+@if (Model.Any())
+{
 
-<div class="d-flex justify-content-center">
-    <table class="table mt-3 w-auto table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.idEvento)</th>
-                <th>@Html.DisplayNameFor(model => model.titulo)</th>
-                <th>@Html.DisplayNameFor(model => model.fechaEvento)</th>
-                <th>@Html.DisplayNameFor(model => model.fechaInicioPublicacion)</th>
-                <th>@Html.DisplayNameFor(model => model.fechaFinPublicacion)</th>
-                <th>@Html.DisplayNameFor(model => model.estadoEvento)</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var evento in Model)
-            {
-                <tr>
-                    <td>
-                        @evento.idEvento
-                    </td>
-                    <td>
-                        @evento.titulo
-                    </td>
-                    <td>
-                        @evento.fechaEvento.ToString("dd/MM/yyyy")
-                    </td>
-                    <td>
-                        @(evento.fechaInicioPublicacion?.ToString("dd/MM/yyyy") ?? "No Publicado")
-                    </td>
-
-                    <td>
-                        @(evento.fechaFinPublicacion?.ToString("dd/MM/yyyy") ?? "No Publicado")
-                    </td>
-                    <td>
-                        @evento.estadoEvento
-                    </td>
-                   
-                    <td>
-                        <div class="btn-group" role="group">
-                            <a class="btn btn-secondary" asp-controller="Evento" asp-action="Preview" 
-                                    asp-route-id="@evento.idEvento" 
-                                    title="Vista Previa">
-                                    <i class="fa-solid fa-eye"></i>
-                            </a>
-                        @if(evento.estadoEvento == EstadoEvento.Publicado) 
+            <div class="d-flex justify-content-center">
+                <table class="table mt-3 w-auto table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.idEvento)</th>
+                            <th>@Html.DisplayNameFor(model => model.titulo)</th>
+                            <th>@Html.DisplayNameFor(model => model.fechaEvento)</th>
+                            <th>@Html.DisplayNameFor(model => model.fechaInicioPublicacion)</th>
+                            <th>@Html.DisplayNameFor(model => model.fechaFinPublicacion)</th>
+                            <th>@Html.DisplayNameFor(model => model.estadoEvento)</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var evento in Model)
                         {
-                             <a class="btn btn-outline-primary"
-                                asp-controller="Notificacion"
-                                asp-action="Index"
-                                asp-route-idEvento="@evento.idEvento"
-                                title="Gestionar notificaciones">
-                                <i class="fa-solid fa-bell"></i>
-                            </a>
-                        }   
-                          
-                           
+                            <tr>
+                                <td>
+                                    @evento.idEvento
+                                </td>
+                                <td>
+                                    @evento.titulo
+                                </td>
+                                <td>
+                                    @evento.fechaEvento.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    @(evento.fechaInicioPublicacion?.ToString("dd/MM/yyyy") ?? "No Publicado")
+                                </td>
+
+                                <td>
+                                    @(evento.fechaFinPublicacion?.ToString("dd/MM/yyyy") ?? "No Publicado")
+                                </td>
+                                <td>
+                                    @evento.estadoEvento
+                                </td>
                             
-                            
-                            
-                        </div>
-                    </td>
-                </tr>    
-            }
-        </tbody>
-    </table>
-</div>  
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a class="btn btn-secondary" asp-controller="Evento" asp-action="Preview" 
+                                                asp-route-id="@evento.idEvento" 
+                                                title="Vista Previa">
+                                                <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                    @if(evento.estadoEvento == EstadoEvento.Publicado) 
+                                    {
+                                        <a class="btn btn-outline-primary"
+                                            asp-controller="Notificacion"
+                                            asp-action="Index"
+                                            asp-route-idEvento="@evento.idEvento"
+                                            title="Gestionar notificaciones">
+                                            <i class="fa-solid fa-bell"></i>
+                                        </a>
+                                    }   
+                                    
+                                    
+                                        
+                                        
+                                        
+                                    </div>
+                                </td>
+                            </tr>    
+                        }
+                    </tbody>
+                </table>
+            </div>  
+}
+else
+{
+    <div class="alert alert-info text-center mt-4">
+        <i class="bi bi-calendar-event me-2"></i>
+        Todavía no tenés eventos configurados.
+    </div>
+}            
